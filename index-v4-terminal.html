@@ -259,6 +259,11 @@
     .bio-link.link-everydrop:hover { color: #AA8BFC; text-decoration-color: #AA8BFC; }
     body.light .bio-link.link-everydrop:hover { color: #7C3AED; text-decoration-color: #7C3AED; }
 
+    /* Inline CTA link (e.g. "Let's talk over email"): underline only on hover */
+    .cta-link { color: rgba(232, 232, 228, 0.62); text-decoration: none; text-underline-offset: 3px; transition: color 0.2s ease; }
+    body.light .cta-link { color: var(--muted); }
+    .cta-link:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+
     /* ── Terminal output ── */
     .terminal {
       flex: 1;
@@ -1096,37 +1101,38 @@
   let currentTopic = null; // 'p0'..'p2' | 'about' — one topic on screen at a time
 
   const projects = [
-    { id:1, name:'ChatGPT & LinkedIn Learning MCP',
-      tags:'AI product design  ·  Prototyping  ·  Ambiguity & complexity',
-      desc:['Led AI + Intelligence design initiatives at LinkedIn Learning,','including integrating MCP to ChatGPT, Copilot, learning agents','and AI-native patterns across platforms used by millions.'],
+    { id:1, name:'ChatGPT & LinkedIn Learning Agent',
+      tags:'AI product design  ·  0→1 product  ·  Ambiguity & complexity',
+      desc:['Brought LinkedIn Learning inside AI platforms like ChatGPT and','Copilot through an open-standard (MCP) integration. The goal was to','meet users where they were and give them access to their learning tools.'],
       media:[
         { type:'video', src:'assets/project-mcp-web.mp4', label:'MCP in ChatGPT, live demo' },
-        { type:'image', src:'assets/MCP-video-in-chat.jpg',     label:'Video player inside the chat' },
-        { type:'image', src:'assets/MCP-video-full-screen.jpg', label:'Full-screen video mode' }
+        { type:'video', src:'assets/LiL-MCP-ChatGPT.mp4?v=2', playAt:0.66, label:'LinkedIn Learning inside ChatGPT' },
+        { type:'video', src:'assets/LiL-MCP-Copilot.mp4?v=2', playAt:0.66, label:'LinkedIn Learning inside Copilot' }
+        // Hidden 2026-08-04 (per Dani): the two stills below the demo
+        // { type:'image', src:'assets/MCP-video-in-chat.jpg',     label:'Video player inside the chat' },
+        // { type:'image', src:'assets/MCP-video-full-screen.jpg', label:'Full-screen video mode' }
       ],
       qa:{
-        summary:   'An MCP integration that brings LinkedIn Learning directly into ChatGPT and Copilot. Learners ask a question, get the right course video inside the chat, and keep learning without switching context.',
-        challenge: 'Designing for platforms that didn\'t exist yet. The MCP spec was still evolving, every host rendered components differently, and the work spanned three companies (LinkedIn, OpenAI, and Microsoft), each with their own constraints. Prototyping in code let us test patterns before any guidelines existed.',
-        impact:    'AI-native learning patterns shipped across ChatGPT and Copilot, putting LinkedIn Learning in front of millions of users inside the tools they already use, and positioned the product for the emerging agent ecosystem.',
-        role:      'Led design for the AI + Intelligence track at LinkedIn Learning. Owned the MCP experience end to end: discovery, flows, prototypes, and the patterns other designers built on. Partnered daily with engineering, PM, and counterparts at OpenAI and Microsoft.',
-        process:   'Prototypes were built in code with AI assistance to test interactions inside the real hosts instead of static mocks. It was the fastest way to learn how ChatGPT and Copilot would actually render the experience. AI was both the subject and the tool.',
-        decisions: 'Chose to prototype in code rather than Figma. It was the only way to feel how MCP components actually rendered inside ChatGPT and Copilot. Kept learners in flow by surfacing the right course video inside the chat instead of sending them to a separate destination.',
-        learnings: 'Designing for an emerging protocol taught me to hold designs loosely: ship a pattern, watch how each host renders it, iterate. Ambiguity isn\'t a blocker here; it\'s the job.'
+        problem:     'Companies give employees access to LinkedIn Learning through their plans. But employees increasingly work inside AI platforms instead of visiting a separate learning site, and they want learning personalized to them. So how might LinkedIn Learning surface personalized content directly inside those AI platforms?',
+        challenge:   'Designing for shifting patterns owned by ChatGPT and Copilot. Each partner rendered things differently, with its own design rules, and no shared patterns or component library existed yet. I had to learn each platform\'s conventions to make the video experience feel native and delightful inside them. On top of that, the technical limits kept moving as the AI tools evolved, so I led many conversations across engineering and product to align on requirements.',
+        solving:     'I mapped the core patterns of ChatGPT and Copilot and built a component library for Learning that worked across every AI agent. That gave us a consistent, reliable experience inside the agents, from the MVP through future versions with more complex patterns. To make it personal and engaging, I focused the experience on a few highly personalized videos, and let users expand a video into a full page inside ChatGPT and Copilot, so they could stay in the platform and navigate the whole course.',
+        roleai:      'Lead designer, solo. I owned the experience end to end: problem definition, flows, prototypes, and the patterns others could build on. I worked across engineering, product, and the partner platforms we designed within (ChatGPT, Copilot). I prototyped in HTML with AI to validate interactions, transitions, and navigation. It was a fast way to move and to share with the broader product team for alignment.'
       } },
     { id:2, name:'Everydrop at the App Store',
       tags:'Founder  ·  0→1 product  ·  iOS  ·  Live',
       desc:['Founded Everydrop in 2024. A company, not a side project:','a breastfeeding app live on the App Store with real users,','production infrastructure, and content validated by lactation','consultants. Designed it, shipped it, now builds it end-to-end.'],
       media:[
         { type:'video', src:'assets/everydrop-demo-web.mp4', eager:true,  label:'Everydrop demo' },
-        { type:'image', src:'assets/everydrop-app-phone.jpg',             label:'Everydrop on iPhone' },
-        { type:'video', src:'assets/everydrop-logo-animation.mp4',        label:'Logo animation' },
-        { type:'video', src:'assets/everydrop-dark-light-mode-animation.mp4', rate:0.6, label:'Dark and light mode' },
-        // { type:'image', src:'assets/everydrop-illustrations-small.jpg',   label:'Illustrations' },  // hidden 2026-07-02
-        { type:'video', src:'assets/everydrop-carousel.mp4',              label:'Onboarding carousel' },
+        // Hidden 2026-08-04 (per Dani): phone cover image + logo animation
+        // { type:'image', src:'assets/everydrop-app-phone.jpg',             label:'Everydrop on iPhone' },
+        // { type:'video', src:'assets/everydrop-logo-animation.mp4',        label:'Logo animation' },
+        { type:'video', src:'assets/everydrop-tracker-flow.mp4',          label:'Tracker flow' },
+        { type:'video', src:'assets/everydrop-timer-animation.mp4',       label:'Timer animation' },
         { type:'video', src:'assets/everydrop-tracker-flow-activity.mp4?v=2', label:'Activity tracker flow' },
         { type:'video', src:'assets/everydrop-activity-animation.mp4',    label:'Activity animation' },
-        { type:'video', src:'assets/everydrop-tracker-flow.mp4',          label:'Tracker flow' },
-        { type:'video', src:'assets/everydrop-timer-animation.mp4',       label:'Timer animation' }
+        { type:'video', src:'assets/everydrop-carousel.mp4',              label:'Onboarding carousel' },
+        // { type:'image', src:'assets/everydrop-illustrations-small.jpg',   label:'Illustrations' },  // hidden 2026-07-02
+        { type:'video', src:'assets/everydrop-dark-light-mode-animation.mp4', rate:0.6, label:'Dark and light mode' }
       ],
       qa:{
         summary:   'Everydrop is a company with a live product, not a vibe-coded demo: a breastfeeding app on the iOS App Store since 2024, running real production infrastructure (React Native + Expo, Supabase backend, authentication, App Store operations), with personalized feeding guidance and content validated by professional lactation consultants.',
@@ -1170,12 +1176,13 @@
 
       if (m.type === 'video') {
         const vid = document.createElement('video');
-        vid.poster = m.src.replace(/\.mp4$/, '-poster.jpg');  // first-frame fallback
+        vid.poster = m.src.replace(/\.mp4(\?.*)?$/, '-poster.jpg');  // first-frame fallback (tolerates ?v= cache-bust)
         vid.src = m.srcDesktop || m.src;  // desktop panel uses the HD source
         vid.muted = true;
         vid.playsInline = true;
         vid.preload = m.eager ? 'auto' : 'metadata';  // eager media buffers immediately
         vid.loop = true;
+        if (m.playAt != null) vid.dataset.playat = m.playAt;  // per-video visibility threshold (default 0.34)
         if (m.rate) { vid.playbackRate = m.rate; vid.addEventListener('play', () => vid.playbackRate = m.rate); }
         block.appendChild(vid);
       } else {
@@ -1223,13 +1230,13 @@
   // Palette groups — command only, no descriptions
   const paletteGroups = [
     { section: 'Projects', items: [
-      { label:'Everydrop',             cmd:'everydrop'             },
-      { label:'LinkedIn Learning MCP', cmd:'linkedin learning mcp' },
+      { label:'Everydrop',               cmd:'everydrop'               },
+      { label:'LinkedIn Learning Agent', cmd:'linkedin learning agent' },
       // AI Library temporarily hidden
     ]},
     { section: 'Info', items: [
-      { label:'intro', cmd:'intro' },   // back to the landing page (was 'clear')
-      { label:'about', cmd:'about' },
+      { label:'Intro', cmd:'intro' },   // back to the landing page (was 'clear')
+      { label:'About', cmd:'about' },
     ]},
     { section: '', items: [
       { dynamic:'mode' },
@@ -1240,7 +1247,7 @@
   function resolveItem(item) {
     if (item.dynamic === 'mode') {
       const designer = document.body.classList.contains('light');
-      return { label: designer ? 'dark mode' : 'light mode',
+      return { label: designer ? 'Dark mode' : 'Light mode',
                cmd:   designer ? 'dark'      : 'light' };
     }
     return item;
@@ -1407,7 +1414,7 @@
   const inlineVideoObserver = new IntersectionObserver(entries => {
     entries.forEach(e => {
       const v = e.target;
-      if (e.isIntersecting && e.intersectionRatio >= 0.34) {
+      if (e.isIntersecting && e.intersectionRatio >= (parseFloat(v.dataset.playat) || 0.34)) {
         v.dataset.inview = '1';
         v.play().catch(() => {});
       } else {
@@ -1415,7 +1422,7 @@
         v.pause();
       }
     });
-  }, { threshold: [0, 0.34, 0.7, 1] });
+  }, { threshold: [0, 0.34, 0.66, 0.7, 1] });
 
   function inlineProjectMedia(pi) {
     projects[pi].media.forEach(m => {
@@ -1424,7 +1431,7 @@
         node = document.createElement('video');
         // Poster (first frame) guarantees the clip always shows something even
         // when iOS won't play an off-screen video — no more blank/disappearing.
-        node.poster = m.src.replace(/\.mp4$/, '-poster.jpg');
+        node.poster = m.src.replace(/\.mp4(\?.*)?$/, '-poster.jpg');
         node.muted = true;
         node.defaultMuted = true;
         node.setAttribute('muted', '');
@@ -1433,6 +1440,7 @@
         node.setAttribute('loop', '');
         node.setAttribute('preload', 'auto');   // buffer eagerly so it can play on entry
         node.dataset.inview = '0';
+        if (m.playAt != null) node.dataset.playat = m.playAt;  // per-video visibility threshold (default 0.34)
         node.src = m.src;
         if (m.rate) { node.playbackRate = m.rate; node.addEventListener('play', () => node.playbackRate = m.rate); }
         // If the clip is in view but wasn't buffered when first asked to play,
@@ -1459,7 +1467,8 @@
       const r = vid.getBoundingClientRect();
       const visible = Math.max(0, Math.min(r.bottom, pr.bottom) - Math.max(r.top, pr.top));
       const ratio = r.height ? visible / r.height : 0;
-      if (ratio >= 0.34) { if (vid.paused) vid.play().catch(() => {}); }
+      const playAt = parseFloat(vid.dataset.playat) || 0.34;  // per-video threshold (default 1/3)
+      if (ratio >= playAt) { if (vid.paused) vid.play().catch(() => {}); }
       else if (!vid.paused) vid.pause();
     });
   }
@@ -1483,13 +1492,15 @@
   // ── Suggested prompt chips (questions recruiters actually ask) ──
   // Shows 3 at a time; clicking one streams in the next from the pool.
   const promptDefs = [
-    { key:'summary',   label:'Project summary'      },
-    { key:'challenge', label:'Biggest challenge'     },
-    { key:'impact',    label:'Impact & outcomes'     },
-    { key:'role',      label:"What was Dani's role?" },
-    { key:'process',   label:'How was AI used?'      },
-    { key:'decisions', label:'Key design decisions'  },
-    { key:'learnings', label:'What she learned'      }
+    { key:'problem',     label:'Problem statement'        },
+    { key:'challenge',   label:'Biggest challenge'        },
+    { key:'impact',      label:'Impact & outcomes'        },
+    { key:'solving',     label:'Solving challenges'       },
+    { key:'roleai',      label:"Dani's role and using AI" },
+    { key:'role',        label:"What was Dani's role?"    },
+    { key:'process',     label:'How was AI used?'         },
+    { key:'decisions',   label:'Key design decisions'     },
+    { key:'learnings',   label:'What she learned'         }
   ];
 
   let promptQueue = [];
@@ -1497,11 +1508,31 @@
 
   function buildChip(pd) {
     const chip = document.createElement('button');
-    chip.className   = 'chip chip-p' + currentProject + (pd.nav ? ' chip-nav' : '');
+    chip.className   = 'chip chip-p' + currentProject + ((pd.nav || pd.cta) ? ' chip-nav' : '');
     chip.textContent = pd.label;
     chip.addEventListener('click', () => {
       if (pd.nav) { const c = otherVisibleProjectCmd(); if (c) run(c); return; }
       if (currentProject < 0) return;
+      // CTA chip: not a qa answer — a note that this is an overview + a way to reach out
+      if (pd.cta) {
+        const cc = cmdColorClass(currentProject);
+        line(`<span class="sym ${cc}">$</span> <span class="${cc}">full case study</span>`, 'is-cmd');
+        line('This is the short version. The full case study, with the process, the messy middle, and the results in depth, is something I walk through live. <a class="cta-link" href="mailto:dani.tremonte@gmail.com">Let\'s talk over email</a>.', 'is-resp');
+        blank();
+        // CTA used → replace it with the next queued prompt so the button count holds
+        const ctaNext = promptQueue.shift();
+        if (ctaNext) {
+          chip.replaceWith(buildChip(ctaNext));
+        } else {
+          chip.remove();
+          if (!chipHost.querySelector('.chip')) {
+            chipHost.appendChild(buildChip({ nav: true, label: 'Show another project' }));
+          }
+        }
+        if (chipHost.parentNode === output) output.appendChild(chipHost);
+        if (!isMobile()) cmdEl.focus();
+        return;
+      }
       const cc = cmdColorClass(currentProject);
       line(`<span class="sym ${cc}">$</span> <span class="${cc}">${esc(pd.label.toLowerCase())}</span>`, 'is-cmd');
       line(esc(projects[currentProject].qa[pd.key]), 'is-resp');
@@ -1524,7 +1555,9 @@
   }
 
   function resetChips() {
-    promptQueue = promptDefs.slice(3);
+    // Only show prompts this project has an answer for (e.g. MCP has no "impact")
+    const defs = projects[currentProject] ? promptDefs.filter(pd => projects[currentProject].qa[pd.key]) : promptDefs;
+    promptQueue = defs.slice(2);
     if (isMobile()) {
       // Mobile: chips flow in the output, after the media
       chipHost = document.createElement('div');
@@ -1535,7 +1568,10 @@
       promptChips.innerHTML = '';
       promptChips.classList.add('visible');
     }
-    promptDefs.slice(0, 3).forEach(pd => chipHost.appendChild(buildChip(pd)));
+    // Show only 2 prompts at start so that, with the persistent CTA, exactly 3 chips appear
+    defs.slice(0, 2).forEach(pd => chipHost.appendChild(buildChip(pd)));
+    // Persistent CTA chip: recruiters can always jump to the "full case study" (routes to contact)
+    chipHost.appendChild(buildChip({ cta: true, label: 'Full case study' }));
   }
 
   // ── Coder-mode terminal prompt list (numbered, keyboard-navigable) ──
@@ -1615,8 +1651,8 @@
     resetChips();
   }
 
-  // Project command names, in project order ('mcp' kept as a short alias)
-  const projCmds = ['linkedin learning mcp', 'everydrop', 'ai library'];
+  // Project command names, in project order ('mcp' and 'agent' kept as short aliases)
+  const projCmds = ['linkedin learning agent', 'everydrop', 'ai library'];
   const HIDDEN_PROJECTS = new Set([2]); // AI Library temporarily hidden
 
   // Command for the next visible project that isn't the current one
@@ -1632,7 +1668,7 @@
   function projFromCmd(lower) {
     let idx = -1;
     if (projCmds.includes(lower)) idx = projCmds.indexOf(lower);
-    else if (lower === 'mcp') idx = 0;
+    else if (lower === 'mcp' || lower === 'agent') idx = 0;
     else if (/^(open|project) [1-3]$/.test(lower)) idx = parseInt(lower.split(' ')[1]) - 1;
     return HIDDEN_PROJECTS.has(idx) ? -1 : idx;
   }
@@ -1660,6 +1696,7 @@
     line(p.tags, 'is-tags');
     blank();
     line(esc(p.desc.join(' ')), 'is-resp');
+    line('📣 This is a quick overview, not a full case study.', 'is-resp');
     blank();
     if (isMobile()) {
       inlineProjectMedia(pi);  // media flows into the output like a feed
