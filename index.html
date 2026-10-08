@@ -5,18 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dani Tremonte — Work</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <!-- Geist Mono (Google Fonts) — SF Mono-style monospace -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Lora:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
   <style>
-    /* ===== VERSION B — monospace, one case study at a time ===== */
     :root {
-      --bg:#FFFFFF; --surface:#F3F3F1; --text:#141414; --muted:#6B6B6B;
-      --faint:#ADACA6; --line:rgba(20,20,20,0.12); --accent:#E8438A;
+      --bg:#FAFAFA; --surface:#F3F3F1; --text:#141414; --muted:#6B6B6B;
+      --faint:#ADACA6; --line:rgba(20,20,20,0.12); --accent:#141414;
       --display:'Geist',system-ui,sans-serif;
       --body:'Geist',system-ui,sans-serif;
       --mono:'Geist Mono',ui-monospace,monospace;
+      --serif:'Lora',Georgia,serif;
       --maxw:1120px;
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -25,33 +24,22 @@
     .wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px;}
     .mono{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted);}
 
-    /* ── Intro: illustration (+25%), name, muted lines ── */
     .intro{padding:13vh 0 11vh;}
     .intro-photo{width:108px;height:108px;border-radius:50%;object-fit:cover;display:block;margin-bottom:26px;}
     .intro-name{font-family:var(--display);font-weight:600;font-size:clamp(0.9rem,1.1vw,1rem);letter-spacing:-0.01em;color:var(--text);line-height:1.55;}
     .intro-sub{font-family:var(--display);font-weight:400;font-size:clamp(0.9rem,1.1vw,1rem);letter-spacing:-0.01em;color:var(--muted);line-height:1.55;}
 
-    /* ── Work: one case study at a time, media first, text below ── */
     .work{list-style:none;display:grid;grid-template-columns:1fr;gap:9vh;padding-bottom:4vh;}
     .work-link{display:block;text-decoration:none;color:inherit;cursor:pointer;}
-
-    /* Card 4:3 to fit the videos; soft shadow, no border, 12px radius */
     .work-thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--surface);
-      border-radius:12px;box-shadow:0 1px 2px rgba(17,17,17,0.04), 0 10px 28px rgba(17,17,17,0.08);}
-    .work-thumb img,.work-thumb video{width:100%;height:100%;object-fit:cover;display:block;}
-    .work-thumb--ph{display:flex;align-items:center;justify-content:center;
-      background:repeating-linear-gradient(45deg,transparent 0 15px,rgba(20,20,20,0.025) 15px 16px),var(--surface);}
-    .work-thumb--ph span{font-family:var(--display);font-weight:600;font-size:3.4rem;color:var(--faint);}
-
-    /* Title + one line, below the media (reduced sizes) */
+      border-radius:12px;box-shadow:0 1px 1px rgba(17,17,17,0.012), 0 3px 10px rgba(17,17,17,0.018);}
+    .work-thumb img,.work-thumb video{width:100%;height:100%;object-fit:cover;display:block;transition:filter .2s ease;}
+    .work-link:hover .work-thumb img,.work-link:hover .work-thumb video{filter:brightness(0.95);}
     .work-head{margin-top:18px;}
     .work-title{font-family:var(--display);font-weight:600;font-size:clamp(0.9rem,1.1vw,1rem);line-height:1.25;letter-spacing:-0.01em;color:var(--text);}
     .work-desc{margin-top:3px;color:var(--muted);font-size:0.9rem;max-width:60ch;line-height:1.5;}
-
-    /* Hover: only the cursor + the video plays (handled in JS). No color change. */
     .work-link:focus-visible{outline:2px solid var(--accent);outline-offset:8px;}
 
-    /* ── Footer ── */
     .site-foot{margin-top:4vh;padding:40px 0 56px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:baseline;justify-content:space-between;}
     .foot-links{display:flex;gap:22px;}
     .foot-links a{font-family:var(--mono);font-size:0.74rem;letter-spacing:0.02em;color:var(--text);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s ease,color .2s ease;}
@@ -62,12 +50,58 @@
       .intro{padding:11vh 0 9vh;}
       .work{gap:7vh;}
     }
+
+    /* ── Recommendations: auto-rotating spotlight (Option D) ── */
+    .recs{padding:12vh 0 11vh;}
+
+    .recs-spotlight{margin:0 auto;text-align:center;}
+
+    .spot-card{background:#fff;border-radius:12px;border:1px solid transparent;box-shadow:0 1px 1px rgba(17,17,17,0.012), 0 3px 10px rgba(17,17,17,0.018);padding:64px 48px;cursor:pointer;transition:background-color .2s ease, border-color .2s ease;}
+    .spot-card:hover{background:#F6F6F5;border-color:rgba(220,220,220,0.4);}
+    .spot-card:focus-visible{outline:2px solid var(--text);outline-offset:4px;}
+
+    .spot-quote{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.5rem,2.6vw,2.15rem);line-height:1.45;letter-spacing:0;color:var(--text);
+      display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+    .spot-quote::before{content:"“";color:var(--text);}
+    .spot-quote::after{content:"”";color:var(--text);}
+
+    .spot-top{display:flex;flex-direction:column;align-items:center;margin-top:32px;}
+    .spot-avatar{position:relative;overflow:hidden;flex:0 0 64px;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:1.3rem;color:#fff;margin-bottom:12px;}
+    .spot-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .spot-name{font-family:var(--display);font-weight:600;font-size:1rem;letter-spacing:-0.01em;color:var(--text);}
+    .spot-role{font-size:0.85rem;color:var(--muted);margin-top:2px;}
+    .spot-rel{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.03em;text-transform:uppercase;color:var(--faint);margin-top:4px;}
+
+    .recs-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:28px;}
+    .recs-caret{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:none;background:none;cursor:pointer;color:var(--muted);transition:color .2s ease;}
+    .recs-caret:hover{color:var(--text);}
+    .recs-caret svg{width:15px;height:15px;stroke:currentColor;}
+    .recs-dots{display:flex;align-items:center;gap:7px;}
+    .recs-dot{width:5px;height:5px;border-radius:50%;background:var(--faint);border:none;cursor:pointer;padding:0;transition:background .2s ease,transform .2s ease;}
+    .recs-dot[aria-current="true"]{background:var(--text);transform:scale(1.4);}
+
+    .rec-modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(17,17,17,0.55);}
+    .rec-modal[hidden]{display:none;}
+    .rec-modal-card{position:relative;background:#fff;border-radius:20px;max-width:620px;width:100%;max-height:86vh;overflow-y:auto;padding:36px;}
+    .rec-modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:none;border-radius:50%;background:var(--surface);cursor:pointer;font-size:1.2rem;line-height:1;color:var(--text);}
+    .rec-modal-close:hover{background:#e7e7e3;}
+    .rec-modal .rec-top{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+    .rec-modal .rec-avatar{position:relative;overflow:hidden;flex:0 0 48px;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:1rem;color:#fff;}
+    .rec-modal .rec-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .rec-modal .rec-name{font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:-0.01em;color:var(--text);}
+    .rec-modal .rec-role{font-size:0.82rem;color:var(--muted);margin-top:3px;}
+    .rec-modal-rel{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;margin-left:62px;}
+    .rec-modal-quote{font-size:1.02rem;line-height:1.65;color:#2b2b2b;white-space:pre-line;}
+
+    @media (max-width:720px){
+      .spot-card{padding:44px 26px;}
+      .rec-modal-card{padding:28px 22px;}
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <main>
-      <!-- ── Intro ── -->
       <section class="intro">
         <img class="intro-photo" src="assets/headshot-illustration-ai-2-circle.png" alt="Dani Tremonte"
              onerror="this.onerror=null;this.src='assets/photo-about.jpg'" />
@@ -77,10 +111,8 @@
         <p class="intro-sub">Brooklyn, NY</p>
       </section>
 
-      <!-- ── Work (videos play on hover) ── -->
       <section id="work" aria-label="Selected work">
         <ul class="work">
-
           <li><a class="work-link" href="work-linkedin-learning-agent.html">
             <div class="work-thumb">
               <video src="assets/project-mcp-web.mp4" poster="assets/project-mcp-web-poster.jpg"
@@ -102,14 +134,38 @@
               <p class="work-desc">A breastfeeding app I founded and designed, live on the App Store.</p>
             </div>
           </a></li>
-
-          <!-- Hidden until ready: Learning Coach, Instant, Amex Dashboard, Learning video -->
-
         </ul>
       </section>
     </main>
+  </div>
 
-    <!-- ── Footer ── -->
+  <!-- ── Recommendations: auto-rotating spotlight ── -->
+  <section class="recs" aria-label="Recommendations" id="recsSection">
+    <div class="recs-spotlight wrap">
+      <article class="spot-card" id="spotCard" tabindex="0" role="button" aria-label="Read the full recommendation" aria-live="polite">
+        <p class="spot-quote" id="spotQuote"></p>
+        <div class="spot-top">
+          <div class="spot-avatar" id="spotAvatar" aria-hidden="true"></div>
+          <div>
+            <div class="spot-name" id="spotName"></div>
+            <div class="spot-role" id="spotRole"></div>
+            <div class="spot-rel" id="spotRel"></div>
+          </div>
+        </div>
+      </article>
+      <div class="recs-controls">
+        <button class="recs-caret" id="spotPrev" type="button" aria-label="Previous recommendation">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="recs-dots" id="spotDots"></div>
+        <button class="recs-caret" id="spotNext" type="button" aria-label="Next recommendation">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
     <footer class="site-foot" id="about">
       <span class="mono">Built in code · 2026</span>
       <div class="foot-links">
@@ -119,12 +175,125 @@
     </footer>
   </div>
 
+  <div class="rec-modal" id="recModal" hidden>
+    <div class="rec-modal-card" role="dialog" aria-modal="true" aria-label="Recommendation">
+      <button class="rec-modal-close" type="button" aria-label="Close">&times;</button>
+      <div class="rec-top">
+        <div class="rec-avatar" aria-hidden="true"></div>
+        <div><div class="rec-name"></div><div class="rec-role"></div></div>
+      </div>
+      <div class="rec-modal-rel"></div>
+      <p class="rec-modal-quote"></p>
+    </div>
+  </div>
+
   <script>
-    // Rule: every video on the page autoplays (muted) and loops.
     document.querySelectorAll('video').forEach(v => {
-      v.muted = true;            // browsers only allow autoplay when muted
-      v.play().catch(() => {});  // nudge any browser that ignores the autoplay attribute
+      v.muted = true;
+      v.play().catch(() => {});
     });
+  </script>
+
+  <script>
+    // ── Recommendations (display order set by `order` below) ──
+    const recs = [
+      { name:"Julianna Slocum", role:"Product Design Leadership at LinkedIn", rel:"Managed Dani directly · May 2026", initials:"JS", color:"#334155", photo:"jules-image-profile.png",
+        pull:"Dani has the rare ability to lead at both strategic altitude and executional depth...",
+        text:"I had the privilege of managing Dani on the LinkedIn Learning team, where she led design for our AI + Intelligence track and served as the most senior designer across the initiative.\n\nWhat set Dani apart was the way she carried leadership through both the work and the people around it. She naturally stepped into a true track leadership role, creating clarity and momentum across a highly ambiguous, fast-moving AI space while also strengthening the team around her. Dani consistently operated beyond the boundaries of her individual design work, helping shape team direction, mentoring other designers, and creating alignment across product, engineering, and design partners.\n\nShe played a critical role in holding the cross-functional fabric together during a period of significant architectural ambiguity. Dani consistently brought engineering and product partners toward shared decisions in real time, often by creating clarity where none existed yet. She came to conversations with thoughtful artifacts when alignment had stalled, framed tradeoffs cleanly, and helped unblock decisions that otherwise could have lingered for weeks across fragmented discussions. Much of that facilitation work was invisible and unglamorous, but the speed and cohesion of the project were directly tied to her willingness to step into it.\n\nBeyond her strategic and systems thinking, Dani brought a genuine sense of care to the team itself. She invested deeply in mentorship, generously shared context and feedback, and helped create an environment where people felt supported and empowered. She was highly attuned to morale and team health during periods of organizational change and uncertainty, and consistently showed up as a grounding, steady presence for the people around her. That combination of emotional intelligence, operational maturity, and design leadership made her one of the most trusted partners on the team.\n\nDani has the rare ability to lead at both strategic altitude and executional depth, balancing systems thinking, cross-functional leadership, and strong design craft with genuine care for the people around her." },
+
+      { name:"Chris Arrowood", role:"Building LinkedIn's AI stack for product & design", rel:"Managed Dani directly · May 2026", initials:"CA", color:"#2962FF", photo:"chris-image-profile.jpeg",
+        pull:"Dani has also taken on integrating GAI into the flow of work as a Product Designer, incorporating Claude Code and Figma Make.",
+        text:"I had the great opportunity to work with Dani for over 6 years at LinkedIn on both the Learning and Consumer Growth teams. Her skills building for mobile and consumers made her a top-of-mind designer when it came to work where simplicity, quality, and attention to detail was needed. I deeply value Dani's commitment to her work, and tireless energy towards research, feedback, and iteration. She is a natural connector and collaborator. Dani has also taken on integrating GAI into the flow of work as a Product Designer, incorporating Claude Code and Figma Make into her already well established design process." },
+
+      { name:"Amy Sell, PMP", role:"Principal Program Manager & Instructor @ LinkedIn", rel:"Worked with Dani on the same team · May 2026", initials:"AS", color:"#1F8A66", photo:"amy-image-profile.jpeg",
+        pull:"She is the kind of lead product designer you want on zero-to-one initiatives.",
+        text:"I've had the pleasure of working with Dani on key new product builds at LinkedIn for several years. She is the kind of lead product designer you want on zero-to-one initiatives. We collaborated closely over several years at LinkedIn on new product efforts where there was no blueprint for the new 'thing' we were building and she consistently turned ambiguity or goals into excellent, shippable design.\n\nHer superpower is synthesizing feedback from diverse (and sometimes conflicting) stakeholders and iterating quickly without losing the core problem we are solving. Dani balances rigor with pragmatism: she explores options, narrows focus to the best design and gets teams aligned.\n\nBeyond design excellence, Dani leads through collaboration. She's a thoughtful partner to product, engineering, and content; she invites critique, adapts decisively, and keeps the momentum moving forward. Overall, I highly recommend Dani. She raises the bar, handles complexity with clarity, delivers impact, and is a pleasure to work with." },
+
+      { name:"Sergio Burgos", role:"Design at LinkedIn", rel:"Managed Dani directly · June 2026", initials:"SB", color:"#7C3AED", photo:"sergio-image-profile.jpeg",
+        pull:"She combines strong product thinking, design craft, and execution with a natural ability to bring people together",
+        text:"I had the privilege of managing Dani for several years at LinkedIn, and she's one of those designers who consistently makes both the work and the people around her better. Throughout our time working together, she successfully led initiatives across both the consumer and enterprise sides of the business, demonstrating an impressive ability to adapt to different users, product contexts, and business goals. She combines strong product thinking, design craft, and execution with a natural ability to bring people together around a shared vision. She thrives in ambiguity, builds trust quickly with cross-functional partners, and creates clarity when teams are navigating complex challenges.\n\nWhat has always stood out to me is Dani's ability to find thoughtful and strategic ways to leverage new tools and technologies to strengthen her work, most recently through the effective use of AI tools in her design practice. She used them not simply to move faster, but to explore ideas more deeply, improve decision-making, and ultimately increase the quality and impact of her work. Beyond her design skills, she is someone who genuinely elevates the people around her through her collaboration, empathy, and willingness to support others." },
+
+      { name:"Lisa Sindorf", role:"Principal UX Researcher @ LinkedIn", rel:"Worked with Dani on the same team · May 2026", initials:"LS", color:"#B45309", photo:"lisa-image-profile.jpeg",
+        pull:"I'd highly recommend Dani as a strong designer, focused communicator, and excellent collaborator!",
+        text:"Dani and I worked together on a foundational LinkedIn Learning initiative that advanced the team's development of a Career Development Platform. During our time working together, she took initiative to iterate on designs during UX research sessions, as well as developing a journey map based on the member feedback. Dani's leadership identified key issues with scaling the design, and advocated for a path forward that had learners' best interests in mind. At the same time, she effectively drove both short-term MVP and long-term design vision. The foundational journey map, created in 2023, is still in use today and continues to inform the roadmap. I'd highly recommend Dani as a strong designer, focused communicator, and excellent collaborator!" },
+
+      { name:"Connie Yee", role:"Product Manager @ LinkedIn", rel:"Worked with Dani on the same team · May 2026", initials:"CY", color:"#0E7490", photo:"connie-image-profile.jpeg",
+        pull:"She consistently brought strong design instincts, a high bar for craft, and a lot of care.",
+        text:"I've had the pleasure of working with Dani on a variety of complex projects and would highly recommend her.\n\nShe's a thoughtful and detail-oriented designer who cares deeply about the quality of the work and the user experience. She consistently brought strong design instincts, a high bar for craft, and a lot of care to the projects we worked on together. I especially appreciated how invested she was in making sure the final product felt polished and well considered.\n\nBeyond her design skills, she is a great teammate to collaborate with, and I'm grateful I had the opportunity to work with her." },
+    ];
+
+    const order = ["Julianna Slocum","Amy Sell, PMP","Chris Arrowood","Connie Yee","Sergio Burgos","Lisa Sindorf"];
+    recs.sort((a,b) => order.indexOf(a.name) - order.indexOf(b.name));
+    const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const avatarImg = r => r.photo ? '<img src="assets/' + r.photo + '" alt="" onerror="this.remove()">' : '';
+    const modal = document.getElementById('recModal');
+
+    function openModal(r){
+      const av = modal.querySelector('.rec-avatar');
+      av.style.background = r.color; av.innerHTML = r.initials + avatarImg(r);
+      modal.querySelector('.rec-name').textContent = r.name;
+      modal.querySelector('.rec-role').textContent = r.role;
+      modal.querySelector('.rec-modal-rel').textContent = r.rel.split(' · ')[0];
+      modal.querySelector('.rec-modal-quote').textContent = r.text;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(){ modal.hidden = true; document.body.style.overflow = ''; }
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    modal.querySelector('.rec-modal-close').addEventListener('click', closeModal);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+    // ── Spotlight: one at a time, auto-advances, pauses on hover/focus/reduced-motion ──
+    const dotsWrap = document.getElementById('spotDots');
+    recs.forEach((r, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'recs-dot';
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Show recommendation from ' + r.name);
+      dot.addEventListener('click', () => { idx = i; render(); restart(); });
+      dotsWrap.appendChild(dot);
+    });
+    const dots = dotsWrap.querySelectorAll('.recs-dot');
+
+    const avatar = document.getElementById('spotAvatar');
+    const nameEl = document.getElementById('spotName');
+    const roleEl = document.getElementById('spotRole');
+    const relEl = document.getElementById('spotRel');
+    const quoteEl = document.getElementById('spotQuote');
+    const card = document.getElementById('spotCard');
+    const section = document.getElementById('recsSection');
+
+    let idx = 0;
+    let paused = false;
+    let timer = null;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function render(){
+      const r = recs[idx];
+      avatar.style.background = r.color;
+      avatar.innerHTML = r.initials + avatarImg(r);
+      nameEl.textContent = r.name;
+      roleEl.textContent = r.role;
+      relEl.textContent = r.rel.split(' · ')[0];
+      quoteEl.textContent = r.pull;
+      dots.forEach((d, i) => d.setAttribute('aria-current', i === idx ? 'true' : 'false'));
+    }
+    function next(){ idx = (idx + 1) % recs.length; render(); }
+    function prev(){ idx = (idx - 1 + recs.length) % recs.length; render(); }
+    function start(){ if (!reduceMotion) timer = setInterval(() => { if (!paused) next(); }, 3500); }
+    function restart(){ clearInterval(timer); start(); }
+
+    document.getElementById('spotNext').addEventListener('click', () => { next(); restart(); });
+    document.getElementById('spotPrev').addEventListener('click', () => { prev(); restart(); });
+    card.addEventListener('click', () => openModal(recs[idx]));
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(recs[idx]); } });
+    section.addEventListener('mouseenter', () => paused = true);
+    section.addEventListener('mouseleave', () => paused = false);
+    card.addEventListener('focusin', () => paused = true);
+    card.addEventListener('focusout', () => paused = false);
+
+    render();
+    start();
   </script>
 </body>
 </html>
