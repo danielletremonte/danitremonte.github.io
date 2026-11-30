@@ -1,0 +1,118 @@
+/* =====================================================================
+   Dani Tremonte — Portfolio library (styles.css)
+   One shared stylesheet. Every page loads it, so a token change here
+   updates every page at once. Mirrored in Figma ("Portfolio 2026") as
+   variables + text styles with the same names.
+
+   Sections:
+   1. Tokens      — colors, fonts, type sizes, layout widths
+   2. Base        — reset + page defaults
+   3. Text styles — the six named styles
+   4. Components  — back link, media frame, footer
+   5. Case study  — layout used by every case-study page
+   6. Phone       — smaller sizes at ≤720px
+   ===================================================================== */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  /* Color */
+  --bg:#FFFFFF;          /* page background */
+  --surface:#F3F3F1;     /* media placeholders, soft panels */
+  --text:#141414;        /* headings, primary text */
+  --muted:#6B6B6B;       /* body text, labels */
+  --faint:#ADACA6;       /* tertiary details */
+  --line:rgba(20,20,20,0.12); /* dividers, card borders */
+  --accent:#141414;      /* links + hovers (black — never pink) */
+
+  /* Font families */
+  --display:'Geist',system-ui,sans-serif;
+  --body:'Geist',system-ui,sans-serif;
+  --mono:'Geist Mono',ui-monospace,monospace;
+
+  /* Type scale (desktop) — phone sizes in section 6 */
+  --heading-large:48px;   /* page title */
+  --heading-medium:36px;  /* section titles */
+  --heading-small:24px;   /* challenge titles, cards, sub-sections */
+  --body-medium:17px;     /* paragraphs */
+  --body-small:15px;      /* descriptions, meta lines */
+  --label:12px;           /* mono uppercase tags */
+
+  /* Layout */
+  --maxw:1040px;          /* page width */
+  --reading:64ch;         /* max paragraph line length */
+  --radius:14px;          /* media + card corners */
+}
+
+/* ---------- 2. Base ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px;}
+
+/* ---------- 3. Text styles ---------- */
+.heading-large {font-family:var(--display);font-weight:500;font-size:var(--heading-large);line-height:1.1;letter-spacing:-0.025em;}
+.heading-medium{font-family:var(--display);font-weight:500;font-size:var(--heading-medium);line-height:1.15;letter-spacing:-0.02em;}
+.heading-small {font-family:var(--display);font-weight:500;font-size:var(--heading-small);line-height:1.25;letter-spacing:-0.015em;}
+.body-medium   {font-size:var(--body-medium);line-height:1.6;color:var(--muted);}
+.body-small    {font-size:var(--body-small);line-height:1.6;color:var(--muted);}
+.label         {display:block;font-family:var(--mono);font-size:var(--label);letter-spacing:0.04em;text-transform:uppercase;color:var(--muted);}
+
+/* ---------- 4. Components ---------- */
+/* Back link */
+.topbar{padding:26px 0;}
+.back{font-family:var(--mono);font-size:var(--label);letter-spacing:0.03em;color:var(--muted);text-decoration:none;transition:color .2s ease;}
+.back:hover{color:var(--accent);}
+
+/* Media frame (video or image) */
+.figure{margin:40px 0;}
+.figure .frame{aspect-ratio:16/10;overflow:hidden;background:var(--surface);border-radius:var(--radius);
+  box-shadow:0 1px 2px rgba(17,17,17,0.04), 0 12px 30px rgba(17,17,17,0.08);}
+.figure--slide .frame{aspect-ratio:16/9;background:#FFFFFF;}   /* slide exports */
+.figure video,.figure img{width:100%;height:100%;object-fit:cover;display:block;}
+
+/* Footer */
+.cs-foot{margin-top:112px;padding:40px 0 64px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px 28px;align-items:baseline;justify-content:space-between;}
+.foot-links{display:flex;gap:22px;}
+.foot-links a{font-family:var(--mono);font-size:var(--label);letter-spacing:0.02em;color:var(--text);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s ease,color .2s ease;}
+.foot-links a:hover{color:var(--accent);border-color:var(--accent);}
+
+/* ---------- 5. Case study layout ---------- */
+.cs-hero{padding:6vh 0 2vh;}
+
+/* Overview + My role, side by side under the hero */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:48px;}
+.intro .label{margin-bottom:12px;}
+.meta{margin-top:16px;}
+
+/* Chapters: section title (heading medium), then paragraphs */
+.chapter{margin-top:120px;}
+.chapter > .heading-medium{margin-bottom:24px;}
+.chapter p, .intro p{max-width:var(--reading);}
+p + p{margin-top:16px;}
+
+/* Challenges live inside the "Challenges" chapter */
+.challenge{margin-top:64px;}
+.challenge:first-of-type{margin-top:40px;}
+.challenge .label{margin-bottom:12px;}
+.challenge .heading-small{margin-bottom:14px;}
+.sub{margin-top:56px;}
+.sub .heading-small{margin-bottom:14px;}
+
+/* Outcome cards */
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;}
+.outcomes > div{border:1px solid var(--line);border-radius:var(--radius);padding:32px;}
+.outcomes .heading-small{display:block;margin-bottom:12px;}
+
+/* ---------- 6. Phone (≤720px) ---------- */
+@media (max-width:720px){
+  :root{--heading-large:32px;--heading-medium:28px;--heading-small:20px;--body-medium:16px;--body-small:14px;}
+  .wrap{padding:0 22px;}
+  .cs-hero{padding:3vh 0 2vh;}
+  .intro{grid-template-columns:1fr;gap:32px;margin-top:32px;}
+  .chapter{margin-top:80px;}
+  .outcomes{grid-template-columns:1fr;}
+  .outcomes > div{padding:24px;}
+  .figure{margin:28px 0;}
+  .figure .frame{aspect-ratio:4/3;}
+  .figure--slide .frame{aspect-ratio:16/10;}
+}

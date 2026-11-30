@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Type scale options</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* Comparison sheet: each column renders the same case-study excerpt at one type scale */
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Geist',system-ui,sans-serif;background:#F3F3F1;color:#141414;-webkit-font-smoothing:antialiased;padding:32px;}
+  .sheet-head{max-width:1500px;margin:0 auto 24px;}
+  .sheet-head h1{font-size:20px;font-weight:600;}
+  .sheet-head p{color:#6B6B6B;font-size:15px;margin-top:6px;max-width:80ch;}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1500px;margin:0 auto;}
+  .opt{background:#fff;border-radius:16px;padding:40px;overflow:hidden;}
+  .opt-name{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#141414;}
+  .opt-why{font-size:14px;color:#6B6B6B;margin:6px 0 16px;line-height:1.5;}
+  .tokens{width:100%;border-collapse:collapse;font-family:'Geist Mono',monospace;font-size:12px;color:#6B6B6B;margin-bottom:40px;}
+  .tokens td{padding:5px 0;border-top:1px solid rgba(20,20,20,.08);}
+  .tokens td:nth-child(2),.tokens td:nth-child(3){text-align:right;color:#141414;}
+  .rec{display:inline-block;margin-left:8px;background:#141414;color:#fff;border-radius:99px;padding:2px 8px;font-size:11px;}
+
+  /* The excerpt — sizes come from each column's CSS variables */
+  .ex{color:#141414;}
+  .ex .h1{font-size:var(--h1);font-weight:500;line-height:1.14;letter-spacing:-.02em;}
+  .ex .intro{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;}
+  .ex .h4{font-size:var(--h4);font-weight:600;line-height:1.4;letter-spacing:-.01em;margin-bottom:8px;}
+  .ex p{font-size:var(--body);line-height:1.6;color:#6B6B6B;}
+  .ex .h3{font-size:var(--h3);font-weight:600;line-height:1.25;letter-spacing:-.015em;margin:var(--gap) 0 12px;}
+  .ex .label{display:block;font-family:'Geist Mono',monospace;font-size:var(--label);letter-spacing:.04em;text-transform:uppercase;color:#6B6B6B;margin:var(--gap) 0 10px;}
+  .ex .h2{font-size:var(--h2);font-weight:500;line-height:1.15;letter-spacing:-.02em;margin-bottom:14px;}
+  .ex .small{font-size:var(--small);}
+  .ex .img{margin-top:20px;aspect-ratio:16/7;border-radius:12px;background:#F3F3F1;}
+
+  .now{--h1:50px;--h2:32px;--h3:20px;--h4:16.8px;--body:16.8px;--small:15.2px;--label:11.5px;--gap:56px;}
+  .a  {--h1:48px;--h2:36px;--h3:24px;--h4:18px;--body:17px;--small:15px;--label:12px;--gap:64px;}
+  .b  {--h1:56px;--h2:44px;--h3:28px;--h4:20px;--body:18px;--small:16px;--label:12px;--gap:72px;}
+  .c  {--h1:40px;--h2:30px;--h3:22px;--h4:17px;--body:16px;--small:14px;--label:11px;--gap:56px;}
+
+  @media (max-width:1000px){ .grid{grid-template-columns:1fr;} body{padding:16px;} .opt{padding:24px;} }
+</style>
+</head>
+<body>
+  <div class="sheet-head">
+    <h1>Case-study type scale: 3 options + current</h1>
+    <p>Same font (Geist), same weights; only the sizes change. Challenge titles are the biggest heading after the page title in every option. The sizes shown are for desktop; on phones every heading shrinks about 35%.</p>
+  </div>
+
+  <div class="grid">
+    <!-- CURRENT -->
+    <section class="opt now">
+      <div class="opt-name">Current draft</div>
+      <div class="opt-why">Section titles are the same size as body text, so the page reads flat.</div>
+      <table class="tokens">
+        <tr><td>Page title</td><td>50</td></tr><tr><td>Challenge title</td><td>32</td></tr><tr><td>Section title</td><td>20</td></tr><tr><td>Subhead</td><td>16.8</td></tr><tr><td>Body</td><td>16.8</td></tr><tr><td>Small</td><td>15.2</td></tr><tr><td>Label</td><td>11.5</td></tr>
+      </table>
+      <div class="ex">
+        <div class="h1">LinkedIn Learning Agent in ChatGPT and Microsoft Copilot. I led the design, end to end.</div>
+        <div class="intro"><div><div class="h4">Overview</div><p>People had started learning new skills by asking AI assistants, not by visiting a learning site.</p></div><div><div class="h4">My role</div><p>I was the lead product designer, end to end.</p></div></div>
+        <div class="h3">The problem</div>
+        <p>Behavior has changed and everyone's using AI platforms to learn new skills. How can we better be in their flow?</p>
+        <span class="label">Challenge 01</span>
+        <div class="h2">One question, a million possible answers</div>
+        <p class="small">In a chat, the assistant decides what to show, not the person. I defined the few response formats that were actually useful.</p>
+        <div class="img"></div>
+      </div>
+    </section>
+
+    <!-- A -->
+    <section class="opt a">
+      <div class="opt-name">A · Balanced <span class="rec">Recommended</span></div>
+      <div class="opt-why">Each level is about 1.35× the one below, so every step is easy to tell apart. Section titles finally read as headers, and challenges still lead.</div>
+      <table class="tokens">
+        <tr><td>Page title</td><td>48</td></tr><tr><td>Challenge title</td><td>36</td></tr><tr><td>Section title</td><td>24</td></tr><tr><td>Subhead</td><td>18</td></tr><tr><td>Body</td><td>17</td></tr><tr><td>Small</td><td>15</td></tr><tr><td>Label</td><td>12</td></tr>
+      </table>
+      <div class="ex">
+        <div class="h1">LinkedIn Learning Agent in ChatGPT and Microsoft Copilot. I led the design, end to end.</div>
+        <div class="intro"><div><div class="h4">Overview</div><p>People had started learning new skills by asking AI assistants, not by visiting a learning site.</p></div><div><div class="h4">My role</div><p>I was the lead product designer, end to end.</p></div></div>
+        <div class="h3">The problem</div>
+        <p>Behavior has changed and everyone's using AI platforms to learn new skills. How can we better be in their flow?</p>
+        <span class="label">Challenge 01</span>
+        <div class="h2">One question, a million possible answers</div>
+        <p class="small">In a chat, the assistant decides what to show, not the person. I defined the few response formats that were actually useful.</p>
+        <div class="img"></div>
+      </div>
+    </section>
+
+    <!-- B -->
+    <section class="opt b">
+      <div class="opt-name">B · Editorial</div>
+      <div class="opt-why">Closest to the reference site. Big, confident headings that read like a magazine, but they need more space and make long titles wrap to 3+ lines.</div>
+      <table class="tokens">
+        <tr><td>Page title</td><td>56</td></tr><tr><td>Challenge title</td><td>44</td></tr><tr><td>Section title</td><td>28</td></tr><tr><td>Subhead</td><td>20</td></tr><tr><td>Body</td><td>18</td></tr><tr><td>Small</td><td>16</td></tr><tr><td>Label</td><td>12</td></tr>
+      </table>
+      <div class="ex">
+        <div class="h1">LinkedIn Learning Agent in ChatGPT and Microsoft Copilot. I led the design, end to end.</div>
+        <div class="intro"><div><div class="h4">Overview</div><p>People had started learning new skills by asking AI assistants, not by visiting a learning site.</p></div><div><div class="h4">My role</div><p>I was the lead product designer, end to end.</p></div></div>
+        <div class="h3">The problem</div>
+        <p>Behavior has changed and everyone's using AI platforms to learn new skills. How can we better be in their flow?</p>
+        <span class="label">Challenge 01</span>
+        <div class="h2">One question, a million possible answers</div>
+        <p class="small">In a chat, the assistant decides what to show, not the person. I defined the few response formats that were actually useful.</p>
+        <div class="img"></div>
+      </div>
+    </section>
+
+    <!-- C -->
+    <section class="opt c">
+      <div class="opt-name">C · Compact</div>
+      <div class="opt-why">Closest to your homepage's small, quiet type. Clear steps, but less drama, so the visuals carry more of the page.</div>
+      <table class="tokens">
+        <tr><td>Page title</td><td>40</td></tr><tr><td>Challenge title</td><td>30</td></tr><tr><td>Section title</td><td>22</td></tr><tr><td>Subhead</td><td>17</td></tr><tr><td>Body</td><td>16</td></tr><tr><td>Small</td><td>14</td></tr><tr><td>Label</td><td>11</td></tr>
+      </table>
+      <div class="ex">
+        <div class="h1">LinkedIn Learning Agent in ChatGPT and Microsoft Copilot. I led the design, end to end.</div>
+        <div class="intro"><div><div class="h4">Overview</div><p>People had started learning new skills by asking AI assistants, not by visiting a learning site.</p></div><div><div class="h4">My role</div><p>I was the lead product designer, end to end.</p></div></div>
+        <div class="h3">The problem</div>
+        <p>Behavior has changed and everyone's using AI platforms to learn new skills. How can we better be in their flow?</p>
+        <span class="label">Challenge 01</span>
+        <div class="h2">One question, a million possible answers</div>
+        <p class="small">In a chat, the assistant decides what to show, not the person. I defined the few response formats that were actually useful.</p>
+        <div class="img"></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
