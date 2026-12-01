@@ -20,13 +20,6 @@
         <h1 class="heading-large">LinkedIn Learning Agent in ChatGPT and Microsoft Copilot. I led the design, end to end.</h1>
       </header>
 
-      <!-- Hero video -->
-      <figure class="figure">
-        <div class="frame">
-          <video src="assets/project-mcp-web.mp4" poster="assets/project-mcp-web-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
-        </div>
-      </figure>
-
       <!-- Overview + My role -->
       <section class="intro">
         <div>
@@ -40,10 +33,27 @@
         </div>
       </section>
 
+      <!-- Hero video -->
+      <figure class="figure">
+        <div class="frame">
+          <video src="assets/project-mcp-web.mp4" poster="assets/project-mcp-web-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+        </div>
+      </figure>
+
       <!-- The problem -->
       <section class="chapter">
         <h2 class="heading-medium">The problem</h2>
         <p class="body-medium">Behavior has changed and everyone's using AI platforms to learn new skills: from our enterprise customers to their employees, our end users. How can we better be in their flow?</p>
+        <!-- Deck slides: what I explored → what customers told us → what we built first -->
+        <figure class="figure figure--slide">
+          <div class="frame"><img src="assets/lil-mcp-explorations.png" alt="ChatGPT career plan explorations: four early concepts for a personalized learning plan" loading="lazy" /></div>
+        </figure>
+        <figure class="figure figure--slide">
+          <div class="frame"><img src="assets/lil-mcp-research-insights.png" alt="Research insights: practice exercises were secondary; career features were great but not as important as videos" loading="lazy" /></div>
+        </figure>
+        <figure class="figure figure--slide">
+          <div class="frame"><img src="assets/lil-mcp-mvp-requirements.png" alt="MVP requirements table: personalized videos and authentication P0 for MVP; articles and career development P1 for V2; practice P2 for the future" loading="lazy" /></div>
+        </figure>
       </section>
 
 
@@ -53,7 +63,6 @@
 
         <!-- Challenge 1 -->
         <div class="challenge">
-          <span class="label">Challenge 01</span>
           <h3 class="heading-small">One question, a million possible answers</h3>
           <p class="body-small">In a chat, the assistant decides what to show, not the person. I defined the few response formats that were actually useful (a single video, a carousel, or a full course) and the rules for when the assistant should reach for each.</p>
           <figure class="figure figure--slide">
@@ -67,13 +76,11 @@
 
         <!-- Challenge 2 -->
         <div class="challenge">
-          <span class="label">Challenge 02</span>
           <h3 class="heading-small">Designing on patterns I didn't own</h3>
-          <p class="body-small">ChatGPT and Copilot each had their own chat patterns: new, still changing, and owned by someone else. I mapped both systems before designing for either.</p>
+          <p class="body-small">ChatGPT and Copilot each had their own chat patterns: new, still changing, and owned by someone else. I mapped both systems before designing for either, then built one LinkedIn Learning component library that feels native in each. It gave the team a consistent experience across assistants, from the MVP through future versions.</p>
           <figure class="figure figure--slide">
             <div class="frame"><img src="assets/challenge2-chatgpt-components.png" alt="LinkedIn Learning components designed for ChatGPT" loading="lazy" /></div>
           </figure>
-          <p class="body-small">Then I built one LinkedIn Learning component library that feels native in each. It gave the team a consistent experience across assistants, from the MVP through future versions.</p>
           <figure class="figure figure--slide">
             <div class="frame"><img src="assets/challenge2-copilot-components.png" alt="LinkedIn Learning components designed for Microsoft Copilot" loading="lazy" /></div>
           </figure>
