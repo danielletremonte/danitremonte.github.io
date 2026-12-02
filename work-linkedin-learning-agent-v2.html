@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <div class="wrap">
@@ -43,10 +43,20 @@
       <section class="chapter">
         <h2 class="heading-medium">The problem</h2>
         <p class="body-medium">Behavior has changed and everyone's using AI platforms to learn new skills: from our enterprise customers to their employees, our end users. How can we better be in their flow?</p>
-        <!-- Deck slide 12: what research told us to build first -->
-        <figure class="figure figure--slide">
-          <div class="frame"><img src="assets/lil-mcp-mvp-requirements.png" alt="MVP requirements table: personalized videos and authentication P0 for MVP; articles and career development P1 for V2; practice P2 for the future" loading="lazy" /></div>
-        </figure>
+        <!-- MVP requirements (deck slide 12, rebuilt as a table) -->
+        <h3 class="heading-small" style="margin-top:48px">What research told us to build first</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Feature</th><th>User need</th><th>Priority</th><th>Launch</th></tr></thead>
+            <tbody>
+              <tr><td>Personalized videos</td><td class="dots">●●●</td><td>P0</td><td>MVP</td></tr>
+              <tr><td>Authentication</td><td class="dots">●●●</td><td>P0</td><td>MVP</td></tr>
+              <tr><td>Non-video articles and courses</td><td class="dots">●●</td><td>P1</td><td>V2</td></tr>
+              <tr><td>Career development and coaching</td><td class="dots">●●</td><td>P1</td><td>V2</td></tr>
+              <tr><td>Practice (role play, prompt exercises, quizzes)</td><td class="dots">●</td><td>P2</td><td>Future</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
 
@@ -54,36 +64,94 @@
       <section class="chapter">
         <h2 class="heading-medium">Challenges and exploration</h2>
 
-        <!-- Challenge 1: deck slides 15, 16, 17 -->
+        <!-- Challenge 1 (deck slides 15–17, rebuilt in the site's styles) -->
         <div class="challenge">
-          <figure class="figure figure--slide">
-            <div class="frame"><img src="assets/lil-mcp-challenge1-intro.png" alt="Challenge 1: a chat question can have a million possible answers — response formats, when the LLM reaches for each, response depths, and edge cases" loading="lazy" /></div>
-          </figure>
-          <figure class="figure figure--slide">
-            <div class="frame"><img src="assets/lil-mcp-challenge1-formats.png" alt="The same question answered in different response formats inside ChatGPT" loading="lazy" /></div>
-          </figure>
-          <figure class="figure figure--slide">
-            <div class="frame"><img src="assets/lil-mcp-challenge1-mvp-explorations.png" alt="MVP explorations: when to show each format and how deep the response goes" loading="lazy" /></div>
-          </figure>
+          <h3 class="heading-small">A chat question can have a million possible answers.</h3>
+          <p class="body-small">I had to define:</p>
+          <ol class="steps-list">
+            <li><span class="n">01</span>Response formats that were actually useful</li>
+            <li><span class="n">02</span>When the LLM should reach for each format</li>
+            <li><span class="n">03</span>Different response depths</li>
+            <li><span class="n">04</span>Different edge cases</li>
+          </ol>
+          <p class="group-title">MVP explorations</p>
+          <div class="panel explore">
+            <dl class="facts-list">
+              <dt>Format</dt><dd>Multiple videos</dd>
+              <dt>When to show</dt><dd>If there are many relevant videos</dd>
+              <dt>Depth</dt><dd>Medium. User needs to select a video first before watching the preview. Gives optionality, better chances of the user watching.</dd>
+            </dl>
+            <div class="phones">
+              <img src="assets/lil-mcp/c1-multi-1.png" alt="ChatGPT on iPhone answering with a carousel of LinkedIn Learning videos" loading="lazy" />
+              <img src="assets/lil-mcp/c1-multi-2.png" alt="ChatGPT on iPhone answering with a carousel of LinkedIn Learning videos" loading="lazy" />
+              <img src="assets/lil-mcp/c1-multi-3.png" alt="ChatGPT on iPhone answering with a carousel of LinkedIn Learning videos" loading="lazy" />
+            </div>
+          </div>
+          <div class="panel explore">
+            <dl class="facts-list">
+              <dt>Format</dt><dd>Single video</dd>
+              <dt>When to show</dt><dd>If we know the user well; if there are few relevant videos</dd>
+              <dt>Depth</dt><dd>Not as much. User watches the preview right away. If it's not highly relevant, we lose the user.</dd>
+            </dl>
+            <div class="phones">
+              <img src="assets/lil-mcp/c1-single-1.png" alt="ChatGPT on iPhone answering with a single LinkedIn Learning video" loading="lazy" />
+              <img src="assets/lil-mcp/c1-single-2.png" alt="ChatGPT on iPhone answering with a single LinkedIn Learning video" loading="lazy" />
+              <img src="assets/lil-mcp/c1-single-3.png" alt="ChatGPT on iPhone answering with a single LinkedIn Learning video" loading="lazy" />
+            </div>
+          </div>
         </div>
 
-        <!-- Challenge 2: deck slides 21, 25, 26, 28, 29 -->
+        <!-- Challenge 2 (deck slides 21, 25, 26, 28, 29, rebuilt in the site's styles) -->
         <div class="challenge">
-          <figure class="figure figure--slide">
-            <div class="frame"><img src="assets/lil-mcp-challenge2-intro.png" alt="Challenge 2: designing with shifting patterns in ChatGPT and Copilot" loading="lazy" /></div>
-          </figure>
-          <figure class="figure figure--slide">
-            <div class="frame"><img src="assets/lil-mcp-challenge2-connect.png" alt="ChatGPT and LinkedIn components: connect modal and app composer" loading="lazy" /></div>
-          </figure>
-          <figure class="figure figure--slide">
-            <div class="frame"><img src="assets/lil-mcp-challenge2-components.png" alt="LinkedIn Learning components inside ChatGPT: inline cards and carousels" loading="lazy" /></div>
-          </figure>
-          <figure class="figure figure--slide">
-            <div class="frame"><img src="assets/lil-mcp-challenge2-loading.png" alt="Loading states for the carousel and video" loading="lazy" /></div>
-          </figure>
-          <figure class="figure figure--slide">
-            <div class="frame"><img src="assets/lil-mcp-challenge2-app-page.png" alt="Copilot app page and full-page view for the LinkedIn Learning Agent" loading="lazy" /></div>
-          </figure>
+          <h3 class="heading-small">Designing with shifting patterns.</h3>
+          <p class="body-small">ChatGPT and Copilot each had their own patterns which were new, unstable, and owned by someone else. I had to learn both systems before I could design for either.</p>
+
+          <p class="group-title">ChatGPT &amp; LinkedIn components</p>
+          <div class="panel">
+            <span class="label">Connect modal</span>
+            <div class="panel-row">
+              <div style="flex:0.98"><img src="assets/lil-mcp/c2-connect-web.png" alt="Connect LinkedIn Learning to ChatGPT, web modal" loading="lazy" /></div>
+              <div style="flex:0.51"><img src="assets/lil-mcp/c2-connect-phone.png" alt="Connect LinkedIn Learning to ChatGPT, iPhone" loading="lazy" /></div>
+            </div>
+          </div>
+          <div class="panel">
+            <span class="label">App composer</span>
+            <div class="panel-stack">
+              <img src="assets/lil-mcp/c2-composer-1.png" alt="ChatGPT composer on iPhone" loading="lazy" class="narrow" />
+              <img src="assets/lil-mcp/c2-composer-2.png" alt="ChatGPT composer on iPhone with LinkedIn Learning selected" loading="lazy" class="narrow" />
+              <img src="assets/lil-mcp/c2-composer-3.png" alt="ChatGPT composer on web" loading="lazy" />
+              <img src="assets/lil-mcp/c2-composer-4.png" alt="ChatGPT composer on web with LinkedIn Learning selected" loading="lazy" />
+            </div>
+          </div>
+          <div class="panel">
+            <span class="label">Video</span>
+            <div class="panel-row">
+              <div style="flex:0.82"><img src="assets/lil-mcp/c2-video-small.png" alt="LinkedIn Learning video card, compact" loading="lazy" /></div>
+              <div style="flex:1.5"><img src="assets/lil-mcp/c2-video-large.png" alt="LinkedIn Learning video player expanded in the chat" loading="lazy" /></div>
+            </div>
+          </div>
+          <div class="panel">
+            <span class="label">Carousel</span>
+            <div class="panel-row">
+              <div style="flex:1.15"><img src="assets/lil-mcp/c2-carousel-small.png" alt="LinkedIn Learning carousel, mobile width" loading="lazy" /></div>
+              <div style="flex:2.16"><img src="assets/lil-mcp/c2-carousel-large.png" alt="LinkedIn Learning carousel, desktop width" loading="lazy" /></div>
+            </div>
+          </div>
+
+          <p class="group-title">Copilot &amp; LinkedIn components</p>
+          <div class="panel">
+            <div class="panel-stack">
+              <div><span class="label">Carousel</span><img src="assets/lil-mcp/c2-copilot-carousel.png" alt="LinkedIn Learning carousel in Copilot" loading="lazy" /></div>
+              <div><span class="label">Video</span><img src="assets/lil-mcp/c2-copilot-video.png" alt="LinkedIn Learning video in Copilot" loading="lazy" /></div>
+              <div><span class="label">Loading state</span><img src="assets/lil-mcp/c2-copilot-loading.png" alt="Loading state for the carousel in Copilot" loading="lazy" /></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-row">
+              <div style="flex:1"><span class="label">App page</span><img src="assets/lil-mcp/c2-copilot-app-page.png" alt="LinkedIn Learning Agent app page in Copilot" loading="lazy" /></div>
+              <div style="flex:1"><span class="label">Full page</span><img src="assets/lil-mcp/c2-copilot-full-page.png" alt="LinkedIn Learning full-page view in Copilot" loading="lazy" /></div>
+            </div>
+          </div>
         </div>
 
         <!-- HIDDEN for now (kept for later): original challenge titles, copy and images

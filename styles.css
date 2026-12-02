@@ -116,3 +116,48 @@ p + p{margin-top:16px;}
   .figure .frame{aspect-ratio:4/3;}
   .figure--slide .frame{aspect-ratio:16/10;}
 }
+
+/* ---------- 7. Showcase components (mockups on the site's own surface) ---------- */
+/* Panel: soft gray card that holds product mockups */
+.panel{background:var(--surface);border-radius:var(--radius);padding:40px;margin:24px 0;}
+.panel img{display:block;width:100%;height:auto;}
+.panel .label{margin-bottom:14px;}
+/* Row of items; give each item style="flex:<width/height>" so images line up at equal height */
+.panel-row{display:flex;gap:32px;align-items:flex-start;}
+.panel-row > *{flex-basis:0;min-width:0;}
+.panel-stack{display:flex;flex-direction:column;gap:32px;}
+.panel-stack img.narrow{max-width:420px;}
+/* Three phones side by side */
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+
+/* Group title inside a chapter (e.g. "ChatGPT & LinkedIn components") */
+.group-title{font-size:var(--body-medium);font-weight:500;color:var(--text);margin:48px 0 0;}
+
+/* Numbered list in body text */
+.steps-list{list-style:none;margin-top:16px;max-width:var(--reading);}
+.steps-list li{display:flex;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:var(--body-small);color:var(--text);}
+.steps-list li:last-child{border-bottom:1px solid var(--line);}
+.steps-list .n{font-family:var(--mono);font-size:var(--label);color:var(--muted);padding-top:3px;min-width:20px;}
+
+/* Exploration: facts on the left, phones on the right */
+.explore{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start;}
+.facts-list dt{font-family:var(--mono);font-size:var(--label);letter-spacing:0.04em;text-transform:uppercase;color:var(--muted);margin-top:20px;}
+.facts-list dt:first-child{margin-top:0;}
+.facts-list dd{font-size:var(--body-small);line-height:1.5;color:var(--text);margin-top:4px;}
+
+/* Data table */
+.table-wrap{overflow-x:auto;margin-top:24px;}
+.table{width:100%;border-collapse:collapse;font-size:var(--body-small);}
+.table th{font-family:var(--mono);font-size:var(--label);letter-spacing:0.04em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:0 16px 12px 0;border-bottom:1px solid var(--text);}
+.table td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);color:var(--text);white-space:nowrap;}
+.table td:first-child{white-space:normal;}
+.table .dots{letter-spacing:2px;}
+
+@media (max-width:720px){
+  .panel{padding:20px;}
+  .panel-row{flex-direction:column;gap:24px;}
+  .panel-row > *{flex-basis:auto;width:100%;}
+  .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -20px;padding:0 20px;}
+  .phones img{flex:0 0 62%;scroll-snap-align:center;}
+  .explore{grid-template-columns:1fr;gap:20px;}
+}
