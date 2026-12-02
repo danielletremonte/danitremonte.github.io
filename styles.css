@@ -39,7 +39,7 @@
 
   /* Layout */
   --maxw:1040px;          /* page width */
-  --reading:64ch;         /* max paragraph line length */
+  --reading:640px;        /* max line length for the page title and paragraphs */
   --radius:14px;          /* media + card corners */
 }
 
@@ -78,6 +78,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16
 
 /* ---------- 5. Case study layout ---------- */
 .cs-hero{padding:6vh 0 2vh;}
+.cs-hero h1{max-width:var(--reading);}
 
 /* Overview + Impact, stacked, same title style as chapters */
 .intro{display:flex;flex-direction:column;gap:56px;margin-top:56px;}
@@ -103,7 +104,8 @@ p + p{margin-top:16px;}
 
 /* Outcome cards */
 .outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;}
-.outcomes > div{border:1px solid var(--line);border-radius:var(--radius);padding:32px;}
+.outcomes > div{background:#FFFFFF;border-radius:var(--radius);padding:32px;
+  box-shadow:0 1px 2px rgba(17,17,17,0.04), 0 12px 30px rgba(17,17,17,0.08);}
 .outcomes .heading-small{display:block;margin-bottom:12px;}
 
 /* ---------- 6. Phone (≤720px) ---------- */
@@ -132,11 +134,18 @@ p + p{margin-top:16px;}
 .panel-stack{display:flex;flex-direction:column;gap:32px;}
 .panel-stack img.narrow{max-width:420px;}
 /* Three phones side by side */
-.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:880px;margin:0 auto;}
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:48px;}
+.phones > img,.phones > figure{width:240px;flex:0 1 240px;}
+.phones img,.mock{filter:drop-shadow(0 10px 24px rgba(17,17,17,0.14));}
 .phones figure{margin:0;}
 .phones figcaption{margin-top:12px;text-align:center;font-size:var(--body-small);color:var(--muted);}
 /* Caption under a panel's content, e.g. "Case: multiple videos" */
 .panel-caption{display:block;text-align:center;margin-top:24px;}
+/* Mockup groups at their natural size, centered, 48px apart */
+.mock-row{display:flex;justify-content:center;align-items:flex-start;gap:48px;}
+.mock-col{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.mock-group + .mock-group{margin-top:40px;}
+.panel img.mock{width:auto;max-width:100%;}
 
 /* Group title inside a chapter (e.g. "ChatGPT & LinkedIn components") */
 .group-title{font-family:var(--display);font-weight:500;font-size:var(--heading-small);line-height:1.25;letter-spacing:-0.015em;color:var(--text);margin:56px 0 0;}
@@ -145,6 +154,14 @@ p + p{margin-top:16px;}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;list-style:none;}
 .cards li{display:flex;align-items:center;background:#111111;color:#FAF8F3;border-radius:16px;padding:20px;min-height:116px;
   font-family:var(--display);font-weight:500;font-size:var(--body-medium);line-height:1.35;letter-spacing:-0.01em;}
+
+/* Two big black cards with a title and a list (deck slide 40) */
+.cards-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;}
+.cards-2 > div{background:#111111;color:#FAF8F3;border-radius:16px;padding:32px;}
+.cards-2 h3{font-family:var(--display);font-weight:600;font-size:var(--heading-small);letter-spacing:-0.015em;margin-bottom:20px;}
+.cards-2 ul{list-style:none;display:flex;flex-direction:column;gap:14px;}
+.cards-2 li{display:flex;align-items:center;gap:12px;font-size:var(--body-medium);font-weight:500;}
+.cards-2 li img{width:28px;height:28px;border-radius:6px;}
 
 /* Exploration: facts on the left, phones on the right */
 .explore{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start;}
@@ -167,7 +184,10 @@ p + p{margin-top:16px;}
   .panel-row{flex-direction:column;gap:24px;}
   .panel-row > *{flex-basis:auto;width:100%;}
   .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -20px;padding:0 20px;}
-  .phones > img,.phones > figure{flex:0 0 62%;scroll-snap-align:center;}
+  .phones{justify-content:flex-start;}
+  .phones > img,.phones > figure{flex:0 0 62%;width:auto;scroll-snap-align:center;}
+  .mock-row{flex-direction:column;align-items:center;gap:24px;}
+  .cards-2{grid-template-columns:1fr;}
   .explore{grid-template-columns:1fr;gap:20px;}
   .cards{grid-template-columns:1fr 1fr;}
   .cards li{min-height:96px;padding:16px;}

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <div class="wrap">
@@ -20,15 +20,15 @@
         <h1 class="heading-large">LinkedIn Learning Agent in ChatGPT and Microsoft Copilot. I led the design, end to end.</h1>
       </header>
 
-      <!-- Overview + Impact (copy from deck slide 2), stacked -->
+      <!-- Overview + My role, stacked -->
       <section class="intro">
         <div>
           <h2 class="heading-medium">Overview</h2>
           <p class="body-medium">As lead designer, I brought LinkedIn Learning's AI agents into other companies' LLM platforms, like Copilot and ChatGPT, so learning reached people inside the tools they already worked in.</p>
         </div>
         <div>
-          <h2 class="heading-medium">Impact</h2>
-          <p class="body-medium">The Copilot Learning Agent shipped and ChatGPT launch is planned for end of 2026.</p>
+          <h2 class="heading-medium">My role</h2>
+          <p class="body-medium">I was the lead product designer, end to end: market research, early concepts, research prototypes, the MVP, and the component library engineering built from. I worked with product, engineering, and product marketing.</p>
         </div>
       </section>
 
@@ -76,28 +76,28 @@
           </ol>
           <p class="group-title">MVP explorations</p>
           <div class="panel">
+            <span class="label">Case: multiple videos</span>
             <div class="phones">
               <img src="assets/lil-mcp/c1-multi-1.png" alt="ChatGPT on iPhone answering with a carousel of LinkedIn Learning videos" loading="lazy" />
               <img src="assets/lil-mcp/c1-multi-2.png" alt="ChatGPT on iPhone answering with a carousel of LinkedIn Learning videos" loading="lazy" />
               <img src="assets/lil-mcp/c1-multi-3.png" alt="ChatGPT on iPhone answering with a carousel of LinkedIn Learning videos" loading="lazy" />
             </div>
-            <span class="label panel-caption">Case: multiple videos</span>
           </div>
           <div class="panel">
+            <span class="label">Case: single video</span>
             <div class="phones">
               <img src="assets/lil-mcp/c1-single-1.png" alt="ChatGPT on iPhone answering with a single LinkedIn Learning video" loading="lazy" />
               <img src="assets/lil-mcp/c1-single-2.png" alt="ChatGPT on iPhone answering with a single LinkedIn Learning video" loading="lazy" />
               <img src="assets/lil-mcp/c1-single-3.png" alt="ChatGPT on iPhone answering with a single LinkedIn Learning video" loading="lazy" />
             </div>
-            <span class="label panel-caption">Case: single video</span>
           </div>
           <div class="panel">
+            <span class="label">Case: edge cases</span>
             <div class="phones">
               <figure><img src="assets/lil-mcp/c1-edge-1.png" alt="ChatGPT on iPhone when there is no matching content" loading="lazy" /><figcaption>When there is no content</figcaption></figure>
               <figure><img src="assets/lil-mcp/c1-edge-2.png" alt="ChatGPT on iPhone when the user doesn't share skills or role" loading="lazy" /><figcaption>When user doesn’t share skills / role</figcaption></figure>
               <figure><img src="assets/lil-mcp/c1-edge-3.png" alt="ChatGPT on iPhone when content is text, not video" loading="lazy" /><figcaption>When content is in text, not video</figcaption></figure>
             </div>
-            <span class="label panel-caption">Case: edge cases</span>
           </div>
         </div>
 
@@ -113,18 +113,20 @@
           <p class="group-title">ChatGPT &amp; LinkedIn components</p>
           <div class="panel">
             <span class="label">Connect modal</span>
-            <div class="panel-row">
-              <div style="flex:0.98"><img src="assets/lil-mcp/c2-connect-web.png" alt="Connect LinkedIn Learning to ChatGPT, web modal" loading="lazy" /></div>
-              <div style="flex:0.51"><img src="assets/lil-mcp/c2-connect-phone.png" alt="Connect LinkedIn Learning to ChatGPT, iPhone" loading="lazy" /></div>
+            <div class="mock-row">
+              <img class="mock" style="width:474px" src="assets/lil-mcp/c2-connect-web.png" alt="Connect LinkedIn Learning to ChatGPT, web modal" loading="lazy" />
+              <img class="mock" style="width:331px" src="assets/lil-mcp/c2-connect-phone.png" alt="Connect LinkedIn Learning to ChatGPT, iPhone" loading="lazy" />
             </div>
           </div>
           <div class="panel">
             <span class="label">App composer</span>
-            <div class="panel-stack">
-              <img src="assets/lil-mcp/c2-composer-1.png" alt="ChatGPT composer on iPhone" loading="lazy" class="narrow" />
-              <img src="assets/lil-mcp/c2-composer-2.png" alt="ChatGPT composer on iPhone with LinkedIn Learning selected" loading="lazy" class="narrow" />
-              <img src="assets/lil-mcp/c2-composer-3.png" alt="ChatGPT composer on web" loading="lazy" />
-              <img src="assets/lil-mcp/c2-composer-4.png" alt="ChatGPT composer on web with LinkedIn Learning selected" loading="lazy" />
+            <div class="mock-group mock-col">
+              <img class="mock" style="width:393px" src="assets/lil-mcp/c2-composer-1.png" alt="ChatGPT composer on iPhone" loading="lazy" />
+              <img class="mock" style="width:393px" src="assets/lil-mcp/c2-composer-2.png" alt="ChatGPT composer on iPhone with LinkedIn Learning selected" loading="lazy" />
+            </div>
+            <div class="mock-group mock-col">
+              <img class="mock" style="width:766px" src="assets/lil-mcp/c2-composer-3.png" alt="ChatGPT composer on web" loading="lazy" />
+              <img class="mock" style="width:766px" src="assets/lil-mcp/c2-composer-4.png" alt="ChatGPT composer on web with LinkedIn Learning selected" loading="lazy" />
             </div>
           </div>
           <div class="panel">
@@ -135,11 +137,10 @@
             </div>
           </div>
           <div class="panel">
-            <span class="label">Carousel</span>
-            <div class="panel-row">
-              <div style="flex:1.15"><img src="assets/lil-mcp/c2-carousel-small.png" alt="LinkedIn Learning carousel, mobile width" loading="lazy" /></div>
-              <div style="flex:2.16"><img src="assets/lil-mcp/c2-carousel-large.png" alt="LinkedIn Learning carousel, desktop width" loading="lazy" /></div>
-            </div>
+            <span class="label">Carousel · Mobile</span>
+            <img class="mock" style="width:393px" src="assets/lil-mcp/c2-carousel-small.png" alt="LinkedIn Learning carousel, mobile width" loading="lazy" />
+            <span class="label" style="margin-top:40px">Carousel · Desktop</span>
+            <img class="mock" style="width:747px" src="assets/lil-mcp/c2-carousel-large.png" alt="LinkedIn Learning carousel, desktop width" loading="lazy" />
           </div>
 
           <p class="group-title">Copilot &amp; LinkedIn components</p>
@@ -202,9 +203,9 @@
         </figure>
       </section>
 
-      <!-- Outcomes -->
+      <!-- Impact -->
       <section class="chapter">
-        <h2 class="heading-medium">Outcomes</h2>
+        <h2 class="heading-medium">Impact</h2>
         <div class="outcomes">
           <div><span class="heading-small">Shipped</span><p class="body-medium">The Learning Agent is live inside Microsoft Copilot.</p></div>
           <div><span class="heading-small">End of 2026</span><p class="body-medium">Planned ChatGPT launch, built on the same library.</p></div>
@@ -212,8 +213,28 @@
         </div>
         <p class="body-small" style="margin-top:24px">Post-launch metrics are held by Microsoft and aren't public yet.</p>
 
-        <div class="sub"><h3 class="heading-small">How I used AI along the way</h3>
-        <p class="body-medium">Besides designing an AI product, I used AI to build it. With VS Code, Claude Code, and the Figma MCP, I pulled research and PRD requirements together, prototyped in HTML, and built the component library together with engineering.</p>
+      </section>
+
+      <!-- How I used AI in the process (deck slide 40) -->
+      <section class="chapter">
+        <h2 class="heading-medium">How I used AI in the process</h2>
+        <div class="cards-2">
+          <div>
+            <h3>Tools</h3>
+            <ul>
+              <li><img src="assets/lil-mcp/icon-vscode.png" alt="" />VS Code</li>
+              <li><img src="assets/lil-mcp/icon-claude-code.png" alt="" />Claude Code</li>
+              <li><img src="assets/lil-mcp/icon-figma-mcp.png" alt="" />Figma MCP</li>
+            </ul>
+          </div>
+          <div>
+            <h3>How</h3>
+            <ul>
+              <li>Gathering data and PRD requirements</li>
+              <li>HTML prototyping</li>
+              <li>Creating library together with engineering</li>
+            </ul>
+          </div>
         </div>
       </section>
     </main>
