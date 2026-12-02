@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <div class="wrap">
@@ -191,16 +191,33 @@
       <section class="chapter">
         <h2 class="heading-medium">The MVP</h2>
         <p class="body-medium">The MVP uses a carousel and a video player that expands from the chat, patterns people already know from these assistants. They flex from one video to several, so one design covers most answers.</p>
+        <!-- ChatGPT: prototype video (deck slide 33) + desktop and mobile flows (slides 34, 35) -->
+        <p class="group-title">ChatGPT</p>
         <figure class="figure">
-          <div class="frame">
-            <video src="assets/LiL-MCP-ChatGPT.mp4?v=2" poster="assets/LiL-MCP-ChatGPT-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+          <div class="frame frame--auto">
+            <video src="assets/lil-mcp/mvp-chatgpt.mp4?v=1" poster="assets/lil-mcp/mvp-chatgpt-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
           </div>
         </figure>
+        <div class="panel wide">
+          <span class="label">Desktop flow</span>
+          <div class="wide-scroll"><img src="assets/lil-mcp/flow-chatgpt-desktop.png" alt="ChatGPT desktop flow: ask a question, LinkedIn Learning loads, a carousel of courses appears, the video opens full screen" loading="lazy" /></div>
+        </div>
+        <div class="panel wide">
+          <span class="label">Mobile flow</span>
+          <div class="wide-scroll"><img src="assets/lil-mcp/flow-chatgpt-mobile.png" alt="ChatGPT mobile flow: connect LinkedIn Learning, pick it in the composer, get a loading state, a carousel of courses, then the video with highlights" loading="lazy" /></div>
+        </div>
+
+        <!-- Copilot: prototype video (deck slide 36) + flow (slide 37) -->
+        <p class="group-title">Copilot</p>
         <figure class="figure">
-          <div class="frame">
-            <video src="assets/LiL-MCP-Copilot.mp4?v=2" poster="assets/LiL-MCP-Copilot-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+          <div class="frame frame--auto">
+            <video src="assets/lil-mcp/mvp-copilot.mp4?v=1" poster="assets/lil-mcp/mvp-copilot-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
           </div>
         </figure>
+        <div class="panel wide">
+          <span class="label">Flow</span>
+          <div class="wide-scroll"><img src="assets/lil-mcp/flow-copilot.png" alt="Copilot flow: open the LinkedIn Learning Agent, ask a question, get a loading state, then a carousel of courses" loading="lazy" /></div>
+        </div>
       </section>
 
       <!-- Impact -->
