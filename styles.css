@@ -93,6 +93,9 @@ p + p{margin-top:16px;}
 /* Challenges live inside the "Challenges" chapter */
 .challenge{margin-top:64px;}
 .challenge:first-of-type{margin-top:40px;}
+/* Challenge sections: small label above, the statement is the headline */
+.chapter > .label{margin-bottom:12px;}
+.chapter > .heading-medium + .challenge{margin-top:0;}
 .challenge .label{margin-bottom:12px;}
 .challenge .heading-small{margin-bottom:14px;}
 .sub{margin-top:56px;}
@@ -140,7 +143,7 @@ p + p{margin-top:16px;}
 
 /* Black cards (deck slide 15 style): short statements in a row */
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;list-style:none;}
-.cards li{background:#111111;color:#FAF8F3;border-radius:16px;padding:20px;min-height:116px;
+.cards li{display:flex;align-items:center;background:#111111;color:#FAF8F3;border-radius:16px;padding:20px;min-height:116px;
   font-family:var(--display);font-weight:500;font-size:var(--body-medium);line-height:1.35;letter-spacing:-0.01em;}
 
 /* Exploration: facts on the left, phones on the right */
