@@ -87,7 +87,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16
 
 /* Chapters: section title (heading medium), then paragraphs */
 .chapter{margin-top:120px;}
-.chapter > .heading-medium{margin-bottom:24px;}
+.chapter > .heading-medium{margin-bottom:24px;max-width:var(--reading);}
 .chapter p, .intro p{max-width:var(--reading);}
 p + p{margin-top:16px;}
 
@@ -128,13 +128,14 @@ p + p{margin-top:16px;}
   box-shadow:0 1px 2px rgba(17,17,17,0.04), 0 12px 30px rgba(17,17,17,0.08);}
 .panel img{display:block;width:100%;height:auto;}
 .panel .label{margin-bottom:14px;}
+.panel .case-label{margin-bottom:32px;}
 /* Row of items; give each item style="flex:<width/height>" so images line up at equal height */
 .panel-row{display:flex;gap:32px;align-items:flex-start;}
 .panel-row > *{flex-basis:0;min-width:0;}
 .panel-stack{display:flex;flex-direction:column;gap:32px;}
 .panel-stack img.narrow{max-width:420px;}
 /* Three phones side by side */
-.phones{display:flex;justify-content:center;align-items:flex-start;gap:48px;}
+.phones{display:flex;justify-content:center;align-items:flex-start;gap:24px;}
 .phones > img,.phones > figure{width:240px;flex:0 1 240px;}
 .phones img,.mock{filter:drop-shadow(0 10px 24px rgba(17,17,17,0.14));}
 .phones figure{margin:0;}
