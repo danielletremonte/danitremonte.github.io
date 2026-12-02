@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <div class="wrap">
@@ -20,16 +20,15 @@
         <h1 class="heading-large">LinkedIn Learning Agent in ChatGPT and Microsoft Copilot. I led the design, end to end.</h1>
       </header>
 
-      <!-- Overview + My role -->
+      <!-- Overview + Impact (copy from deck slide 2), stacked -->
       <section class="intro">
         <div>
-          <h2 class="label">Overview</h2>
-          <p class="body-medium">People had started learning new skills by asking AI assistants, not by visiting a learning site. I brought LinkedIn Learning into ChatGPT and Microsoft Copilot, so the right video or course shows up inside the chat, at the moment someone asks.</p>
+          <h2 class="heading-medium">Overview</h2>
+          <p class="body-medium">As lead designer, I brought LinkedIn Learning's AI agents into other companies' LLM platforms, like Copilot and ChatGPT, so learning reached people inside the tools they already worked in.</p>
         </div>
         <div>
-          <h2 class="label">My role</h2>
-          <p class="body-medium">I was the lead product designer, end to end: market research, early concepts, research prototypes, the MVP, and the component library engineering built from. I worked with product, engineering, and product marketing.</p>
-          <p class="meta body-small">2026 · LinkedIn Learning · ChatGPT, Microsoft Copilot</p>
+          <h2 class="heading-medium">Impact</h2>
+          <p class="body-medium">The Copilot Learning Agent shipped and ChatGPT launch is planned for end of 2026.</p>
         </div>
       </section>
 
@@ -44,13 +43,7 @@
       <section class="chapter">
         <h2 class="heading-medium">The problem</h2>
         <p class="body-medium">Behavior has changed and everyone's using AI platforms to learn new skills: from our enterprise customers to their employees, our end users. How can we better be in their flow?</p>
-        <!-- Deck slides: what I explored → what customers told us → what we built first -->
-        <figure class="figure figure--slide">
-          <div class="frame"><img src="assets/lil-mcp-explorations.png" alt="ChatGPT career plan explorations: four early concepts for a personalized learning plan" loading="lazy" /></div>
-        </figure>
-        <figure class="figure figure--slide">
-          <div class="frame"><img src="assets/lil-mcp-research-insights.png" alt="Research insights: practice exercises were secondary; career features were great but not as important as videos" loading="lazy" /></div>
-        </figure>
+        <!-- Deck slide 12: what research told us to build first -->
         <figure class="figure figure--slide">
           <div class="frame"><img src="assets/lil-mcp-mvp-requirements.png" alt="MVP requirements table: personalized videos and authentication P0 for MVP; articles and career development P1 for V2; practice P2 for the future" loading="lazy" /></div>
         </figure>
@@ -59,32 +52,66 @@
 
       <!-- Challenges -->
       <section class="chapter">
-        <h2 class="heading-medium">Challenges</h2>
+        <h2 class="heading-medium">Challenges and exploration</h2>
 
-        <!-- Challenge 1 -->
+        <!-- Challenge 1: deck slides 15, 16, 17 -->
+        <div class="challenge">
+          <figure class="figure figure--slide">
+            <div class="frame"><img src="assets/lil-mcp-challenge1-intro.png" alt="Challenge 1: a chat question can have a million possible answers — response formats, when the LLM reaches for each, response depths, and edge cases" loading="lazy" /></div>
+          </figure>
+          <figure class="figure figure--slide">
+            <div class="frame"><img src="assets/lil-mcp-challenge1-formats.png" alt="The same question answered in different response formats inside ChatGPT" loading="lazy" /></div>
+          </figure>
+          <figure class="figure figure--slide">
+            <div class="frame"><img src="assets/lil-mcp-challenge1-mvp-explorations.png" alt="MVP explorations: when to show each format and how deep the response goes" loading="lazy" /></div>
+          </figure>
+        </div>
+
+        <!-- Challenge 2: deck slides 21, 25, 26, 28, 29 -->
+        <div class="challenge">
+          <figure class="figure figure--slide">
+            <div class="frame"><img src="assets/lil-mcp-challenge2-intro.png" alt="Challenge 2: designing with shifting patterns in ChatGPT and Copilot" loading="lazy" /></div>
+          </figure>
+          <figure class="figure figure--slide">
+            <div class="frame"><img src="assets/lil-mcp-challenge2-connect.png" alt="ChatGPT and LinkedIn components: connect modal and app composer" loading="lazy" /></div>
+          </figure>
+          <figure class="figure figure--slide">
+            <div class="frame"><img src="assets/lil-mcp-challenge2-components.png" alt="LinkedIn Learning components inside ChatGPT: inline cards and carousels" loading="lazy" /></div>
+          </figure>
+          <figure class="figure figure--slide">
+            <div class="frame"><img src="assets/lil-mcp-challenge2-loading.png" alt="Loading states for the carousel and video" loading="lazy" /></div>
+          </figure>
+          <figure class="figure figure--slide">
+            <div class="frame"><img src="assets/lil-mcp-challenge2-app-page.png" alt="Copilot app page and full-page view for the LinkedIn Learning Agent" loading="lazy" /></div>
+          </figure>
+        </div>
+
+        <!-- HIDDEN for now (kept for later): original challenge titles, copy and images
+         Challenge 1 
         <div class="challenge">
           <h3 class="heading-small">One question, a million possible answers</h3>
           <p class="body-small">In a chat, the assistant decides what to show, not the person. I defined the few response formats that were actually useful (a single video, a carousel, or a full course) and the rules for when the assistant should reach for each.</p>
-          <figure class="figure figure--slide">
+          <figure class="figure figure—slide">
             <div class="frame"><img src="assets/challenge1-answer-formats.png" alt="The same question answered in multiple formats, personalized by skills and role" loading="lazy" /></div>
           </figure>
           <p class="body-small">Then I designed for what goes wrong: no matching video, no role shared, or content that only exists as text. Each one still had to end in a useful answer.</p>
-          <figure class="figure figure--slide">
+          <figure class="figure figure—slide">
             <div class="frame"><img src="assets/challenge1-edge-cases.png" alt="Edge cases: no content, no role shared, and text-only content" loading="lazy" /></div>
           </figure>
         </div>
 
-        <!-- Challenge 2 -->
+         Challenge 2 
         <div class="challenge">
           <h3 class="heading-small">Designing on patterns I didn't own</h3>
           <p class="body-small">ChatGPT and Copilot each had their own chat patterns: new, still changing, and owned by someone else. I mapped both systems before designing for either, then built one LinkedIn Learning component library that feels native in each. It gave the team a consistent experience across assistants, from the MVP through future versions.</p>
-          <figure class="figure figure--slide">
+          <figure class="figure figure—slide">
             <div class="frame"><img src="assets/challenge2-chatgpt-components.png" alt="LinkedIn Learning components designed for ChatGPT" loading="lazy" /></div>
           </figure>
-          <figure class="figure figure--slide">
+          <figure class="figure figure—slide">
             <div class="frame"><img src="assets/challenge2-copilot-components.png" alt="LinkedIn Learning components designed for Microsoft Copilot" loading="lazy" /></div>
           </figure>
         </div>
+        -->
       </section>
 
       <!-- Final MVP -->

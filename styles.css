@@ -79,9 +79,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16
 /* ---------- 5. Case study layout ---------- */
 .cs-hero{padding:6vh 0 2vh;}
 
-/* Overview + My role, side by side under the hero */
-.intro{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:48px;}
-.intro .label{margin-bottom:12px;}
+/* Overview + Impact, stacked, same title style as chapters */
+.intro{display:flex;flex-direction:column;gap:56px;margin-top:56px;}
+.intro .heading-medium{margin-bottom:24px;}
 .meta{margin-top:16px;}
 
 /* Chapters: section title (heading medium), then paragraphs */
@@ -108,7 +108,7 @@ p + p{margin-top:16px;}
   :root{--heading-large:32px;--heading-medium:28px;--heading-small:20px;--body-medium:16px;--body-small:14px;}
   .wrap{padding:0 22px;}
   .cs-hero{padding:3vh 0 2vh;}
-  .intro{grid-template-columns:1fr;gap:32px;margin-top:32px;}
+  .intro{gap:40px;margin-top:40px;}
   .chapter{margin-top:80px;}
   .outcomes{grid-template-columns:1fr;}
   .outcomes > div{padding:24px;}
