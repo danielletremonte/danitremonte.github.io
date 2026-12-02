@@ -129,15 +129,19 @@ p + p{margin-top:16px;}
 .panel-stack{display:flex;flex-direction:column;gap:32px;}
 .panel-stack img.narrow{max-width:420px;}
 /* Three phones side by side */
-.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:880px;margin:0 auto;}
+.phones figure{margin:0;}
+.phones figcaption{margin-top:12px;text-align:center;font-size:var(--body-small);color:var(--muted);}
+/* Caption under a panel's content, e.g. "Case: multiple videos" */
+.panel-caption{display:block;text-align:center;margin-top:24px;}
 
 /* Group title inside a chapter (e.g. "ChatGPT & LinkedIn components") */
 .group-title{font-family:var(--display);font-weight:500;font-size:var(--heading-small);line-height:1.25;letter-spacing:-0.015em;color:var(--text);margin:56px 0 0;}
 
 /* Black cards (deck slide 15 style): short statements in a row */
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;list-style:none;}
-.cards li{background:#111111;color:#FAF8F3;border-radius:20px;padding:28px 24px;min-height:170px;
-  font-family:var(--display);font-weight:500;font-size:var(--heading-small);line-height:1.2;letter-spacing:-0.015em;}
+.cards li{background:#111111;color:#FAF8F3;border-radius:16px;padding:20px;min-height:116px;
+  font-family:var(--display);font-weight:500;font-size:var(--body-medium);line-height:1.35;letter-spacing:-0.01em;}
 
 /* Exploration: facts on the left, phones on the right */
 .explore{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start;}
@@ -146,10 +150,10 @@ p + p{margin-top:16px;}
 .facts-list dd{font-size:var(--body-small);line-height:1.5;color:var(--text);margin-top:4px;}
 
 /* Data table (deck slide 12 style): black header, zebra rows, rounded */
-.table-wrap{overflow-x:auto;margin-top:24px;border-radius:20px;border:1px solid rgba(32,25,51,0.10);background:#FFFFFF;}
-.table{width:100%;border-collapse:collapse;font-size:var(--body-medium);}
-.table th{background:#111111;color:#FAF8F3;font-weight:400;font-size:var(--body-small);text-transform:uppercase;letter-spacing:0.02em;text-align:left;padding:18px 24px;}
-.table td{padding:20px 24px;border-top:1px solid rgba(32,25,51,0.10);color:#201933;white-space:nowrap;}
+.table-wrap{overflow-x:auto;margin-top:20px;border-radius:16px;border:1px solid rgba(32,25,51,0.10);background:#FFFFFF;}
+.table{width:100%;border-collapse:collapse;font-size:var(--body-small);}
+.table th{background:#111111;color:#FAF8F3;font-weight:400;font-size:var(--label);text-transform:uppercase;letter-spacing:0.04em;text-align:left;padding:12px 20px;}
+.table td{padding:11px 20px;border-top:1px solid rgba(32,25,51,0.10);color:#201933;white-space:nowrap;}
 .table td:first-child{white-space:normal;width:44%;}
 .table tbody tr:nth-child(even) td{background:rgba(17,17,17,0.10);}
 .table tbody tr:last-child td:first-child{color:rgba(0,0,0,0.72);}
@@ -160,9 +164,9 @@ p + p{margin-top:16px;}
   .panel-row{flex-direction:column;gap:24px;}
   .panel-row > *{flex-basis:auto;width:100%;}
   .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -20px;padding:0 20px;}
-  .phones img{flex:0 0 62%;scroll-snap-align:center;}
+  .phones > img,.phones > figure{flex:0 0 62%;scroll-snap-align:center;}
   .explore{grid-template-columns:1fr;gap:20px;}
   .cards{grid-template-columns:1fr 1fr;}
-  .cards li{min-height:120px;padding:20px;}
+  .cards li{min-height:96px;padding:16px;}
   .table th,.table td{padding:14px 16px;}
 }

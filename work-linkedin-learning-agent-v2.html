@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <div class="wrap">
@@ -75,29 +75,29 @@
             <li>Different edge cases</li>
           </ol>
           <p class="group-title">MVP explorations</p>
-          <div class="panel explore">
-            <dl class="facts-list">
-              <dt>Format</dt><dd>Multiple videos</dd>
-              <dt>When to show</dt><dd>If there are many relevant videos</dd>
-              <dt>Depth</dt><dd>Medium. User needs to select a video first before watching the preview. Gives optionality, better chances of the user watching.</dd>
-            </dl>
+          <div class="panel">
             <div class="phones">
               <img src="assets/lil-mcp/c1-multi-1.png" alt="ChatGPT on iPhone answering with a carousel of LinkedIn Learning videos" loading="lazy" />
               <img src="assets/lil-mcp/c1-multi-2.png" alt="ChatGPT on iPhone answering with a carousel of LinkedIn Learning videos" loading="lazy" />
               <img src="assets/lil-mcp/c1-multi-3.png" alt="ChatGPT on iPhone answering with a carousel of LinkedIn Learning videos" loading="lazy" />
             </div>
+            <span class="label panel-caption">Case: multiple videos</span>
           </div>
-          <div class="panel explore">
-            <dl class="facts-list">
-              <dt>Format</dt><dd>Single video</dd>
-              <dt>When to show</dt><dd>If we know the user well; if there are few relevant videos</dd>
-              <dt>Depth</dt><dd>Not as much. User watches the preview right away. If it's not highly relevant, we lose the user.</dd>
-            </dl>
+          <div class="panel">
             <div class="phones">
               <img src="assets/lil-mcp/c1-single-1.png" alt="ChatGPT on iPhone answering with a single LinkedIn Learning video" loading="lazy" />
               <img src="assets/lil-mcp/c1-single-2.png" alt="ChatGPT on iPhone answering with a single LinkedIn Learning video" loading="lazy" />
               <img src="assets/lil-mcp/c1-single-3.png" alt="ChatGPT on iPhone answering with a single LinkedIn Learning video" loading="lazy" />
             </div>
+            <span class="label panel-caption">Case: single video</span>
+          </div>
+          <div class="panel">
+            <div class="phones">
+              <figure><img src="assets/lil-mcp/c1-edge-1.png" alt="ChatGPT on iPhone when there is no matching content" loading="lazy" /><figcaption>When there is no content</figcaption></figure>
+              <figure><img src="assets/lil-mcp/c1-edge-2.png" alt="ChatGPT on iPhone when the user doesn't share skills or role" loading="lazy" /><figcaption>When user doesn’t share skills / role</figcaption></figure>
+              <figure><img src="assets/lil-mcp/c1-edge-3.png" alt="ChatGPT on iPhone when content is text, not video" loading="lazy" /><figcaption>When content is in text, not video</figcaption></figure>
+            </div>
+            <span class="label panel-caption">Case: edge cases</span>
           </div>
         </div>
 
