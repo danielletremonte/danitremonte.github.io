@@ -39,6 +39,7 @@
     .work-title{font-family:var(--display);font-weight:600;font-size:clamp(0.9rem,1.1vw,1rem);line-height:1.25;letter-spacing:-0.01em;color:var(--text);}
     .work-desc{margin-top:3px;color:var(--muted);font-size:0.9rem;max-width:700px;line-height:1.5;}
     .work-link:focus-visible{outline:2px solid var(--accent);outline-offset:8px;}
+    .work-year{font-weight:400;color:var(--muted);margin-left:8px;}  /* year/period next to the project name, quieter than the name */
 
     .site-foot{margin-top:4vh;padding:40px 0 56px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:baseline;justify-content:space-between;}
     .foot-links{display:flex;gap:22px;}
@@ -113,7 +114,7 @@
               <img src="assets/fun/santa-mailbox.jpg" alt="A personalized letter from Santa, with Santa and a reindeer on each side" />
             </div>
             <div class="work-head">
-              <h2 class="work-title">Santa Mailbox</h2>
+              <h2 class="work-title">Santa Mailbox<span class="work-year">2026</span></h2>
               <p class="work-desc">Kids send Santa a letter. AI helps him write back, and it arrives by mail.</p>
             </div>
           </a></li>
@@ -124,7 +125,7 @@
                      autoplay muted loop playsinline preload="auto"></video>
             </div>
             <div class="work-head">
-              <h2 class="work-title">Everydrop</h2>
+              <h2 class="work-title">Everydrop<span class="work-year">2024–2026</span></h2>
               <p class="work-desc">A breastfeeding app I founded and designed, live on the App Store.</p>
             </div>
           </a></li>
