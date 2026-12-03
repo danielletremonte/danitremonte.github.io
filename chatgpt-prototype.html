@@ -239,6 +239,7 @@
   .pill { position: absolute; z-index: 2; right: 12px; bottom: 60px; min-height: 48px; display: flex; align-items: center; }
   .pill span { background: #fafafa; color: #322a21; border-radius: 24px; padding: 7px 16px; font-size: 14px; font-weight: 600; line-height: 1.25; letter-spacing: -.15px; transition: background .15s; }
   .pill:hover span { background: #fff; }
+  .player:not(:hover) .pill { opacity: 0; pointer-events: none; }   /* desktop: View details only on hover */
   .video-block .md { padding-top: 16px; }
 
   /* ---------- Full-screen course view (Figma "Full screen modal") ---------- */
@@ -377,6 +378,16 @@
     .item.ruled { border-bottom: 0; position: relative; }
     .item.ruled::after { content: ""; position: absolute; left: -12px; right: -12px; bottom: 0; height: 1px; background: rgba(0,0,0,.08); }
     .fs-list > .item:last-child::after { display: none; }
+
+    /* Tapping the video opens details, so no separate button */
+    .p-info .pi-details { display: none; }
+
+    /* Details: the video + title scroll away with the list (more room to read);
+       "Videos" pins once it reaches the top; the composer floats as glass over the content */
+    .fs-body { display: flex; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .fs-stage, .fs-list { flex: none; }
+    .fs-list { overflow: visible; padding-bottom: 156px; }   /* last video clears the floating composer */
+    .fs-foot { position: absolute; z-index: 3; left: 12px; right: 12px; bottom: 0; width: auto; padding-top: 0; }
   }
 
   /* Embedded in the case study (?embed): the page shows its own caption + Restart */
@@ -848,6 +859,7 @@ function bindPlayer(v, pb) {
   // Desktop: clicking the picture plays/pauses. Touch: tapping it shows or hides the controls.
   $('.frame', v).onclick = () => {
     if (!isTouch()) return toggle();
+    if (v.classList.contains('inline') && isPhone()) return openFull(pb);   // phone: tap the video → details
     if (v.classList.contains('idle') || !pb.playing) wake(v, pb, true); else v.classList.add('idle');
   };
   $('.back', v).onclick = () => seekTo(pb, pb.t - 10);
