@@ -14,33 +14,38 @@
   <link rel="stylesheet" href="lightbox.css?v=1" />
   <script>document.documentElement.classList.add('pm');</script>
   <style>
-    /* ---- Prototype card (after Overview / My role): live phone left, title + button right ---- */
-    .proto-card{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:72px 0 40px;}
-    .proto-stage{background:#EAF1F9;border-radius:var(--radius);display:flex;justify-content:center;align-items:center;padding:40px 24px;}
-    /* The prototype runs at a real phone width (375×780) and is scaled to 75% inside a simple phone frame */
-    .proto-phone{width:299px;height:603px;border:9px solid #141414;border-radius:48px;overflow:hidden;background:#fff;
-      box-shadow:0 2px 4px rgba(17,17,17,.06),0 24px 48px rgba(17,17,17,.14);flex:none;}
-    .proto-phone iframe{width:375px;height:780px;border:0;transform:scale(.75);transform-origin:0 0;display:block;}
-    .proto-copy{padding-left:64px;}
-    .proto-title{font-family:var(--display);font-weight:500;font-size:var(--heading-medium);line-height:1.15;letter-spacing:-0.02em;color:var(--text);max-width:440px;}
-    .proto-btn{display:inline-block;margin-top:36px;padding:16px 36px;border:2px solid var(--text);border-radius:999px;
-      font-size:18px;font-weight:500;line-height:1.2;color:var(--text);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s;}
+    /* ---- Overview + My role side by side (this page only; styles.css stacks them) ---- */
+    .intro{flex-direction:row;gap:56px;}
+    .intro > div{flex:1;min-width:0;}
+
+    /* ---- Prototype card (after Overview / My role): white card, title + actions, live desktop prototype ---- */
+    .proto-card{margin:72px 0 40px;padding:32px;background:#fff;border-radius:var(--radius);
+      box-shadow:0 1px 2px rgba(17,17,17,0.04), 0 12px 30px rgba(17,17,17,0.08);}
+    .proto-head{display:flex;justify-content:space-between;align-items:center;gap:32px;margin-bottom:28px;}
+    .proto-title{font-family:var(--display);font-weight:500;font-size:var(--heading-small);line-height:1.25;letter-spacing:-0.015em;color:var(--text);max-width:440px;}
+    .proto-cta{display:flex;align-items:center;gap:24px;flex:none;}
+    /* The desktop prototype runs at 1200×750 and is scaled to the card width (script below) */
+    .proto-screen{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);border-radius:10px;}
+    .proto-screen iframe{position:absolute;top:0;left:0;width:1200px;height:750px;border:0;transform-origin:0 0;}
+    .proto-btn{display:inline-block;padding:14px 32px;border:2px solid var(--text);border-radius:999px;
+      font-size:17px;font-weight:500;line-height:1.2;color:var(--text);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s;}
     .proto-btn:hover{background:var(--text);color:#fff;}
-    .proto-restart{display:block;margin-top:18px;font:inherit;font-size:14px;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+    .proto-restart{font:inherit;font-size:14px;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
     .proto-restart:hover{color:var(--text);}
 
     /* ---- Smaller entry point in The MVP ---- */
-    .proto-mini{display:flex;align-items:center;gap:28px;margin:24px 0 40px;padding:16px 28px 16px 16px;background:#EAF1F9;border-radius:var(--radius);text-decoration:none;color:var(--text);}
-    .proto-mini img{width:200px;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:8px;flex:none;box-shadow:0 1px 2px rgba(17,17,17,.06),0 8px 20px rgba(17,17,17,.10);}
+    .proto-mini{display:flex;align-items:center;gap:28px;margin:24px 0 40px;padding:16px 28px 16px 16px;background:#fff;border-radius:var(--radius);text-decoration:none;color:var(--text);
+      box-shadow:0 1px 2px rgba(17,17,17,0.04), 0 12px 30px rgba(17,17,17,0.08);}
+    .proto-mini img{width:200px;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:8px;flex:none;border:1px solid var(--line);}
     .proto-mini-text{flex:1;display:flex;flex-direction:column;gap:6px;}
     .proto-btn--sm{margin-top:0;padding:10px 22px;font-size:15px;}
     .proto-mini:hover .proto-btn--sm{background:var(--text);color:#fff;}
 
     @media (max-width:720px){
-      .proto-card{grid-template-columns:1fr;margin:48px 0 28px;}
-      .proto-copy{padding:28px 0 0;}
-      .proto-title{font-size:var(--heading-small);}
-      .proto-btn{margin-top:24px;}
+      .intro{flex-direction:column;gap:40px;}
+      .proto-card{margin:48px 0 28px;padding:20px;}
+      .proto-head{flex-direction:column;align-items:flex-start;gap:20px;margin-bottom:20px;}
+      .proto-cta{flex-direction:row-reverse;}
       .proto-mini{flex-wrap:wrap;gap:16px;padding:16px;}
       .proto-mini img{width:100%;}
       .proto-mini-text{flex-basis:100%;}
@@ -72,14 +77,14 @@
 
       <!-- Interactive prototype: the live prototype in a phone on the left, invitation on the right -->
       <section class="proto-card">
-        <div class="proto-stage">
-          <div class="proto-phone"><iframe src="chatgpt-prototype.html?embed" title="Interactive prototype: LinkedIn Learning inside ChatGPT" allow="fullscreen" allowfullscreen></iframe></div>
-        </div>
-        <div class="proto-copy">
+        <div class="proto-head">
           <h2 class="proto-title">Try the prototype. Built with Claude and my Figma library.</h2>
-          <a class="proto-btn" href="chatgpt-prototype.html" target="_blank" rel="noopener">Check prototype</a>
-          <button class="proto-restart" type="button" data-proto-restart>Restart</button>
+          <div class="proto-cta">
+            <button class="proto-restart" type="button" data-proto-restart>Restart</button>
+            <a class="proto-btn" href="chatgpt-prototype.html" target="_blank" rel="noopener">Check prototype</a>
+          </div>
         </div>
+        <div class="proto-screen"><iframe src="chatgpt-prototype.html?embed" title="Interactive prototype: LinkedIn Learning inside ChatGPT" allow="fullscreen" allowfullscreen></iframe></div>
       </section>
 
       <!-- Hero video -->
@@ -445,16 +450,20 @@
     document.querySelectorAll('video').forEach(v => { v.muted = true; v.play().catch(() => {}); });
   </script>
   <script>
-    // Prototype card: "Restart" re-runs the prototype; it also restarts once when the card first scrolls into view,
-    // so the prompt types itself while someone is looking.
+    // Prototype card: scale the 1200px-wide desktop prototype to the card width; "Restart" re-runs it;
+    // it also restarts once when the card first scrolls into view, so the prompt types while someone is looking.
     (function () {
-      var ifr = document.querySelector('.proto-phone iframe'); if (!ifr) return;
+      var screen = document.querySelector('.proto-screen'); if (!screen) return;
+      var ifr = screen.querySelector('iframe');
+      function fit() { ifr.style.transform = 'scale(' + (screen.clientWidth / 1200) + ')'; }
+      fit();
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(screen); else window.addEventListener('resize', fit);
       function restart() { try { ifr.contentWindow.start(); } catch (e) {} }
       document.querySelector('[data-proto-restart]').addEventListener('click', restart);
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (entries, io) {
           if (entries[0].isIntersecting) { io.disconnect(); if (ifr.contentWindow && ifr.contentWindow.start) restart(); }
-        }, { threshold: 0.5 }).observe(ifr);
+        }, { threshold: 0.5 }).observe(screen);
       }
     })();
   </script>
