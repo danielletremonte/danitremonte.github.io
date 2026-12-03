@@ -17,33 +17,34 @@
     /* ---- Overview + My role side by side (this page only; styles.css stacks them) ---- */
     .intro{flex-direction:row;gap:56px;}
     .intro > div{flex:1;min-width:0;}
+    .intro .heading-medium{font-size:var(--heading-small);margin-bottom:16px;}
 
     /* ---- Prototype card (after Overview / My role): white card, title + actions, live desktop prototype ---- */
-    .proto-card{margin:72px 0 40px;padding:32px;background:#fff;border-radius:var(--radius);
-      box-shadow:0 1px 2px rgba(17,17,17,0.04), 0 12px 30px rgba(17,17,17,0.08);}
+    .proto-card{margin:24px 0 40px;padding:32px;background:#F7F7F7;border-radius:20px;}  /* same gray as the Challenge cards */
     .proto-head{display:flex;justify-content:space-between;align-items:center;gap:32px;margin-bottom:28px;}
-    .proto-title{font-family:var(--display);font-weight:500;font-size:var(--heading-small);line-height:1.25;letter-spacing:-0.015em;color:var(--text);max-width:440px;}
-    .proto-cta{display:flex;align-items:center;gap:24px;flex:none;}
+    .proto-title{font-family:var(--display);font-weight:500;font-size:var(--heading-small);line-height:1.25;letter-spacing:-0.015em;color:var(--text);}
+    .proto-cta{display:flex;align-items:center;gap:20px;flex:none;}
     /* The desktop prototype runs at 1200×750 and is scaled to the card width (script below) */
-    .proto-screen{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);border-radius:10px;}
+    .proto-screen{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff;}
     .proto-screen iframe{position:absolute;top:0;left:0;width:1200px;height:750px;border:0;transform-origin:0 0;}
-    .proto-btn{display:inline-block;padding:14px 32px;border:2px solid var(--text);border-radius:999px;
-      font-size:17px;font-weight:500;line-height:1.2;color:var(--text);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s;}
-    .proto-btn:hover{background:var(--text);color:#fff;}
-    .proto-restart{font:inherit;font-size:14px;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
-    .proto-restart:hover{color:var(--text);}
+    /* Primary: filled black pill. "Restart": same size, plain bold black text */
+    .proto-btn{display:inline-block;padding:10px 20px;border:0;border-radius:999px;background:var(--text);
+      font-size:15px;font-weight:600;line-height:1.2;color:#fff;text-decoration:none;white-space:nowrap;transition:opacity .15s;}
+    .proto-btn:hover{opacity:.82;}
+    .proto-restart{font:inherit;font-size:15px;font-weight:600;line-height:1.2;color:var(--text);background:none;border:0;padding:0;cursor:pointer;}
+    .proto-restart:hover{opacity:.65;}
 
     /* ---- Smaller entry point in The MVP ---- */
     .proto-mini{display:flex;align-items:center;gap:28px;margin:24px 0 40px;padding:16px 28px 16px 16px;background:#fff;border-radius:var(--radius);text-decoration:none;color:var(--text);
       box-shadow:0 1px 2px rgba(17,17,17,0.04), 0 12px 30px rgba(17,17,17,0.08);}
     .proto-mini img{width:200px;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:8px;flex:none;border:1px solid var(--line);}
     .proto-mini-text{flex:1;display:flex;flex-direction:column;gap:6px;}
-    .proto-btn--sm{margin-top:0;padding:10px 22px;font-size:15px;}
-    .proto-mini:hover .proto-btn--sm{background:var(--text);color:#fff;}
+    .proto-btn--sm{padding:10px 22px;background:none;border:2px solid var(--text);color:var(--text);font-weight:500;}
+    .proto-mini:hover .proto-btn--sm{background:var(--text);color:#fff;opacity:1;}
 
     @media (max-width:720px){
       .intro{flex-direction:column;gap:40px;}
-      .proto-card{margin:48px 0 28px;padding:20px;}
+      .proto-card{margin:20px 0 28px;padding:20px;}
       .proto-head{flex-direction:column;align-items:flex-start;gap:20px;margin-bottom:20px;}
       .proto-cta{flex-direction:row-reverse;}
       .proto-mini{flex-wrap:wrap;gap:16px;padding:16px;}
@@ -75,24 +76,19 @@
         </div>
       </section>
 
-      <!-- Interactive prototype: the live prototype in a phone on the left, invitation on the right -->
-      <section class="proto-card">
-        <div class="proto-head">
-          <h2 class="proto-title">Try the prototype. Built with Claude and my Figma library.</h2>
-          <div class="proto-cta">
-            <button class="proto-restart" type="button" data-proto-restart>Restart</button>
-            <a class="proto-btn" href="chatgpt-prototype.html" target="_blank" rel="noopener">Check prototype</a>
-          </div>
-        </div>
-        <div class="proto-screen"><iframe src="chatgpt-prototype.html?embed" title="Interactive prototype: LinkedIn Learning inside ChatGPT" allow="fullscreen" allowfullscreen></iframe></div>
-      </section>
-
       <!-- Hero video -->
       <figure class="figure">
         <div class="frame">
           <video src="assets/project-mcp-web.mp4" poster="assets/project-mcp-web-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
         </div>
       </figure>
+
+      <!-- Smaller entry point to the interactive prototype (the full card is in The MVP) -->
+      <a class="proto-mini" href="chatgpt-prototype.html" target="_blank" rel="noopener">
+        <img src="assets/lil-mcp/prototype-thumb.jpg" alt="The interactive prototype: a LinkedIn Learning course carousel inside a ChatGPT answer" loading="lazy" />
+        <span class="proto-mini-text"><span class="label">Interactive prototype</span><span class="heading-small">Try the prototype</span></span>
+        <span class="proto-btn proto-btn--sm">Check prototype</span>
+      </a>
 
       <!-- The problem -->
       <section class="chapter">
@@ -306,12 +302,17 @@
         <p class="body-medium">The MVP uses a carousel and a video player that expands from the chat, patterns people already know from these assistants. They flex from one video to several, so one design covers most answers.</p>
         <!-- ChatGPT: prototype video (deck slide 33) + mobile flow (slide 35) -->
         <p class="group-title">ChatGPT</p>
-        <!-- Smaller entry point to the interactive prototype -->
-        <a class="proto-mini" href="chatgpt-prototype.html" target="_blank" rel="noopener">
-          <img src="assets/lil-mcp/prototype-thumb.jpg" alt="The interactive prototype: a LinkedIn Learning course carousel inside a ChatGPT answer" loading="lazy" />
-          <span class="proto-mini-text"><span class="label">Interactive prototype</span><span class="heading-small">Try the prototype</span></span>
-          <span class="proto-btn proto-btn--sm">Check prototype</span>
-        </a>
+        <!-- Interactive prototype: title + actions, live desktop prototype -->
+        <section class="proto-card">
+          <div class="proto-head">
+            <h2 class="proto-title">Try the prototype.<br />Built with Claude and my Figma library.</h2>
+            <div class="proto-cta">
+              <button class="proto-restart" type="button" data-proto-restart>Restart</button>
+              <a class="proto-btn" href="chatgpt-prototype.html" target="_blank" rel="noopener">Open in browser</a>
+            </div>
+          </div>
+          <div class="proto-screen"><iframe src="chatgpt-prototype.html?embed" title="Interactive prototype: LinkedIn Learning inside ChatGPT" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
+        </section>
         <figure class="figure">
           <div class="frame frame--auto">
             <video src="assets/lil-mcp/mvp-chatgpt.mp4?v=1" poster="assets/lil-mcp/mvp-chatgpt-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
