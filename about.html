@@ -50,6 +50,9 @@
     .text h1{font-family:var(--display);font-weight:600;font-size:clamp(0.9rem,1.1vw,1rem);line-height:1.55;letter-spacing:-0.01em;color:var(--text);}  /* = homepage .intro-name */
     .text .bio p{margin-top:16px;font-family:var(--display);font-size:clamp(0.9rem,1.1vw,1rem);line-height:1.55;letter-spacing:-0.01em;color:var(--muted);}  /* = homepage .intro-sub */
     .text .bio p + p{margin-top:1em;}
+    /* Visually hidden, still read by screen readers */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+    .text .bio p:first-child{margin-top:0;}  /* first paragraph lines up with the top of the photo */
     .text .bio strong{font-weight:600;color:var(--text);}
     /* "Get in touch" — opens an email; underlined like the other text links */
     .text .bio .cta{color:var(--text);font-weight:500;text-decoration:none;border-bottom:1px solid var(--text);transition:opacity .2s ease;}
@@ -133,7 +136,7 @@
 
         <!-- Right: headline, bio, experience -->
         <div class="text">
-          <h1>Hi, I'm Dani.</h1>
+          <h1 class="sr-only">About Dani Tremonte</h1><!-- hidden on screen; kept for screen readers + search -->
           <div class="bio">
             <p>I'm a Senior Product Designer with 10+ years of experience at large companies and startups. I design 0→1 products and ship them in code.</p>
             <p>For 6+ years at <strong>LinkedIn</strong>, I led design for LinkedIn Learning's AI + Intelligence track (MCP integrations with ChatGPT and Copilot, AI-native design patterns) and for Notifications on the growth team, at a scale of 900M+ members. Before that: <strong>American Express</strong> and <strong>Memori</strong>.</p>
