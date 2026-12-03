@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <div class="wrap">
@@ -45,7 +45,8 @@
         <p class="body-medium">Behavior has changed and everyone's using AI platforms to learn new skills: from our enterprise customers to their employees, our end users. How can we better be in their flow?</p>
         <!-- Early exploration: research prototypes (deck slides 6 and 8) -->
         <h3 class="heading-small" style="margin-top:48px">Early exploration</h3>
-        <span class="label" style="display:block;margin-top:24px">ChatGPT · Prototype for research</span>
+        <p class="body-small" style="margin-top:12px;max-width:var(--reading)">Early concepts ranged from proactive nudges to fully conversational practice and prototypes for research. Those were vision concepts to validate how much we could push in terms of innovation.</p>
+        <span class="label" style="display:block;margin-top:32px">ChatGPT · Prototype for research</span>
         <figure class="figure" style="margin-top:14px">
           <div class="frame frame--auto">
             <video src="assets/lil-mcp/explore-chatgpt.mp4?v=1" poster="assets/lil-mcp/explore-chatgpt-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
@@ -257,7 +258,11 @@
         </figure>
         <div class="panel">
           <span class="label">Flow</span>
-          <div class="wide-scroll"><img src="assets/lil-mcp/flow-copilot.png" alt="Copilot flow: open the LinkedIn Learning Agent, ask a question, get a loading state, then a carousel of courses" loading="lazy" /></div>
+          <div class="flow-carousel">
+            <div class="flow-track"><img src="assets/lil-mcp/flow-copilot.png" alt="Copilot flow: open the LinkedIn Learning Agent, ask a question, get a loading state, then a carousel of courses" loading="lazy" /></div>
+            <button class="flow-arrow prev" type="button" aria-label="Scroll the flow back" disabled>&larr;</button>
+            <button class="flow-arrow next" type="button" aria-label="Scroll the flow forward">&rarr;</button>
+          </div>
         </div>
       </section>
 
@@ -265,9 +270,15 @@
       <section class="chapter">
         <h2 class="heading-medium">Impact</h2>
         <div class="outcomes">
-          <div><strong>Shipped</strong><p class="body-medium">The Learning Agent is live inside Microsoft Copilot.</p></div>
-          <div><strong>End of 2026</strong><p class="body-medium">Planned ChatGPT launch, built on the same library.</p></div>
-          <div><strong>1 library</strong><p class="body-medium">One set of components, reused across AI assistants.</p></div>
+          <div><img class="logo" src="assets/lil-mcp/logo-copilot.png" alt="Microsoft Copilot" /><strong>Shipped</strong><p class="body-medium">The Learning Agent is live inside Microsoft Copilot.</p></div>
+          <div><img class="logo" src="assets/lil-mcp/logo-chatgpt.png" alt="ChatGPT" /><strong>End of 2026</strong><p class="body-medium">Planned ChatGPT launch, built on the same library.</p></div>
+          <div><svg class="logo" viewBox="0 0 48 48" fill="none" stroke="#141414" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <!-- component library: four tiles (video, carousel, text, button) -->
+            <rect x="3" y="3" width="19" height="19" rx="4"/><path d="M10 8.5v8l6.5-4z" fill="#141414"/>
+            <rect x="26" y="3" width="19" height="19" rx="4"/><rect x="30" y="8" width="5" height="9" rx="1"/><rect x="37" y="8" width="4" height="9" rx="1"/>
+            <rect x="3" y="26" width="19" height="19" rx="4"/><path d="M8 32h9M8 36h9M8 40h5"/>
+            <rect x="26" y="26" width="19" height="19" rx="4"/><rect x="30" y="33" width="11" height="5" rx="2.5" fill="#141414"/>
+          </svg><strong>1 library</strong><p class="body-medium">One set of components, reused across AI assistants.</p></div>
         </div>
         <p class="body-small" style="margin-top:24px">Post-launch metrics are held by Microsoft and aren't public yet.</p>
 
@@ -307,6 +318,21 @@
   </div>
 
   <script>
+    // Flow carousel: arrows scroll the flow by most of its visible width; each arrow hides at its end.
+    document.querySelectorAll('.flow-carousel').forEach(function (box) {
+      var track = box.querySelector('.flow-track');
+      var prev = box.querySelector('.prev'), next = box.querySelector('.next');
+      function update() {
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      }
+      prev.addEventListener('click', function () { track.scrollBy({ left: -track.clientWidth * 0.8 }); });
+      next.addEventListener('click', function () { track.scrollBy({ left: track.clientWidth * 0.8 }); });
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      track.querySelector('img').addEventListener('load', update);
+      update();
+    });
     // Tabs: show one component at a time. Click a tab, or use ← → when a tab is focused.
     document.querySelectorAll('[role="tablist"]').forEach(function (list) {
       var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
