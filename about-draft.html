@@ -26,37 +26,45 @@
     .mono{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted);}
 
 
-    /* 1. Intro — headline + short paragraph on top (like aoniwang.com / jonhowell.com) */
-    .intro{padding:6vh 0 6vh;max-width:700px;}
-    .intro h1{font-family:var(--display);font-weight:500;font-size:clamp(1.8rem,4.2vw,3.1rem);line-height:1.14;letter-spacing:-0.02em;}
-    .intro p{margin-top:22px;font-size:1.05rem;line-height:1.6;}
-    .intro p + p{margin-top:1em;}
-    .intro a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);}
-    .intro a:hover{border-color:var(--accent);}
-    .todo{background:#FFF6D6;padding:0 4px;border-radius:3px;}  /* draft-only placeholder highlight */
+    /* 1. Layout — photo grid on the left, text on the right (like brianwaxham.com/about
+          and the old about.html). The photos stay in view while the text scrolls. */
+    .about{display:grid;grid-template-columns:480px minmax(0,1fr);gap:64px;align-items:start;padding:6vh 0 0;}
 
-    /* 2. Photos below — few and big. One large square (2/3 width) + two stacked beside it. */
-    .photos{display:grid;grid-template-columns:2fr 1fr;gap:16px;}
-    .photo{margin:0;display:flex;flex-direction:column;min-height:0;}
-    .photo--big{grid-row:span 2;}
-    .photo .img{flex:1;min-height:0;overflow:hidden;border-radius:12px;background:var(--surface);}
-    .photo--big .img{aspect-ratio:1/1;}
-    .photo img{width:100%;height:100%;object-fit:cover;display:block;}
-    .photo figcaption{margin-top:10px;font-size:0.85rem;color:var(--muted);line-height:1.4;}
+    /* 2. Photo grid — 3 columns of squares; the first photo fills a 2×2 block */
+    .photos{position:sticky;top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+    .tile{position:relative;margin:0;aspect-ratio:1/1;overflow:hidden;border-radius:16px;background:var(--surface);}
+    .tile--big{grid-column:span 2;grid-row:span 2;}
+    .tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1);}
+    .tile:hover img{transform:scale(1.03);}
+    /* Caption sits on the photo and fades in on hover (always shown on touch screens) */
+    .tile figcaption{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px 14px;
+      color:#fff;font-size:0.85rem;font-weight:500;line-height:1.3;
+      background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0) 55%);opacity:0;transition:opacity .25s ease;}
+    .tile:hover figcaption,.tile:focus-within figcaption{opacity:1;}
+    @media (hover:none){.tile figcaption{opacity:1;}}
     /* Empty slot until Dani adds a real-life photo */
-    .photo .img.empty{display:flex;align-items:center;justify-content:center;border:1px dashed var(--faint);background:transparent;}
-    .photo .img.empty span{font-family:var(--mono);font-size:0.7rem;color:var(--faint);text-transform:uppercase;letter-spacing:0.04em;text-align:center;padding:0 12px;}
+    .tile.empty{display:flex;align-items:center;justify-content:center;border:1px dashed var(--faint);background:transparent;}
+    .tile.empty span{font-family:var(--mono);font-size:0.62rem;color:var(--faint);text-transform:uppercase;letter-spacing:0.04em;text-align:center;padding:0 8px;}
 
-    /* 3. Experience timeline — ported from the old about.html, restyled to V5.
-          Newest first. Years in mono on the left, company + role on the right, hairline between rows. */
-    .experience{padding:10vh 0 0;max-width:700px;}
-    .experience .mono{display:block;margin-bottom:16px;}
+    /* 3. Text column — headline + bio */
+    .text{max-width:700px;}
+    .text h1{font-family:var(--display);font-weight:500;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.14;letter-spacing:-0.02em;}
+    .text .bio p{margin-top:22px;font-size:1.05rem;line-height:1.6;}
+    .text .bio p + p{margin-top:1em;}
+
+    /* 4. Experience — one row per role: logo · company + role · dates (like jonhowell.com/profile) */
+    .experience{margin-top:56px;}
+    .experience .mono{display:block;margin-bottom:12px;}
     .exp-list{list-style:none;}
-    .exp-item{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:16px 0;border-top:1px solid var(--line);}
+    .exp-item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line);}
     .exp-item:last-child{border-bottom:1px solid var(--line);}
-    .exp-year{font-family:var(--mono);font-size:0.78rem;letter-spacing:0.02em;color:var(--muted);padding-top:3px;}
-    .exp-company{font-weight:500;font-size:1rem;line-height:1.4;}
-    .exp-role{color:var(--muted);font-size:0.95rem;line-height:1.5;}
+    .exp-logo{width:40px;height:40px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+      background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);}
+    .exp-logo img,.exp-logo svg{width:100%;height:100%;object-fit:cover;display:block;}
+    .exp-logo.mono-tile{font-weight:600;font-size:1rem;color:var(--muted);}
+    .exp-company{font-weight:500;font-size:1rem;line-height:1.35;}
+    .exp-role{color:var(--muted);font-size:0.9rem;line-height:1.4;}
+    .exp-year{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.02em;color:var(--muted);white-space:nowrap;text-transform:uppercase;}
 
     /* ── Top navigation: logo left, links right ── */
     .site-nav{display:flex;align-items:center;justify-content:space-between;padding:28px 0;}
@@ -77,17 +85,17 @@
     .foot-links a{font-family:var(--mono);font-size:0.74rem;letter-spacing:0.02em;color:var(--text);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s ease;}
     .foot-links a:hover{border-color:var(--accent);}
 
+    /* Tablet and phone: photos on top, text below */
+    @media (max-width:960px){
+      .about{grid-template-columns:1fr;gap:40px;padding-top:3vh;}
+      .photos{position:static;max-width:560px;}
+    }
+
     @media (max-width:720px){
       .wrap{padding:0 22px;}
-      .intro{padding:3vh 0 5vh;}
-      /* Phone: one column, photos stacked full width */
-      .photos{grid-template-columns:1fr;}
-      .photo--big{grid-row:auto;}
-      .photo .img{flex:none;aspect-ratio:4/5;}
-      .photo--big .img{aspect-ratio:1/1;}
-      /* Phone: year sits above company + role */
-      .experience{padding-top:7vh;}
-      .exp-item{grid-template-columns:1fr;gap:4px;}
+      /* Phone: dates move under the role so nothing gets squeezed */
+      .exp-item{grid-template-columns:40px minmax(0,1fr);align-items:start;}
+      .exp-year{grid-column:2;margin-top:-10px;}
     }
   </style>
 </head>
@@ -110,59 +118,72 @@
     </nav>
 
     <main>
-      <!-- 1. Intro: headline + short personal paragraph -->
-      <header class="intro">
-        <h1>Hi, I'm Dani.</h1>
-        <p>I'm a product designer with 10+ years of experience at large companies and startups like LinkedIn, American Express and Memori. Today I run my own design practice. I offer design services to companies and build products of my own, designing and shipping with AI and Figma.</p>
-        <p>I'm at my best where new technology meets real people: turning what AI can do into products people understand and trust.</p>
-      </header>
+      <div class="about">
+        <!-- Left: photo grid. First photo is big (2×2). Swap the empty slots for real-life photos -->
+        <section class="photos" aria-label="Photos of Dani">
+          <figure class="tile tile--big" tabindex="0">
+            <img src="assets/photo-hero.jpg" alt="Dani laughing" style="object-position:50% 25%" />
+            <figcaption>Caption</figcaption>
+          </figure>
+          <figure class="tile" tabindex="0">
+            <img src="assets/photo-about.jpg" alt="Dani smiling" />
+            <figcaption>Caption</figcaption>
+          </figure>
+          <figure class="tile" tabindex="0">
+            <img src="assets/photo-sign.jpg" alt="Dani holding a sign that says Danielle Tremonte, Design" style="object-position:50% 30%" />
+            <figcaption>Caption</figcaption>
+          </figure>
+          <figure class="tile empty"><span>Life photo</span></figure>
+          <figure class="tile empty"><span>Life photo</span></figure>
+          <figure class="tile empty"><span>Life photo</span></figure>
+        </section>
 
-      <!-- 2. Photos: one big + two stacked. Swap the empty slot for a real-life photo -->
-      <section class="photos" aria-label="Photos of Dani">
-        <figure class="photo photo--big">
-          <div class="img"><img src="assets/photo-hero.jpg" alt="Dani laughing" style="object-position:50% 25%" /></div>
-          <figcaption class="todo">Caption</figcaption>
-        </figure>
-        <figure class="photo">
-          <div class="img"><img src="assets/photo-about.jpg" alt="Dani smiling" /></div>
-          <figcaption class="todo">Caption</figcaption>
-        </figure>
-        <figure class="photo">
-          <div class="img empty"><span>Life photo<br>(e.g. Brazil)</span></div>
-          <figcaption class="todo">Caption</figcaption>
-        </figure>
-      </section>
+        <!-- Right: headline, bio, experience -->
+        <div class="text">
+          <h1>Hi, I'm Dani.</h1>
+          <div class="bio">
+            <p>I'm a product designer with 10+ years of experience at large companies and startups like LinkedIn, American Express and Memori. Today I run my own design practice. I offer design services to companies and build products of my own, designing and shipping with AI and Figma.</p>
+            <p>I'm at my best where new technology meets real people: turning what AI can do into products people understand and trust.</p>
+          </div>
 
-      <!-- 3. Experience — newest first (dates carried over from the old about.html) -->
-      <section class="experience" aria-label="Experience">
-        <h2 class="mono">Experience</h2>
-        <ol class="exp-list">
+          <!-- Experience — newest first (dates carried over from the old about.html) -->
+          <section class="experience" aria-label="Experience">
+            <h2 class="mono">Experience</h2>
+            <ol class="exp-list">
           <li class="exp-item">
-            <span class="exp-year">2026 – present</span>
+            <span class="exp-logo" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#141414"/><text x="16" y="23" font-family="Georgia, serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FAFAFA">D</text></svg></span>
             <div><p class="exp-company">Independent</p><p class="exp-role">Product Designer, own design practice</p></div>
+            <span class="exp-year">2026 – Present</span>
           </li>
           <li class="exp-item">
-            <span class="exp-year">2020 – 2026</span>
+            <span class="exp-logo" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#0A66C2"/><text x="16" y="23.5" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#fff" letter-spacing="-0.5">in</text></svg></span>
             <div><p class="exp-company">LinkedIn</p><p class="exp-role">Senior Product Designer — AI + Intelligence</p></div>
+            <span class="exp-year">2020 – 2026</span>
           </li>
           <li class="exp-item">
-            <span class="exp-year">2016 – 2020</span>
+            <span class="exp-logo" aria-hidden="true"><img src="assets/logos/amex.png" alt="" /></span>
             <div><p class="exp-company">American Express</p><p class="exp-role">Senior Product Designer</p></div>
+            <span class="exp-year">2016 – 2020</span>
           </li>
           <li class="exp-item">
-            <span class="exp-year">2016</span>
+            <span class="exp-logo" aria-hidden="true"><img src="assets/logos/general-assembly.png" alt="" /></span>
             <div><p class="exp-company">General Assembly</p><p class="exp-role">Certificate, UX Design</p></div>
+            <span class="exp-year">2016</span>
           </li>
           <li class="exp-item">
-            <span class="exp-year">2015 – 2016</span>
+            <span class="exp-logo mono-tile" aria-hidden="true">M</span>
             <div><p class="exp-company">Memori</p><p class="exp-role">UX Designer</p></div>
+            <span class="exp-year">2015 – 2016</span>
           </li>
           <li class="exp-item">
-            <span class="exp-year">2012 – 2015</span>
+            <span class="exp-logo" aria-hidden="true"><img src="assets/logos/shutterstock.png" alt="" /></span>
             <div><p class="exp-company">Shutterstock</p><p class="exp-role">Digital Marketing + Enterprise Sales</p></div>
+            <span class="exp-year">2012 – 2015</span>
           </li>
-        </ol>
-      </section>
+            </ol>
+          </section>
+        </div>
+      </div>
 
     </main>
 
