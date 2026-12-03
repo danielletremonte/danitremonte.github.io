@@ -39,8 +39,9 @@
 
   /* Layout */
   --maxw:1040px;          /* page width */
-  --reading:640px;        /* max line length for paragraphs */
-  --title-width:760px;    /* max width for the page title and section titles */
+  --text-width:700px;     /* RULE: max width for ALL paragraphs and titles, on every page */
+  --reading:var(--text-width);      /* paragraphs (kept as an alias of --text-width) */
+  --title-width:var(--text-width);  /* page + section titles (alias of --text-width) */
   --radius:14px;          /* media + card corners */
 }
 
