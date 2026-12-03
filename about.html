@@ -32,7 +32,7 @@
     /* 2. Photo grid — 2 columns of squares; the first photo spans both columns (full width) */
     .photos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
     .tile{position:relative;margin:0;aspect-ratio:1/1;overflow:hidden;border-radius:16px;background:var(--surface);}
-    .tile--big{grid-column:span 2;}
+    .tile--big{grid-column:span 2;aspect-ratio:4/3;}
     .tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1);}
     .tile:hover img{transform:scale(1.03);}
     /* Caption sits on the photo and fades in on hover (always shown on touch screens) */
@@ -145,13 +145,19 @@
         <!-- Left: photo grid. First photo is big (full width). Add more real-life photos here (2 at a time keeps the grid even) -->
         <section class="photos" aria-label="Photos of Dani">
           <figure class="tile tile--big" tabindex="0">
-            <img src="assets/photo-hero.jpg" alt="Dani laughing" style="object-position:50% 25%" />
+            <img src="assets/about/glacier.jpg" alt="Dani sitting on a rock above a glacier" style="object-position:70% 50%" />
           </figure>
           <figure class="tile" tabindex="0">
-            <img src="assets/photo-about.jpg" alt="Dani smiling" />
+            <img src="assets/about/wave.jpg" alt="Dani waving in front of a glacier" style="object-position:50% 40%" />
           </figure>
           <figure class="tile" tabindex="0">
-            <img src="assets/photo-sign.jpg" alt="Dani holding a sign that says Danielle Tremonte, Design" style="object-position:50% 30%" />
+            <img src="assets/about/athens.jpg" alt="Dani in a rooftop pool looking at the Acropolis" style="object-position:50% 45%" />
+          </figure>
+          <figure class="tile" tabindex="0">
+            <img src="assets/about/machu-picchu.jpg" alt="Machu Picchu in the morning sun" style="object-position:50% 70%" />
+          </figure>
+          <figure class="tile" tabindex="0">
+            <img src="assets/about/burger.jpg" alt="A cheeseburger with crispy potatoes" />
           </figure>
         </section>
 
