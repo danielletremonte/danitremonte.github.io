@@ -103,6 +103,17 @@
       .exp-item{grid-template-columns:40px minmax(0,1fr);align-items:start;}
       .exp-year{grid-column:2;margin-top:-10px;}
     }
+  
+    /* Intro — identical to Work and Fun: circle photo + short text, same position */
+    .intro{padding:8vh 0 11vh;}
+    .intro-photo{width:108px;height:108px;border-radius:50%;object-fit:cover;display:block;margin-bottom:26px;}
+    .intro-sub{font-family:var(--display);font-weight:400;font-size:clamp(0.9rem,1.1vw,1rem);letter-spacing:-0.01em;color:var(--muted);line-height:1.55;max-width:700px;}
+    .foot{border-top:0;margin-top:4vh;padding:40px 0 56px;}  /* = Work/Fun footer */
+    @media (max-width:720px){.intro{padding:4vh 0 8vh;}}
+  
+    /* Option B: keep the two columns, but under the same intro; smaller photo column */
+    .about{grid-template-columns:400px minmax(0,1fr);padding:0;}
+    .tile{border-radius:12px;}
   </style>
 </head>
 <body>
@@ -120,6 +131,11 @@
     </nav>
 
     <main>
+      <section class="intro">
+        <h1 class="sr-only">About Dani Tremonte</h1>
+        <img class="intro-photo" src="assets/photo-about.jpg" alt="Dani Tremonte" />
+        <p class="intro-sub">I'm a Lead Product Designer with 10+ years of experience at large companies and startups. I design 0→1 products and ship them in code.</p>
+      </section>
       <div class="about">
         <!-- Left: photo grid. First photo is big (full width). Add more real-life photos here (2 at a time keeps the grid even) -->
         <section class="photos" aria-label="Photos of Dani">
@@ -136,9 +152,8 @@
 
         <!-- Right: headline, bio, experience -->
         <div class="text">
-          <h1 class="sr-only">About Dani Tremonte</h1><!-- hidden on screen; kept for screen readers + search -->
+          
           <div class="bio">
-            <p>I'm a Lead Product Designer with 10+ years of experience at large companies and startups. I design 0→1 products and ship them in code.</p>
             <p>For 6+ years at <strong>LinkedIn</strong>, I led design for LinkedIn Learning's AI + Intelligence track (MCP integrations with ChatGPT and Copilot, AI-native design patterns) and for Notifications on the growth team, at a scale of 900M+ members. Before that: <strong>American Express</strong> and <strong>Memori</strong>.</p>
             <p>Today I run my own design practice. I help companies take AI products from idea to launch, and I build my own: an iOS app live on the App Store and production websites, made with <strong>Claude Code</strong>, <strong>VS Code</strong>, <strong>Vercel</strong>, <strong>GitHub</strong> and <strong>Supabase</strong>.</p>
             <p>Want to work together? <a class="cta" href="mailto:dani.tremonte@gmail.com">Get in touch</a></p>
