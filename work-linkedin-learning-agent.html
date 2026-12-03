@@ -13,6 +13,19 @@
   <link rel="stylesheet" href="page-motion.css?v=1" />
   <link rel="stylesheet" href="lightbox.css?v=1" />
   <script>document.documentElement.classList.add('pm');</script>
+  <style>
+    /* Embedded prototype: rendered at a 1200×750 desktop size, scaled to fit the frame (see script below).
+       On phones it shows the prototype's own phone layout at full size. */
+    .proto-frame{position:relative;}
+    .proto-frame iframe{position:absolute;top:0;left:0;width:1200px;height:750px;border:0;transform-origin:0 0;background:#fff;}
+    .proto-cap{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;}
+    .proto-actions{display:flex;gap:16px;align-items:center;flex:none;white-space:nowrap;}
+    .proto-actions button,.proto-actions a{font:inherit;font-size:14px;color:var(--ink,#111);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+    @media (max-width:720px){
+      .figure .proto-frame{aspect-ratio:auto;height:640px;}
+      .proto-frame iframe{width:100%;height:100%;transform:none !important;}
+    }
+  </style>
 </head>
 <body>
   <div class="wrap">
@@ -23,6 +36,15 @@
       <header class="cs-hero">
         <h1 class="heading-large">LinkedIn Learning Agent inside ChatGPT and Copilot.</h1>
       </header>
+
+      <!-- Interactive ChatGPT prototype (chatgpt-prototype.html, embedded) -->
+      <figure class="figure proto-embed">
+        <div class="frame proto-frame"><iframe src="chatgpt-prototype.html?embed" title="Interactive prototype: LinkedIn Learning inside ChatGPT" allow="fullscreen" allowfullscreen></iframe></div>
+        <figcaption class="proto-cap">
+          <span class="label">Interactive prototype · ChatGPT</span>
+          <span class="proto-actions"><button type="button" data-proto-restart>Restart</button><a href="chatgpt-prototype.html" target="_blank" rel="noopener">Open full screen ↗</a></span>
+        </figcaption>
+      </figure>
 
       <!-- Overview + My role, stacked -->
       <section class="intro">
@@ -255,6 +277,14 @@
         <p class="body-medium">The MVP uses a carousel and a video player that expands from the chat, patterns people already know from these assistants. They flex from one video to several, so one design covers most answers.</p>
         <!-- ChatGPT: prototype video (deck slide 33) + mobile flow (slide 35) -->
         <p class="group-title">ChatGPT</p>
+        <!-- Same interactive prototype, so it can be tried in context -->
+        <figure class="figure proto-embed">
+        <div class="frame proto-frame"><iframe src="chatgpt-prototype.html?embed" title="Interactive prototype: LinkedIn Learning inside ChatGPT" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
+        <figcaption class="proto-cap">
+          <span class="label">Interactive prototype · ChatGPT</span>
+          <span class="proto-actions"><button type="button" data-proto-restart>Restart</button><a href="chatgpt-prototype.html" target="_blank" rel="noopener">Open full screen ↗</a></span>
+        </figcaption>
+      </figure>
         <figure class="figure">
           <div class="frame frame--auto">
             <video src="assets/lil-mcp/mvp-chatgpt.mp4?v=1" poster="assets/lil-mcp/mvp-chatgpt-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
@@ -391,6 +421,31 @@
     });
     // Make sure muted videos start on iOS Safari
     document.querySelectorAll('video').forEach(v => { v.muted = true; v.play().catch(() => {}); });
+  </script>
+  <script>
+    // Embedded prototype: scale the 1200px-wide prototype to the frame; restart from the caption;
+    // start the typing when each embed first scrolls into view.
+    (function () {
+      var embeds = document.querySelectorAll('.proto-embed');
+      function fit(fr) {
+        var ifr = fr.querySelector('iframe');
+        if (window.matchMedia('(max-width:720px)').matches) { ifr.style.transform = ''; return; }
+        ifr.style.transform = 'scale(' + (fr.clientWidth / 1200) + ')';
+      }
+      function restart(ifr) { try { ifr.contentWindow.start(); } catch (e) {} }
+      embeds.forEach(function (fig) {
+        var fr = fig.querySelector('.proto-frame'), ifr = fr.querySelector('iframe');
+        fit(fr);
+        if (window.ResizeObserver) new ResizeObserver(function () { fit(fr); }).observe(fr);
+        fig.querySelector('[data-proto-restart]').addEventListener('click', function () { restart(ifr); });
+        if ('IntersectionObserver' in window) {
+          var seen = false;
+          new IntersectionObserver(function (entries, io) {
+            if (!seen && entries[0].isIntersecting) { seen = true; io.disconnect(); if (ifr.contentWindow && ifr.contentWindow.start) restart(ifr); }
+          }, { threshold: 0.5 }).observe(fr);
+        }
+      });
+    })();
   </script>
   <script src="page-motion.js?v=1"></script>
   <script src="lightbox.js?v=1"></script>

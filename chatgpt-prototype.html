@@ -321,6 +321,9 @@
     .item .tx { width: auto; flex: 1; }
   }
 
+  /* Embedded in the case study (?embed): the page shows its own caption + Restart */
+  .embed .proto, .embed .proto-m { display: none !important; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   }
@@ -481,6 +484,7 @@ function videoAnswerHTML(c) {
 /* ============================================================
    Helpers
    ============================================================ */
+if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');
 const $ = (s, el = document) => el.querySelector(s);
 const isPhone = () => matchMedia('(max-width: 700px)').matches;
 const isTouch = () => matchMedia('(hover: none)').matches;   // phones/tablets: no hover
