@@ -287,6 +287,20 @@
   .proto-m { display: none; margin: 0; text-align: center; font-size: 12px; line-height: 16px; color: var(--text-secondary); }
   .proto-m button { font-weight: 600; color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
 
+  /* Phone-only pieces (hidden on desktop): keyboard, video info below the player, time badge + thin progress line */
+  .kb, .p-info, .p-badge, .p-line { display: none; }
+  .kb { position: absolute; z-index: 7; left: 0; right: 0; bottom: 0; height: 300px; background: #D1D4DA; padding-top: 3px; transition: transform .4s var(--ease-out); }
+  .kb .sugg { display: flex; align-items: center; height: 39px; font-size: 17px; letter-spacing: -.43px; color: #000; }
+  .kb .sugg span { flex: 1; text-align: center; }
+  .kb .sugg i { width: 1px; height: 25px; background: rgba(0,0,0,.1); }
+  .kb .keys { position: relative; height: 204px; margin-top: 5px; }
+  .kb .row { position: absolute; display: flex; gap: 6px; height: 42px; }
+  .kb .k { flex: 1; height: 42px; border-radius: 4.6px; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; font-size: 25px; line-height: 28px; color: #000; padding-bottom: 3px; transition: background .08s; }
+  .kb .k.sp { position: absolute; background: #ABB0BA; font-size: 16px; letter-spacing: -.31px; padding-bottom: 0; }
+  .kb .k.press { background: #ABB0BA; }
+  .kb .k.sp.press { background: #fff; }
+  .kb .em { display: flex; justify-content: space-between; align-items: flex-start; height: 55px; padding: 21px 24px 0 20px; }
+
   /* ================= Phone layout (≤700px) ================= */
   @media (max-width: 700px) {
     .rail { display: none; }                                   /* no desktop sidebar on a phone */
@@ -319,6 +333,50 @@
     .fs-list { order: 2; width: auto; min-height: 0; }
     .fs-foot { order: 3; width: calc(100% - 24px); }
     .item .tx { width: auto; flex: 1; }
+
+    /* Home: no title; the composer sits on an open keyboard (it slides away on send) */
+    .hero { display: none; }
+    .kb { display: block; }
+    .app.started .kb { transform: translateY(100%); }
+    .app:not(.started) .footer { transform: translate(-50%, -300px); }
+    .app:not(.started) .proto-m { visibility: hidden; }
+
+    /* Glass composer: no white band behind it; the composer blurs what scrolls underneath */
+    .footer { background: transparent; }
+    .composer { background: rgba(255,255,255,.72); border-color: rgba(13,13,13,.08);
+      -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+    .proto-m { display: table; margin: 0 auto; padding: 2px 10px; border-radius: 999px; background: rgba(255,255,255,.72);
+      -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+
+    /* Video answer: edge-to-edge 16:9 video, info + blue "View details" below (MVP exploration 3),
+       YouTube-style time badge + thin progress line; controls only on tap */
+    .pv { margin: 0 -16px; }
+    .pv .divider { display: none; }
+    .player.inline, .player.big { border-radius: 0; aspect-ratio: 16 / 9; }
+    .skeleton { border-radius: 0; }
+    .player .p-head, .player .pill { display: none; }
+    .p-badge { display: block; position: absolute; right: 8px; bottom: 10px; z-index: 2; padding: 2px 6px; border-radius: 6px; background: rgba(0,0,0,.6);
+      color: #fff; font-size: 12px; font-weight: 600; line-height: 16px; font-variant-numeric: tabular-nums; transition: opacity .2s; }
+    .p-line { display: block; position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 3px; background: rgba(255,255,255,.35); transition: opacity .2s; }
+    .p-line i { display: block; height: 100%; width: 0; background: var(--li-blue); }
+    .player:not(.idle) .p-badge, .player:not(.idle) .p-line { opacity: 0; }
+    .p-info { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 12px; }
+    .p-info b { font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: -.32px; color: var(--text-li); }
+    .p-info .pi-sub { font-size: 13px; line-height: 18px; color: var(--text-li-meta); }
+    .p-info .btn-li { margin-top: 10px; }
+
+    /* Details view: same edge-to-edge video + info; "Videos" larger and pinned; full-width dividers */
+    .fs-stage { display: block; padding: 0 0 4px; }
+    .fs-stage .player { border-radius: 0 !important; }
+    .player.big .frame { left: 0; right: 0; }   /* no side bars: the video fills the width */
+    .fs-stage .p-info { padding: 12px 16px 4px; }
+    .fs-list { padding: 0; }
+    .fs-list .lh { position: sticky; top: 0; z-index: 2; background: #fff; padding: 14px 20px; font-size: 20px; font-weight: 600; line-height: 26px; letter-spacing: -.4px; }
+    .sec { padding: 16px 28px; }
+    .item { margin: 0 12px; width: calc(100% - 24px); }
+    .item.ruled { border-bottom: 0; position: relative; }
+    .item.ruled::after { content: ""; position: absolute; left: -12px; right: -12px; bottom: 0; height: 1px; background: rgba(0,0,0,.08); }
+    .fs-list > .item:last-child::after { display: none; }
   }
 
   /* Embedded in the case study (?embed): the page shows its own caption + Restart */
@@ -356,6 +414,23 @@
 
     <div class="scroller" id="scroller">
       <div class="thread" id="thread"></div>
+    </div>
+
+
+    <!-- Phone home screen: iOS keyboard (built from the Figma "Keyboard - iPhone" component) -->
+    <div class="kb" id="kb" aria-hidden="true">
+      <div class="sugg"><span>“The”</span><i></i><span>the</span><i></i><span>to</span></div>
+      <div class="keys">
+        <div class="row" style="bottom:162px;left:.76%;right:.76%"><span class="k" data-k="q">q</span><span class="k" data-k="w">w</span><span class="k" data-k="e">e</span><span class="k" data-k="r">r</span><span class="k" data-k="t">t</span><span class="k" data-k="y">y</span><span class="k" data-k="u">u</span><span class="k" data-k="i">i</span><span class="k" data-k="o">o</span><span class="k" data-k="p">p</span></div>
+        <div class="row" style="bottom:108px;left:5.85%;right:5.85%"><span class="k" data-k="a">a</span><span class="k" data-k="s">s</span><span class="k" data-k="d">d</span><span class="k" data-k="f">f</span><span class="k" data-k="g">g</span><span class="k" data-k="h">h</span><span class="k" data-k="j">j</span><span class="k" data-k="k">k</span><span class="k" data-k="l">l</span></div>
+        <div class="row" style="bottom:54px;left:15.78%;right:15.78%"><span class="k" data-k="z">z</span><span class="k" data-k="x">x</span><span class="k" data-k="c">c</span><span class="k" data-k="v">v</span><span class="k" data-k="b">b</span><span class="k" data-k="n">n</span><span class="k" data-k="m">m</span></div>
+        <span class="k sp" data-k="shift" style="bottom:54px;left:.76%;right:88.04%">⇧</span>
+        <span class="k sp" style="bottom:54px;left:88.04%;right:.76%">⌫</span>
+        <span class="k sp" style="bottom:0;left:.76%;right:75.83%">ABC</span>
+        <span class="k" data-k=" " style="position:absolute;bottom:0;left:25.7%;right:25.7%;font-size:16px;letter-spacing:-.31px;padding-bottom:0">space</span>
+        <span class="k sp" style="bottom:0;left:75.83%;right:.76%">return</span>
+      </div>
+      <div class="em"><img src="assets/chatgpt-prototype/kb-emoji.svg" width="27" height="27" alt=""><img src="assets/chatgpt-prototype/kb-mic.svg" width="19" height="28" alt=""></div>
     </div>
 
     <!-- Composer -->
@@ -538,7 +613,7 @@ async function stream(root, msPerWord = 22) {
    each new question pins near the top, then the view glides down as the answer grows.
    The space under the last message is the composer height + 48px, like ChatGPT. */
 let spacer = null, turnTop = 0;
-const gapBelow = () => $('#footer').offsetHeight + 48;
+const gapBelow = () => $('#footer').offsetHeight + (isPhone() ? 8 : 48);
 function pinTurn(node) {
   if (!spacer) spacer = el('<div class="spacer"></div>');
   thread.appendChild(spacer);
@@ -580,7 +655,13 @@ async function typePrompt() {
   if (typing || typed) return; typing = true;
   input.innerHTML = '<span class="txt"></span><span class="caret"></span>';
   const txt = $('.txt', input);
-  for (const ch of PROMPT) { txt.textContent += ch; await wait(28 + Math.random() * 30); }
+  for (const ch of PROMPT) {
+    txt.textContent += ch;
+    const key = document.querySelector(`#kb [data-k="${ch === ch.toUpperCase() && ch !== ch.toLowerCase() ? 'shift' : ch.toLowerCase()}"]`)
+             || document.querySelector(`#kb [data-k="${ch.toLowerCase()}"]`);
+    if (key) { key.classList.add('press'); setTimeout(() => key.classList.remove('press'), 110); }
+    await wait(28 + Math.random() * 30);
+  }
   typing = false; typed = true;
   sendBtn.disabled = false; sendBtn.classList.add('ready');
 }
@@ -646,19 +727,22 @@ function carousel() {
 const SPEEDS = [1, 1.25, 1.5, 2];
 const playbacks = [];
 function makePlayback(course) {
-  const pb = { course, t: course.video ? 0 : 2, dur: course.video ? 18.28 : 90, playing: false, speedI: 1, sub: 'Introduction', views: new Set(), last: 0 };
+  const pb = { infos: new Set(), course, t: course.video ? 0 : 2, dur: course.video ? 18.28 : 90, playing: false, speedI: 1, sub: 'Introduction', views: new Set(), last: 0 };
   playbacks.push(pb);
   return pb;
 }
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 function draw(pb) {
   const pct = (pb.t / pb.dur) * 100;
+  pb.infos.forEach(i => { $('.pi-sub', i).textContent = pb.sub; });
   pb.views.forEach(v => {
     $('.fill', v).style.width = pct + '%';
     $('.dot', v).style.left = pct + '%';
     $('.time-label', v).textContent = `${fmt(pb.t)} / ${fmt(pb.dur)}`;
     $('.speed', v).textContent = SPEEDS[pb.speedI] + 'x';
     $('.title span', v).textContent = pb.sub;
+    $('.p-badge', v).textContent = `${fmt(pb.t)} / ${fmt(pb.dur)}`;
+    $('.p-line i', v).style.width = pct + '%';
     const play = $('.play', v);
     if (play._state !== pb.playing) {           // rebuilding it every frame swallowed clicks
       play._state = pb.playing;
@@ -668,7 +752,8 @@ function draw(pb) {
   });
 }
 // Show controls now; if playing and the pointer isn't over the video, hide them after 2.5s
-function wake(v, pb) {
+function wake(v, pb, tapped) {
+  if (isTouch() && !tapped && pb.playing) { clearTimeout(v._hideT); v.classList.add('idle'); return; }   // phones: only on tap
   v.classList.remove('idle');
   clearTimeout(v._hideT);
   v._hideT = setTimeout(() => { if (pb.playing && !v._hover) v.classList.add('idle'); }, 2500);
@@ -728,6 +813,8 @@ function playerHTML(c, big) {
       <div class="hline"></div>
     </div>
     ${big ? '' : '<button class="pill details"><span>View details</span></button>'}
+    <span class="p-badge">0:00 / 0:00</span>
+    <span class="p-line"><i></i></span>
     <div class="p-foot">
       <div class="progress"><div class="fill"></div><img class="dot" src="${A}v-scrub.svg" width="8" height="8" alt=""></div>
       <div class="p-actions">
@@ -761,7 +848,7 @@ function bindPlayer(v, pb) {
   // Desktop: clicking the picture plays/pauses. Touch: tapping it shows or hides the controls.
   $('.frame', v).onclick = () => {
     if (!isTouch()) return toggle();
-    if (v.classList.contains('idle') || !pb.playing) wake(v, pb); else v.classList.add('idle');
+    if (v.classList.contains('idle') || !pb.playing) wake(v, pb, true); else v.classList.add('idle');
   };
   $('.back', v).onclick = () => seekTo(pb, pb.t - 10);
   $('.fwd', v).onclick = () => seekTo(pb, pb.t + 10);
@@ -802,11 +889,14 @@ async function watch(i) {
     <div class="pv"><div class="divider"></div>
       <div class="pv-stage"><div class="skeleton"></div>${playerHTML(c, false).replace('player inline', 'player inline pending')}</div>
     </div>
+    <div class="p-info"><b>${c.title}</b><span class="pi-sub">Introduction</span><button class="btn-li pi-details">View details</button></div>
     <div class="md hold">${videoAnswerHTML(c)}</div>
   </section>`));
   const pb = makePlayback(c);
   const player = $('.player', block);
   bindPlayer(player, pb);
+  pb.infos.add($('.p-info', block));
+  $('.pi-details', block).onclick = () => openFull(pb);
   await wait(2200);                               // loading state (~3 passes of the highlight)
   player.classList.remove('pending');
   $('.skeleton', block).classList.add('done');
@@ -841,8 +931,9 @@ function openFull(pb) {
          <span class="im"><img src="${A}${it.img || c.img}" style="object-position:${it.pos || '50%'} 50%" alt=""></span>
          <span class="tx"><span class="tt">${it.title}</span><span class="ts">${it.meta}</span></span>
        </button>`).join('');
-  $('#fsStage').innerHTML = playerHTML(c, true);
+  $('#fsStage').innerHTML = playerHTML(c, true) + `<div class="p-info"><b>${c.title}</b><span class="pi-sub">${pb.sub}</span></div>`;
   fsView = $('.player', $('#fsStage'));
+  pb.infos.add($('#fsStage .p-info'));
   bindPlayer(fsView, pb);
   if (pb.playing) wake(fsView, pb);               // controls show briefly, then hide
   $('.prev-v', fsView).onclick = () => stepVideo(-1);
@@ -857,7 +948,7 @@ function openFull(pb) {
 function closeFull() {
   fs.classList.remove('open');
   if (fsView) $('video', fsView)?.pause();
-  if (fsPb && fsView) fsPb.views.delete(fsView);
+  if (fsPb && fsView) { fsPb.views.delete(fsView); fsPb.infos.delete($('#fsStage .p-info')); }
   fsPb = fsView = null;
 }
 // Select a video in the list; `restart` plays it from the start
