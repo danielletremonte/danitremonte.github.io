@@ -9,6 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=13" />
+  <!-- Page motion: smooth page transitions + entrance (see page-motion.css) -->
+  <link rel="stylesheet" href="page-motion.css?v=1" />
+  <script>document.documentElement.classList.add('pm');</script>
 </head>
 <body>
   <div class="wrap">
@@ -369,5 +372,6 @@
     // Make sure muted videos start on iOS Safari
     document.querySelectorAll('video').forEach(v => { v.muted = true; v.play().catch(() => {}); });
   </script>
+  <script src="page-motion.js?v=1"></script>
 </body>
 </html>

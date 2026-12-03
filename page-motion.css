@@ -1,0 +1,33 @@
+/* =========================================================
+   Page motion: smooth page-to-page transitions + entrance
+   Shared by index.html and the work pages.
+   ========================================================= */
+
+/* 1. Page-to-page: the browser crossfades between pages instead of
+      flashing white (Chrome, Edge, Safari 18.2+; others just load normally). */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: pm-fade-out .16s ease-in both; }
+::view-transition-new(root) { animation: pm-fade-in .24s ease-out both; }
+@keyframes pm-fade-out { to { opacity: 0; } }
+@keyframes pm-fade-in { from { opacity: 0; } }
+
+/* 2. Entrance: the page content rises 14px into place while fading in.
+      Only runs when the head script added .pm (so no-JS never hides content). */
+@keyframes pm-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+html.pm main { animation: pm-rise .6s cubic-bezier(.22, 1, .36, 1) .04s both; }
+html.pm .topbar,
+html.pm .site-foot,
+html.pm .cs-foot { animation: pm-fade-in .5s ease-out both; }
+
+/* 3. Scroll reveal: blocks below the fold rise in as they reach the screen
+      (page-motion.js adds .pm-reveal / .is-in). */
+html.pm .pm-reveal { opacity: 0; transform: translateY(20px);
+  transition: opacity .6s ease, transform .7s cubic-bezier(.22, 1, .36, 1); }
+html.pm .pm-reveal.is-in { opacity: 1; transform: none; }
+
+/* People who ask their device for less motion get none of it */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  html.pm main, html.pm .topbar, html.pm .site-foot, html.pm .cs-foot { animation: none; }
+  html.pm .pm-reveal { opacity: 1; transform: none; transition: none; }
+}

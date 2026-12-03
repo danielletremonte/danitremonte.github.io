@@ -68,6 +68,9 @@
       .ps{grid-template-columns:1fr;gap:30px;padding:4vh 0 2vh;}
     }
   </style>
+  <!-- Page motion: smooth page transitions + entrance (see page-motion.css) -->
+  <link rel="stylesheet" href="page-motion.css?v=1" />
+  <script>document.documentElement.classList.add('pm');</script>
 </head>
 <body>
   <div class="wrap">
@@ -150,5 +153,6 @@
   <script>
     document.querySelectorAll('video').forEach(v => { v.muted = true; v.play().catch(() => {}); });
   </script>
+  <script src="page-motion.js?v=1"></script>
 </body>
 </html>
