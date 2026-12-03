@@ -8,9 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
   <!-- Page motion: smooth page transitions + entrance (see page-motion.css) -->
   <link rel="stylesheet" href="page-motion.css?v=1" />
+  <link rel="stylesheet" href="lightbox.css?v=1" />
   <script>document.documentElement.classList.add('pm');</script>
 </head>
 <body>
@@ -96,26 +97,38 @@
           <p class="group-title">MVP explorations</p>
           <div class="panel">
             <span class="label case-label">Multiple videos</span>
-            <div class="phones">
-              <img src="assets/lil-mcp/c1-multi-1.png" alt="ChatGPT on iPhone answering with a carousel of LinkedIn Learning videos" loading="lazy" />
-              <img src="assets/lil-mcp/c1-multi-2.png" alt="ChatGPT on iPhone answering with a carousel of LinkedIn Learning videos" loading="lazy" />
-              <img src="assets/lil-mcp/c1-multi-3.png" alt="ChatGPT on iPhone answering with a carousel of LinkedIn Learning videos" loading="lazy" />
+            <div class="flow-carousel phones-carousel">
+              <div class="phones">
+                <img src="assets/lil-mcp/c1-multi-1.png" alt="ChatGPT on iPhone answering with a carousel of LinkedIn Learning videos" loading="lazy" />
+                <img src="assets/lil-mcp/c1-multi-2.png" alt="ChatGPT on iPhone answering with a carousel of LinkedIn Learning videos" loading="lazy" />
+                <img src="assets/lil-mcp/c1-multi-3.png" alt="ChatGPT on iPhone answering with a carousel of LinkedIn Learning videos" loading="lazy" />
+              </div>
+              <button class="flow-arrow prev" type="button" aria-label="Previous screen" disabled>&larr;</button>
+              <button class="flow-arrow next" type="button" aria-label="Next screen">&rarr;</button>
             </div>
           </div>
           <div class="panel">
             <span class="label case-label">Single video</span>
-            <div class="phones">
-              <img src="assets/lil-mcp/c1-single-1.png" alt="ChatGPT on iPhone answering with a single LinkedIn Learning video" loading="lazy" />
-              <img src="assets/lil-mcp/c1-single-2.png" alt="ChatGPT on iPhone answering with a single LinkedIn Learning video" loading="lazy" />
-              <img src="assets/lil-mcp/c1-single-3.png" alt="ChatGPT on iPhone answering with a single LinkedIn Learning video" loading="lazy" />
+            <div class="flow-carousel phones-carousel">
+              <div class="phones">
+                <img src="assets/lil-mcp/c1-single-1.png" alt="ChatGPT on iPhone answering with a single LinkedIn Learning video" loading="lazy" />
+                <img src="assets/lil-mcp/c1-single-2.png" alt="ChatGPT on iPhone answering with a single LinkedIn Learning video" loading="lazy" />
+                <img src="assets/lil-mcp/c1-single-3.png" alt="ChatGPT on iPhone answering with a single LinkedIn Learning video" loading="lazy" />
+              </div>
+              <button class="flow-arrow prev" type="button" aria-label="Previous screen" disabled>&larr;</button>
+              <button class="flow-arrow next" type="button" aria-label="Next screen">&rarr;</button>
             </div>
           </div>
           <div class="panel">
             <span class="label case-label">Edge cases</span>
-            <div class="phones">
-              <figure><img src="assets/lil-mcp/c1-edge-1.png" alt="ChatGPT on iPhone when there is no matching content" loading="lazy" /><figcaption>When there is no content</figcaption></figure>
-              <figure><img src="assets/lil-mcp/c1-edge-2.png" alt="ChatGPT on iPhone when the user doesn't share skills or role" loading="lazy" /><figcaption>When user doesn’t share skills / role</figcaption></figure>
-              <figure><img src="assets/lil-mcp/c1-edge-3.png" alt="ChatGPT on iPhone when content is text, not video" loading="lazy" /><figcaption>When content is in text, not video</figcaption></figure>
+            <div class="flow-carousel phones-carousel">
+              <div class="phones">
+                <figure><img src="assets/lil-mcp/c1-edge-1.png" alt="ChatGPT on iPhone when there is no matching content" loading="lazy" /><figcaption>When there is no content</figcaption></figure>
+                <figure><img src="assets/lil-mcp/c1-edge-2.png" alt="ChatGPT on iPhone when the user doesn't share skills or role" loading="lazy" /><figcaption>When user doesn’t share skills / role</figcaption></figure>
+                <figure><img src="assets/lil-mcp/c1-edge-3.png" alt="ChatGPT on iPhone when content is text, not video" loading="lazy" /><figcaption>When content is in text, not video</figcaption></figure>
+              </div>
+              <button class="flow-arrow prev" type="button" aria-label="Previous screen" disabled>&larr;</button>
+              <button class="flow-arrow next" type="button" aria-label="Next screen">&rarr;</button>
             </div>
           </div>
         </div>
@@ -323,17 +336,24 @@
   <script>
     // Flow carousel: arrows scroll the flow by most of its visible width; each arrow hides at its end.
     document.querySelectorAll('.flow-carousel').forEach(function (box) {
-      var track = box.querySelector('.flow-track');
+      var track = box.querySelector('.flow-track, .phones');
       var prev = box.querySelector('.prev'), next = box.querySelector('.next');
       function update() {
         prev.disabled = track.scrollLeft <= 2;
         next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
       }
       var img = track.querySelector('img');
-      // Stop points: each screen lands near the left edge, with the end of the pink arrow still showing.
+      // Stop points. Flow image: each screen lands near the left edge with the end of the pink arrow
+      // showing (data-stops, in image pixels). Row of screens: each screen lines up with the left edge.
       function stops() {
-        var k = img.clientWidth / img.naturalWidth;
-        return [0].concat(box.dataset.stops.split(',').map(function (x) { return Math.round(x * k); }));
+        if (box.dataset.stops) {
+          var k = img.clientWidth / img.naturalWidth;
+          return [0].concat(box.dataset.stops.split(',').map(function (x) { return Math.round(x * k); }));
+        }
+        var left = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).paddingLeft);
+        return Array.prototype.map.call(track.children, function (el) {
+          return Math.max(0, Math.round(track.scrollLeft + el.getBoundingClientRect().left - left));
+        });
       }
       next.addEventListener('click', function () {
         var to = stops().filter(function (x) { return x > track.scrollLeft + 4; })[0];
@@ -345,7 +365,7 @@
       });
       track.addEventListener('scroll', update, { passive: true });
       window.addEventListener('resize', update);
-      track.querySelector('img').addEventListener('load', update);
+      img.addEventListener('load', update);
       update();
     });
     // Tabs: show one component at a time. Click a tab, or use ← → when a tab is focused.
@@ -373,5 +393,6 @@
     document.querySelectorAll('video').forEach(v => { v.muted = true; v.play().catch(() => {}); });
   </script>
   <script src="page-motion.js?v=1"></script>
+  <script src="lightbox.js?v=1"></script>
 </body>
 </html>

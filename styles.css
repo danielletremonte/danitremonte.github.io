@@ -114,7 +114,7 @@ p + p{margin-top:16px;}
 
 /* ---------- 6. Phone (≤720px) ---------- */
 @media (max-width:720px){
-  :root{--heading-large:32px;--heading-medium:28px;--heading-small:20px;--body-medium:16px;--body-small:14px;}
+  :root{--heading-large:36px;--heading-medium:26px;--heading-small:20px;--body-medium:16px;--body-small:14px;}
   .wrap{padding:0 22px;}
   .cs-hero{padding:3vh 0 2vh;}
   .intro{gap:40px;margin-top:40px;}
@@ -190,16 +190,19 @@ p + p{margin-top:16px;}
   .panel{padding:20px;}
   .panel-row{flex-direction:column;gap:24px;}
   .panel-row > *{flex-basis:auto;width:100%;}
-  .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -20px;padding:0 20px;}
-  .phones{justify-content:flex-start;}
-  .phones > img,.phones > figure{flex:0 0 62%;width:auto;scroll-snap-align:center;}
+  .phones{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+    gap:16px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none;}
+  .phones::-webkit-scrollbar{display:none;}
+  .phones > img,.phones > figure{flex:0 0 220px;width:220px;scroll-snap-align:start;scroll-margin-left:20px;}
   .mock-row{flex-direction:column;align-items:center;gap:24px;}
   .cards-2{grid-template-columns:1fr;}
   .cards-2 > div + div{border-left:0;border-top:1px solid var(--line);}
   .explore{grid-template-columns:1fr;gap:20px;}
-  .cards{grid-template-columns:1fr 1fr;}
-  .cards li{min-height:96px;padding:16px;}
-  .table th,.table td{padding:14px 16px;}
+  .cards{grid-template-columns:1fr;gap:10px;}
+  .cards li{min-height:0;padding:20px;}
+  .table{min-width:600px;}
+  .table th,.table td{padding:14px 18px;}
+  .table td:first-child{width:auto;min-width:200px;}
 }
 
 /* Video frame that keeps the video's own shape (no cropping) */
@@ -239,6 +242,7 @@ p + p{margin-top:16px;}
 @media (max-width:720px){
   .tabs button{padding:9px 14px;}
   .tab-group .mock-row{align-items:flex-start;}
+  .tab-group img.mock{max-width:280px;height:auto;}
 }
 
 /* Flow carousel: a wide flow shown large, scrolled with arrows (or swipe) */
@@ -258,3 +262,7 @@ p + p{margin-top:16px;}
   .flow-arrow.prev{left:-8px;}
   .flow-arrow.next{right:-8px;}
 }
+
+/* Carousel arrows on the MVP-exploration phones (only show when the row overflows) */
+.phones-carousel{position:relative;}
+.phones-carousel .flow-arrow{top:46%;}
