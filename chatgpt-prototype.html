@@ -388,6 +388,14 @@
     .fs-stage, .fs-list { flex: none; }
     .fs-list { overflow: visible; padding-bottom: 156px; }   /* last video clears the floating composer */
     .fs-foot { position: absolute; z-index: 3; left: 12px; right: 12px; bottom: 0; width: auto; padding-top: 0; }
+
+    /* Video stays fixed at the top; title + list scroll under it, "Videos" pins just below the video */
+    .fs-stage { display: contents; }
+    .fs-stage .player { position: sticky; top: 0; z-index: 4; flex: none; }
+    .fs-stage .p-info { flex: none; }
+    .fs-list .lh { top: calc(100vw * 9 / 16); }
+    .sec.rule { border-top: 1px solid rgba(0,0,0,.08); }    /* divider below the Introduction section */
+    .sec.num { padding-bottom: 4px; }                       /* smaller gap between a section title and its first video */
   }
 
   /* Embedded in the case study (?embed): the page shows its own caption + Restart */
@@ -531,11 +539,11 @@ const COURSES = [
 const PLAYBOOK_LIST = [
   { sec: 'Introduction' },
   { title: 'Transforming your business in the age of AI', meta: '1m 9s video', sub: 'Introduction', img: 'course-thumb.jpg', pos: '52%' },
-  { sec: '1. Strategic Alignment', num: true },
+  { sec: '1. Strategic Alignment', num: true, rule: true },
   { title: 'Does this serve the mission, or is it a shiny object?', meta: '6m 43s video', img: 'video-still-2.jpg', pos: '48%' },
-  { title: 'Practice role play: Evaluating an AI proposal', meta: '5m 10s text', ruled: true, img: 'course-thumb.jpg', pos: '12%' },
+  { title: 'Practice role play: Evaluating an AI proposal', meta: '5m 10s text', ruled: true, img: 'course-thumb.jpg', pos: '30%' },
   { sec: '2. Technical Feasibility', num: true },
-  { title: 'Do we have the data and infrastructure needed to make this work?', meta: '7m 42s video', ruled: true, img: 'video-poster.jpg', pos: '58%' },
+  { title: 'Do we have the data and infrastructure needed to make this work?', meta: '7m 42s video', img: 'video-poster.jpg', pos: '58%' },
   { title: 'Practice role play: Deciding between building or buying an AI solution', meta: '5m 10s text', ruled: true, img: 'video-still-2.jpg', pos: '88%' },
 ];
 
@@ -938,7 +946,7 @@ function openFull(pb) {
   const c = pb.course, list = listFor(c);
   $('#openLi').href = c.featured ? COURSE_URL : 'https://www.linkedin.com/learning/';
   $('#fsList').innerHTML = `<div class="lh">Videos</div>` + list.map((it, k) => it.sec
-    ? `<div class="sec ${it.num ? 'num' : ''}">${it.sec}</div>`
+    ? `<div class="sec ${it.num ? 'num' : ''} ${it.rule ? 'rule' : ''}">${it.sec}</div>`
     : `<button class="item ${it.ruled ? 'ruled' : ''}" data-k="${k}">
          <span class="im"><img src="${A}${it.img || c.img}" style="object-position:${it.pos || '50%'} 50%" alt=""></span>
          <span class="tx"><span class="tt">${it.title}</span><span class="ts">${it.meta}</span></span>
