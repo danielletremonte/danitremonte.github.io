@@ -108,11 +108,11 @@
     }
   
     /* Intro — identical to Work and Fun: circle photo + short text, same position */
-    .intro{padding:8vh 0 11vh;}
+    .intro{padding:8vh 0 6vh;}  /* = Work/Fun: 8vh top (nav above), 6vh to the content */
     .intro-photo{width:108px;height:108px;border-radius:50%;object-fit:cover;display:block;margin-bottom:26px;}
     .intro-sub{font-family:var(--display);font-weight:400;font-size:clamp(0.9rem,1.1vw,1rem);letter-spacing:-0.01em;color:var(--muted);line-height:1.55;max-width:700px;}
     .foot{border-top:0;margin-top:4vh;padding:40px 0 56px;}  /* = Work/Fun footer */
-    @media (max-width:720px){.intro{padding:4vh 0 8vh;}}
+    @media (max-width:720px){.intro{padding:4vh 0 5vh;}}
   
     /* Option B: keep the two columns, but under the same intro; smaller photo column */
     .about{grid-template-columns:400px minmax(0,1fr);padding:0;}
