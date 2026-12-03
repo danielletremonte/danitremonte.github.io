@@ -55,9 +55,9 @@
     /* ── Top navigation: logo left, links right ── */
     .site-nav{display:flex;align-items:center;justify-content:space-between;padding:28px 0;}
     .nav-logo{display:flex;align-items:center;text-decoration:none;color:var(--text);}
-    .nav-mark{width:28px;height:28px;display:block;}
+    .nav-logo{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:1.35rem;letter-spacing:-0.01em;line-height:1;}
     .nav-links{display:flex;gap:28px;list-style:none;}
-    .nav-links a{font-family:var(--display);font-size:0.95rem;color:var(--muted);text-decoration:none;transition:color .2s ease;}
+    .nav-links a{font-family:var(--display);font-weight:500;font-size:0.95rem;color:var(--muted);text-decoration:none;transition:color .2s ease;}
     .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text);}
     .nav-logo:focus-visible,.nav-links a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px;}
     .intro{padding-top:8vh;}  /* the nav now sits above, so the intro needs less top space */
@@ -84,12 +84,8 @@
   <div class="wrap">
     <!-- Top navigation: logo on the left (goes home), page links on the right -->
     <nav class="site-nav" aria-label="Main">
-      <a class="nav-logo" href="index.html" aria-label="Dani Tremonte, home">
-        <!-- Same "D" mark as the favicon -->
-        <svg class="nav-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="6" fill="#141414"/>
-          <text x="16" y="23" font-family="Georgia, serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FAFAFA">D</text>
-        </svg>
+      <a class="nav-logo" href="index.html" aria-label="Dani Tremonte, home page">
+        Dani Tremonte
       </a>
       <ul class="nav-links">
         <li><a href="index.html">Work</a></li>
@@ -101,8 +97,10 @@
     <main>
       <!-- Intro: what this page is (same type styles as the homepage intro) -->
       <section class="intro">
-        <p class="intro-name">Fun</p>
-        <p class="intro-sub">Things I build with AI outside of work. Some of them make money.</p>
+        <!-- Same spot and size as the homepage portrait, so every page starts the same way -->
+        <img class="intro-photo" src="assets/fun/fun-illustration-blocks.jpg" alt="Painted illustration of two hands stacking colorful building blocks" />
+        <p class="intro-sub">Things I build with AI outside of work.</p>
+        <p class="intro-sub">Tools I don't live without: Claude, VS Code, Vercel, GitHub and Supabase.</p>
       </section>
 
       <section id="fun" aria-label="Side projects">
