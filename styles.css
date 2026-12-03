@@ -157,14 +157,14 @@ p + p{margin-top:16px;}
 /* Group title inside a chapter (e.g. "ChatGPT & LinkedIn components") */
 .group-title{font-family:var(--display);font-weight:500;font-size:var(--heading-small);line-height:1.25;letter-spacing:-0.015em;color:var(--text);margin:56px 0 0;}
 
-/* Black cards (deck slide 15 style): short statements in a row */
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px;list-style:none;
-  background:#F7F7F7;border-radius:20px;overflow:hidden;}
-.cards li{display:flex;align-items:center;color:var(--text);padding:28px 24px;min-height:116px;
+/* The 4 rules (Challenge 1): separate gray cards, icon on top, rule below */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px;list-style:none;}
+.cards li{display:flex;flex-direction:column;gap:32px;color:var(--text);padding:28px 24px 32px;
+  background:#F7F7F7;border-radius:20px;
   font-family:var(--display);font-weight:500;font-size:var(--body-medium);line-height:1.35;letter-spacing:-0.01em;}
+.cards .icon{width:40px;height:40px;flex:none;}
 
 /* Two big black cards with a title and a list (deck slide 40) */
-.cards li + li{border-left:1px solid var(--line);}
 .cards-2{display:grid;grid-template-columns:1fr 1fr;margin-top:40px;background:#F7F7F7;border-radius:20px;overflow:hidden;}
 .cards-2 > div{padding:36px 32px 40px;color:var(--text);}
 .cards-2 > div + div{border-left:1px solid var(--line);}
@@ -201,9 +201,9 @@ p + p{margin-top:16px;}
   .cards-2{grid-template-columns:1fr;}
   .cards-2 > div + div{border-left:0;border-top:1px solid var(--line);}
   .explore{grid-template-columns:1fr;gap:20px;}
-  .cards{grid-template-columns:1fr;}
-  .cards li{min-height:0;padding:20px 24px;}
-  .cards li + li{border-left:0;border-top:1px solid var(--line);}
+  .cards{grid-template-columns:1fr 1fr;gap:12px;}
+  .cards li{gap:24px;padding:20px 20px 24px;border-radius:16px;}
+  .cards .icon{width:32px;height:32px;}
   .table{min-width:600px;}
   .table th,.table td{padding:14px 18px;}
   .table td:first-child{width:auto;min-width:200px;}

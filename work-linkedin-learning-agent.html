@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
   <!-- Page motion: smooth page transitions + entrance (see page-motion.css) -->
   <link rel="stylesheet" href="page-motion.css?v=1" />
   <link rel="stylesheet" href="lightbox.css?v=1" />
@@ -135,11 +135,27 @@
         <!-- Challenge 1 (deck slides 15–17, rebuilt in the site's styles) -->
         <div class="challenge">
           <p class="body-medium">In a chat, the assistant decides what to show depending on many variants. These rules made every answer useful and consistent:</p>
+          <!-- The 4 rules: separate gray cards, each with a line icon (same style as the Impact library icon) -->
           <ol class="cards">
-            <li>Response formats that were actually useful</li>
-            <li>When the LLM should reach for each format</li>
-            <li>Different response depths</li>
-            <li>Different edge cases</li>
+            <li><svg class="icon" viewBox="0 0 48 48" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <!-- formats: a video, plus two smaller tiles (carousel / text) -->
+              <rect x="3" y="7" width="25" height="34" rx="4"/><path d="M12.5 19v10l8-5z" fill="#141414"/>
+              <rect x="32" y="7" width="13" height="15" rx="3"/><rect x="32" y="26" width="13" height="15" rx="3"/>
+            </svg>Response formats that were actually useful</li>
+            <li><svg class="icon" viewBox="0 0 48 48" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <!-- when to use each: one question branching to three answers -->
+              <circle cx="8" cy="24" r="4" fill="#141414"/>
+              <path d="M12 24h6c6 0 6-14 13-14M18 24h13M18 24c6 0 6 14 13 14"/>
+              <rect x="33" y="6" width="11" height="8" rx="2"/><rect x="33" y="20" width="11" height="8" rx="2"/><rect x="33" y="34" width="11" height="8" rx="2"/>
+            </svg>When the LLM should reach for each format</li>
+            <li><svg class="icon" viewBox="0 0 48 48" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <!-- depths: three layers, from short to deep -->
+              <rect x="14" y="6" width="20" height="8" rx="3" fill="#141414"/><rect x="9" y="20" width="30" height="8" rx="3"/><rect x="4" y="34" width="40" height="8" rx="3"/>
+            </svg>Different response depths</li>
+            <li><svg class="icon" viewBox="0 0 48 48" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <!-- edge cases: warning sign -->
+              <path d="M24 6 44 41H4z"/><path d="M24 19v10"/><circle cx="24" cy="35" r="1.6" fill="#141414" stroke="none"/>
+            </svg>Different edge cases</li>
           </ol>
           <p class="group-title">MVP explorations</p>
           <div class="panel">
