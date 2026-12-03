@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <div class="wrap">
@@ -43,6 +43,21 @@
       <section class="chapter">
         <h2 class="heading-medium">The problem</h2>
         <p class="body-medium">Behavior has changed and everyone's using AI platforms to learn new skills: from our enterprise customers to their employees, our end users. How can we better be in their flow?</p>
+        <!-- Early exploration: research prototypes (deck slides 6 and 8) -->
+        <h3 class="heading-small" style="margin-top:48px">Early exploration</h3>
+        <span class="label" style="display:block;margin-top:24px">ChatGPT · Prototype for research</span>
+        <figure class="figure" style="margin-top:14px">
+          <div class="frame frame--auto">
+            <video src="assets/lil-mcp/explore-chatgpt.mp4?v=1" poster="assets/lil-mcp/explore-chatgpt-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          </div>
+        </figure>
+        <span class="label" style="display:block">Copilot · Prototype for research</span>
+        <figure class="figure" style="margin-top:14px">
+          <div class="frame frame--auto">
+            <video src="assets/lil-mcp/explore-copilot.mp4?v=1" poster="assets/lil-mcp/explore-copilot-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          </div>
+        </figure>
+
         <!-- MVP requirements (deck slide 12, rebuilt as a table) -->
         <h3 class="heading-small" style="margin-top:48px">What research told us to build first</h3>
         <div class="table-wrap">
@@ -111,49 +126,55 @@
           <p class="body-small">ChatGPT and Copilot each had their own patterns which were new, unstable, and owned by someone else. I had to learn both systems before I could design for either. After learning that, I created LinkedIn Learning components for those platforms.</p>
 
           <p class="group-title">ChatGPT &amp; LinkedIn components</p>
-          <div class="panel">
+          <div class="tab-group">
             <div class="tabs-scroll">
               <div class="tabs" role="tablist" aria-label="ChatGPT components">
                 <button role="tab" id="chatgpt-tab-0" aria-controls="chatgpt-panel-0" aria-selected="true" tabindex="0">Connect modal</button>
                 <button role="tab" id="chatgpt-tab-1" aria-controls="chatgpt-panel-1" aria-selected="false" tabindex="-1">App composer</button>
                 <button role="tab" id="chatgpt-tab-2" aria-controls="chatgpt-panel-2" aria-selected="false" tabindex="-1">Video</button>
                 <button role="tab" id="chatgpt-tab-3" aria-controls="chatgpt-panel-3" aria-selected="false" tabindex="-1">Carousel</button>
+                <button role="tab" id="chatgpt-tab-4" aria-controls="chatgpt-panel-4" aria-selected="false" tabindex="-1">Full page</button>
               </div>
             </div>
             <div class="tab-panels">
               <div class="tab-panel" role="tabpanel" id="chatgpt-panel-0" aria-labelledby="chatgpt-tab-0">
                 <div class="mock-row">
                   <img class="mock" style="width:400px" src="assets/lil-mcp/c2-connect-web.png" alt="Connect LinkedIn Learning to ChatGPT, web modal" loading="lazy" />
-                  <img class="mock" style="width:279px" src="assets/lil-mcp/c2-connect-phone.png" alt="Connect LinkedIn Learning to ChatGPT, iPhone" loading="lazy" />
+                  <img class="mock" style="width:280px" src="assets/lil-mcp/c2-connect-phone.png" alt="Connect LinkedIn Learning to ChatGPT, iPhone" loading="lazy" />
                 </div>
               </div>
               <div class="tab-panel" role="tabpanel" id="chatgpt-panel-1" aria-labelledby="chatgpt-tab-1" hidden>
+                <span class="label">Mobile</span>
                 <div class="mock-group mock-col">
-                  <img class="mock" style="width:393px" src="assets/lil-mcp/c2-composer-1.png" alt="ChatGPT composer on iPhone" loading="lazy" />
-                  <img class="mock" style="width:393px" src="assets/lil-mcp/c2-composer-2.png" alt="ChatGPT composer on iPhone with LinkedIn Learning selected" loading="lazy" />
+                  <img class="mock" style="width:280px" src="assets/lil-mcp/c2-composer-1.png" alt="ChatGPT composer on iPhone" loading="lazy" />
+                  <img class="mock" style="width:280px" src="assets/lil-mcp/c2-composer-2.png" alt="ChatGPT composer on iPhone with LinkedIn Learning selected" loading="lazy" />
                 </div>
-                <div class="mock-group mock-col">
-                  <img class="mock" style="width:766px" src="assets/lil-mcp/c2-composer-3.png" alt="ChatGPT composer on web" loading="lazy" />
-                  <img class="mock" style="width:766px" src="assets/lil-mcp/c2-composer-4.png" alt="ChatGPT composer on web with LinkedIn Learning selected" loading="lazy" />
+                <span class="label" style="margin-top:40px">Desktop</span>
+                <div class="mock-group mock-col" style="margin-top:0">
+                  <img class="mock" style="width:546px" src="assets/lil-mcp/c2-composer-3.png" alt="ChatGPT composer on web" loading="lazy" />
+                  <img class="mock" style="width:546px" src="assets/lil-mcp/c2-composer-4.png" alt="ChatGPT composer on web with LinkedIn Learning selected" loading="lazy" />
                 </div>
               </div>
               <div class="tab-panel" role="tabpanel" id="chatgpt-panel-2" aria-labelledby="chatgpt-tab-2" hidden>
-                <div class="panel-row">
-                  <div style="flex:0.82"><img src="assets/lil-mcp/c2-video-small.png" alt="LinkedIn Learning video card, compact" loading="lazy" /></div>
-                  <div style="flex:1.5"><img src="assets/lil-mcp/c2-video-large.png" alt="LinkedIn Learning video player expanded in the chat" loading="lazy" /></div>
-                </div>
+                <span class="label">Mobile</span>
+                <img class="mock" style="width:280px" src="assets/lil-mcp/c2-video-small.png" alt="LinkedIn Learning video card, mobile width" loading="lazy" />
+                <span class="label">Desktop</span>
+                <img class="mock" style="width:546px" src="assets/lil-mcp/c2-video-large.png" alt="LinkedIn Learning video player expanded in the chat, desktop width" loading="lazy" />
               </div>
               <div class="tab-panel" role="tabpanel" id="chatgpt-panel-3" aria-labelledby="chatgpt-tab-3" hidden>
                 <span class="label">Mobile</span>
-                <img class="mock" style="width:393px" src="assets/lil-mcp/c2-carousel-small.png" alt="LinkedIn Learning carousel, mobile width" loading="lazy" />
-                <span class="label" style="margin-top:40px">Desktop</span>
-                <img class="mock" style="width:747px" src="assets/lil-mcp/c2-carousel-large.png" alt="LinkedIn Learning carousel, desktop width" loading="lazy" />
+                <img class="mock" style="width:280px" src="assets/lil-mcp/c2-carousel-small.png" alt="LinkedIn Learning carousel, mobile width" loading="lazy" />
+                <span class="label">Desktop</span>
+                <img class="mock" style="width:546px" src="assets/lil-mcp/c2-carousel-large.png" alt="LinkedIn Learning carousel, desktop width" loading="lazy" />
+              </div>
+              <div class="tab-panel" role="tabpanel" id="chatgpt-panel-4" aria-labelledby="chatgpt-tab-4" hidden>
+                <img class="mock" style="width:650px" src="assets/lil-mcp/c2-full-page.png" alt="LinkedIn Learning course opened full page inside ChatGPT, with the video list on the left" loading="lazy" />
               </div>
             </div>
           </div>
 
           <p class="group-title">Copilot &amp; LinkedIn components</p>
-          <div class="panel">
+          <div class="tab-group">
             <div class="tabs-scroll">
               <div class="tabs" role="tablist" aria-label="Copilot components">
                 <button role="tab" id="copilot-tab-0" aria-controls="copilot-panel-0" aria-selected="true" tabindex="0">Carousel</button>
@@ -165,19 +186,19 @@
             </div>
             <div class="tab-panels">
               <div class="tab-panel" role="tabpanel" id="copilot-panel-0" aria-labelledby="copilot-tab-0">
-                <img src="assets/lil-mcp/c2-copilot-carousel.png" alt="LinkedIn Learning carousel in Copilot" loading="lazy" />
+                <img class="mock" style="width:547px" src="assets/lil-mcp/c2-copilot-carousel.png" alt="LinkedIn Learning carousel in Copilot" loading="lazy" />
               </div>
               <div class="tab-panel" role="tabpanel" id="copilot-panel-1" aria-labelledby="copilot-tab-1" hidden>
-                <img src="assets/lil-mcp/c2-copilot-video.png" alt="LinkedIn Learning video in Copilot" loading="lazy" />
+                <img class="mock" style="width:568px" src="assets/lil-mcp/c2-copilot-video.png" alt="LinkedIn Learning video in Copilot" loading="lazy" />
               </div>
               <div class="tab-panel" role="tabpanel" id="copilot-panel-2" aria-labelledby="copilot-tab-2" hidden>
-                <img src="assets/lil-mcp/c2-copilot-loading.png" alt="Loading state for the carousel in Copilot" loading="lazy" />
+                <img class="mock" style="width:567px" src="assets/lil-mcp/c2-copilot-loading.png" alt="Loading state for the carousel in Copilot" loading="lazy" />
               </div>
               <div class="tab-panel" role="tabpanel" id="copilot-panel-3" aria-labelledby="copilot-tab-3" hidden>
-                <img src="assets/lil-mcp/c2-copilot-app-page.png" alt="LinkedIn Learning Agent app page in Copilot" loading="lazy" />
+                <img class="mock" style="width:615px" src="assets/lil-mcp/c2-copilot-app-page.png" alt="LinkedIn Learning Agent app page in Copilot" loading="lazy" />
               </div>
               <div class="tab-panel" role="tabpanel" id="copilot-panel-4" aria-labelledby="copilot-tab-4" hidden>
-                <img src="assets/lil-mcp/c2-copilot-full-page.png" alt="LinkedIn Learning full-page view in Copilot" loading="lazy" />
+                <img class="mock" style="width:615px" src="assets/lil-mcp/c2-copilot-full-page.png" alt="LinkedIn Learning full-page view in Copilot" loading="lazy" />
               </div>
             </div>
           </div>
