@@ -39,8 +39,7 @@
       box-shadow:0 1px 2px rgba(17,17,17,0.04), 0 12px 30px rgba(17,17,17,0.08);}
     .proto-mini img{width:200px;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:8px;flex:none;border:1px solid var(--line);}
     .proto-mini-text{flex:1;display:flex;flex-direction:column;gap:6px;}
-    .proto-btn--sm{padding:10px 22px;background:none;border:2px solid var(--text);color:var(--text);font-weight:500;}
-    .proto-mini:hover .proto-btn--sm{background:var(--text);color:#fff;opacity:1;}
+    .proto-mini:hover .proto-btn{opacity:.82;}
 
     @media (max-width:720px){
       .intro{flex-direction:column;gap:40px;}
@@ -86,8 +85,8 @@
       <!-- Smaller entry point to the interactive prototype (the full card is in The MVP) -->
       <a class="proto-mini" href="chatgpt-prototype.html" target="_blank" rel="noopener">
         <img src="assets/lil-mcp/prototype-thumb.jpg" alt="The interactive prototype: a LinkedIn Learning course carousel inside a ChatGPT answer" loading="lazy" />
-        <span class="proto-mini-text"><span class="label">Interactive prototype</span><span class="heading-small">Try the prototype</span></span>
-        <span class="proto-btn proto-btn--sm">Check prototype</span>
+        <span class="proto-mini-text"><span class="label">Interactive</span><span class="heading-small">Try code prototype.<br />Built with Claude and my Figma library.</span></span>
+        <span class="proto-btn">Open in browser</span>
       </a>
 
       <!-- The problem -->
