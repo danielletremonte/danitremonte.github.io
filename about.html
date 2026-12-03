@@ -47,10 +47,10 @@
 
     /* 3. Text column — headline + bio */
     .text{max-width:700px;}
-    .text h1{font-family:var(--display);font-weight:500;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.14;letter-spacing:-0.02em;}
-    .text .bio p{margin-top:22px;font-size:1.05rem;line-height:1.6;}
+    .text h1{font-family:var(--display);font-weight:600;font-size:clamp(0.9rem,1.1vw,1rem);line-height:1.55;letter-spacing:-0.01em;color:var(--text);}  /* = homepage .intro-name */
+    .text .bio p{margin-top:16px;font-family:var(--display);font-size:clamp(0.9rem,1.1vw,1rem);line-height:1.55;letter-spacing:-0.01em;color:var(--muted);}  /* = homepage .intro-sub */
     .text .bio p + p{margin-top:1em;}
-    .text .bio strong{font-weight:600;}
+    .text .bio strong{font-weight:600;color:var(--text);}
     /* "Get in touch" — opens an email; underlined like the other text links */
     .text .bio .cta{color:var(--text);font-weight:500;text-decoration:none;border-bottom:1px solid var(--text);transition:opacity .2s ease;}
     .text .bio .cta:hover{opacity:.6;}
@@ -65,8 +65,8 @@
       background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);}
     .exp-logo img,.exp-logo svg{width:100%;height:100%;object-fit:cover;display:block;}
     .exp-logo.mono-tile{font-weight:600;font-size:1rem;color:var(--muted);}
-    .exp-company{font-weight:500;font-size:1rem;line-height:1.35;}
-    .exp-role{color:var(--muted);font-size:0.9rem;line-height:1.4;}
+    .exp-company{font-family:var(--display);font-weight:600;font-size:clamp(0.9rem,1.1vw,1rem);line-height:1.25;letter-spacing:-0.01em;}  /* = .work-title */
+    .exp-role{margin-top:3px;color:var(--muted);font-size:0.9rem;line-height:1.5;}  /* = .work-desc */
     .exp-year{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.02em;color:var(--muted);white-space:nowrap;text-transform:uppercase;}
 
     /* ── Top navigation: logo left, links right ── */
@@ -74,7 +74,7 @@
     .nav-logo{display:flex;align-items:center;text-decoration:none;color:var(--text);}
     .nav-mark{width:28px;height:28px;display:block;}
     .nav-links{display:flex;gap:28px;list-style:none;}
-    .nav-links a{font-family:var(--display);font-size:0.95rem;color:var(--muted);text-decoration:none;transition:color .2s ease;}
+    .nav-links a{font-family:var(--display);font-weight:500;font-size:0.95rem;color:var(--muted);text-decoration:none;transition:color .2s ease;}
     .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text);}
     .nav-logo:focus-visible,.nav-links a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px;}
     @media (max-width:720px){
