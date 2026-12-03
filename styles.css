@@ -247,6 +247,9 @@ p + p{margin-top:16px;}
   .tabs button{padding:9px 14px;}
   .tab-group .mock-row{align-items:flex-start;}
   .tab-group img.mock{max-width:280px;height:auto;}
+  /* Copilot components are desktop-width designs: use the full column so text reads
+     about as large as the ChatGPT mobile components (~65-70% of design size) */
+  .tab-group [id^="copilot-panel"] img.mock{max-width:100%;width:100% !important;}
 }
 
 /* Flow carousel: a wide flow shown large, scrolled with arrows (or swipe) */
