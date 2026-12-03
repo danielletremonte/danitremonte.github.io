@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fun — Dani Tremonte</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Lora:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#FAFAFA; --surface:#F3F3F1; --text:#141414; --muted:#6B6B6B;
+      --faint:#ADACA6; --line:rgba(20,20,20,0.12); --accent:#141414;
+      --display:'Geist',system-ui,sans-serif;
+      --body:'Geist',system-ui,sans-serif;
+      --mono:'Geist Mono',ui-monospace,monospace;
+      --serif:'Lora',Georgia,serif;
+      --maxw:1120px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{-webkit-text-size-adjust:100%;}
+    body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px;}
+    .mono{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted);}
+
+    .intro{padding:13vh 0 11vh;}
+    .intro-photo{width:108px;height:108px;border-radius:50%;object-fit:cover;display:block;margin-bottom:26px;}
+    .intro-name{font-family:var(--display);font-weight:600;font-size:clamp(0.9rem,1.1vw,1rem);letter-spacing:-0.01em;color:var(--text);line-height:1.55;}
+    .intro-sub{font-family:var(--display);font-weight:400;font-size:clamp(0.9rem,1.1vw,1rem);letter-spacing:-0.01em;color:var(--muted);line-height:1.55;}
+
+    .work{list-style:none;display:grid;grid-template-columns:1fr;gap:9vh;padding-bottom:4vh;}
+    .work-link{display:block;text-decoration:none;color:inherit;cursor:pointer;}
+    .work-thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--surface);
+      border-radius:12px;box-shadow:0 1px 1px rgba(17,17,17,0.012), 0 3px 10px rgba(17,17,17,0.018);}
+    .work-thumb img,.work-thumb video{width:100%;height:100%;object-fit:cover;display:block;transition:filter .2s ease;}
+    .work-link:hover .work-thumb img,.work-link:hover .work-thumb video{filter:brightness(0.95);}
+    .work-head{margin-top:18px;}
+    .work-title{font-family:var(--display);font-weight:600;font-size:clamp(0.9rem,1.1vw,1rem);line-height:1.25;letter-spacing:-0.01em;color:var(--text);}
+    .work-desc{margin-top:3px;color:var(--muted);font-size:0.9rem;max-width:700px;line-height:1.5;}
+    .work-link:focus-visible{outline:2px solid var(--accent);outline-offset:8px;}
+
+    .site-foot{margin-top:4vh;padding:40px 0 56px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:baseline;justify-content:space-between;}
+    .foot-links{display:flex;gap:22px;}
+    .foot-links a{font-family:var(--mono);font-size:0.74rem;letter-spacing:0.02em;color:var(--text);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s ease,color .2s ease;}
+    .foot-links a:hover{color:var(--accent);border-color:var(--accent);}
+
+    @media (max-width:720px){
+      .wrap{padding:0 22px;}
+      .intro{padding:6vh 0 8vh;}
+      .work{gap:7vh;}
+    }
+
+
+    /* ── Top navigation: logo left, links right ── */
+    .site-nav{display:flex;align-items:center;justify-content:space-between;padding:28px 0;}
+    .nav-logo{display:flex;align-items:center;text-decoration:none;color:var(--text);}
+    .nav-mark{width:28px;height:28px;display:block;}
+    .nav-links{display:flex;gap:28px;list-style:none;}
+    .nav-links a{font-family:var(--display);font-size:0.95rem;color:var(--muted);text-decoration:none;transition:color .2s ease;}
+    .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text);}
+    .nav-logo:focus-visible,.nav-links a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px;}
+    .intro{padding-top:8vh;}  /* the nav now sits above, so the intro needs less top space */
+    @media (max-width:720px){
+      .site-nav{padding:20px 0;}
+      .nav-links{gap:20px;}
+      .intro{padding-top:4vh;}
+    }
+
+
+    /* Wide images (like the Santa share image) sit inside the 4:3 card without cropping */
+    .work-thumb--contain{background:#FEF5E6;}
+    .work-thumb--contain img{object-fit:contain;}
+    /* Darken the whole card on hover (image + cream bands), not just the image */
+    .work-thumb--contain{transition:filter .2s ease;}
+    .work-link:hover .work-thumb--contain{filter:brightness(0.95);}
+    .work-link:hover .work-thumb--contain img{filter:none;}
+  </style>
+  <!-- Page motion: smooth page transitions + entrance (see page-motion.css) -->
+  <link rel="stylesheet" href="page-motion.css?v=1" />
+  <script>document.documentElement.classList.add('pm');</script>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top navigation: logo on the left (goes home), page links on the right -->
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-logo" href="index.html" aria-label="Dani Tremonte, home">
+        <!-- Same "D" mark as the favicon -->
+        <svg class="nav-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#141414"/>
+          <text x="16" y="23" font-family="Georgia, serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FAFAFA">D</text>
+        </svg>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Work</a></li>
+        <li><a href="fun.html" aria-current="page">Fun</a></li>
+        <!-- About hidden until the photos are in. Go-live: rename about-draft.html to about.html and restore: <li><a href="about.html">About</a></li> -->
+      </ul>
+    </nav>
+
+    <main>
+      <!-- Intro: what this page is (same type styles as the homepage intro) -->
+      <section class="intro">
+        <p class="intro-name">Fun</p>
+        <p class="intro-sub">Things I build with AI outside of work. Some of them make money.</p>
+      </section>
+
+      <section id="fun" aria-label="Side projects">
+        <ul class="work">
+          <!-- Santa Mailbox: live site, opens in a new tab -->
+          <li><a class="work-link" href="https://www.mysantamailbox.com" target="_blank" rel="noopener">
+            <div class="work-thumb work-thumb--contain">
+              <img src="assets/fun/santa-mailbox.jpg" alt="A personalized letter from Santa, with Santa and a reindeer on each side" />
+            </div>
+            <div class="work-head">
+              <h2 class="work-title">Santa Mailbox</h2>
+              <p class="work-desc">Kids send Santa a letter. AI helps him write back, and it arrives by mail.</p>
+            </div>
+          </a></li>
+
+          <li><a class="work-link" href="work-everydrop.html">
+            <div class="work-thumb">
+              <video src="assets/everydrop-demo-web.mp4" poster="assets/everydrop-demo-web-poster.jpg"
+                     autoplay muted loop playsinline preload="auto"></video>
+            </div>
+            <div class="work-head">
+              <h2 class="work-title">Everydrop</h2>
+              <p class="work-desc">A breastfeeding app I founded and designed, live on the App Store.</p>
+            </div>
+          </a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <span class="mono">Built in code · 2026</span>
+      <div class="foot-links">
+        <a href="mailto:dani.tremonte@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/danielletremonte/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // iOS sometimes ignores autoplay until play() is called
+    document.querySelectorAll('video').forEach(v => { v.muted = true; v.play().catch(() => {}); });
+  </script>
+</body>
+</html>

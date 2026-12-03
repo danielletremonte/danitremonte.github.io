@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Dani Tremonte</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== About — same tokens as the V5 homepage + case studies ===== */
+    :root {
+      --bg:#FAFAFA; --surface:#F3F3F1; --text:#141414; --muted:#6B6B6B;
+      --faint:#ADACA6; --line:rgba(20,20,20,0.12); --accent:#141414;
+      --display:'Geist',system-ui,sans-serif;
+      --body:'Geist',system-ui,sans-serif;
+      --mono:'Geist Mono',ui-monospace,monospace;
+      --maxw:1120px;  /* same width as the homepage, so the nav lines up */
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{-webkit-text-size-adjust:100%;}
+    body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px;}
+    .mono{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted);}
+
+
+    /* 1. Intro — headline + short paragraph on top (like aoniwang.com / jonhowell.com) */
+    .intro{padding:6vh 0 6vh;max-width:700px;}
+    .intro h1{font-family:var(--display);font-weight:500;font-size:clamp(1.8rem,4.2vw,3.1rem);line-height:1.14;letter-spacing:-0.02em;}
+    .intro p{margin-top:22px;font-size:1.05rem;line-height:1.6;}
+    .intro p + p{margin-top:1em;}
+    .intro a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);}
+    .intro a:hover{border-color:var(--accent);}
+    .todo{background:#FFF6D6;padding:0 4px;border-radius:3px;}  /* draft-only placeholder highlight */
+
+    /* 2. Photos below — few and big. One large square (2/3 width) + two stacked beside it. */
+    .photos{display:grid;grid-template-columns:2fr 1fr;gap:16px;}
+    .photo{margin:0;display:flex;flex-direction:column;min-height:0;}
+    .photo--big{grid-row:span 2;}
+    .photo .img{flex:1;min-height:0;overflow:hidden;border-radius:12px;background:var(--surface);}
+    .photo--big .img{aspect-ratio:1/1;}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block;}
+    .photo figcaption{margin-top:10px;font-size:0.85rem;color:var(--muted);line-height:1.4;}
+    /* Empty slot until Dani adds a real-life photo */
+    .photo .img.empty{display:flex;align-items:center;justify-content:center;border:1px dashed var(--faint);background:transparent;}
+    .photo .img.empty span{font-family:var(--mono);font-size:0.7rem;color:var(--faint);text-transform:uppercase;letter-spacing:0.04em;text-align:center;padding:0 12px;}
+
+    /* ── Top navigation: logo left, links right ── */
+    .site-nav{display:flex;align-items:center;justify-content:space-between;padding:28px 0;}
+    .nav-logo{display:flex;align-items:center;text-decoration:none;color:var(--text);}
+    .nav-mark{width:28px;height:28px;display:block;}
+    .nav-links{display:flex;gap:28px;list-style:none;}
+    .nav-links a{font-family:var(--display);font-size:0.95rem;color:var(--muted);text-decoration:none;transition:color .2s ease;}
+    .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text);}
+    .nav-logo:focus-visible,.nav-links a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px;}
+    @media (max-width:720px){
+      .site-nav{padding:20px 0;}
+      .nav-links{gap:20px;}
+    }
+
+    /* Footer — same as case studies */
+    .foot{margin-top:10vh;padding:40px 0 64px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px 28px;align-items:baseline;justify-content:space-between;}
+    .foot-links{display:flex;gap:22px;}
+    .foot-links a{font-family:var(--mono);font-size:0.74rem;letter-spacing:0.02em;color:var(--text);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s ease;}
+    .foot-links a:hover{border-color:var(--accent);}
+
+    @media (max-width:720px){
+      .wrap{padding:0 22px;}
+      .intro{padding:3vh 0 5vh;}
+      /* Phone: one column, photos stacked full width */
+      .photos{grid-template-columns:1fr;}
+      .photo--big{grid-row:auto;}
+      .photo .img{flex:none;aspect-ratio:4/5;}
+      .photo--big .img{aspect-ratio:1/1;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top navigation: logo on the left (goes home), page links on the right -->
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-logo" href="index.html" aria-label="Dani Tremonte, home">
+        <!-- Same "D" mark as the favicon -->
+        <svg class="nav-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#141414"/>
+          <text x="16" y="23" font-family="Georgia, serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FAFAFA">D</text>
+        </svg>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Work</a></li>
+        <li><a href="fun.html">Fun</a></li>
+        <li><a href="about-draft.html" aria-current="page">About</a></li><!-- go-live: rename to about.html -->
+      </ul>
+    </nav>
+
+    <main>
+      <!-- 1. Intro: headline + short personal paragraph -->
+      <header class="intro">
+        <h1>Hi, I'm Dani.</h1>
+        <p>I'm a product designer with 10+ years of experience at large companies and startups like LinkedIn, American Express and Memori. Today I run my own design practice. I offer design services to companies and build products of my own, designing and shipping with AI and Figma.</p>
+        <p>I'm at my best where new technology meets real people: turning what AI can do into products people understand and trust.</p>
+      </header>
+
+      <!-- 2. Photos: one big + two stacked. Swap the empty slot for a real-life photo -->
+      <section class="photos" aria-label="Photos of Dani">
+        <figure class="photo photo--big">
+          <div class="img"><img src="assets/photo-hero.jpg" alt="Dani laughing" style="object-position:50% 25%" /></div>
+          <figcaption class="todo">Caption</figcaption>
+        </figure>
+        <figure class="photo">
+          <div class="img"><img src="assets/photo-about.jpg" alt="Dani smiling" /></div>
+          <figcaption class="todo">Caption</figcaption>
+        </figure>
+        <figure class="photo">
+          <div class="img empty"><span>Life photo<br>(e.g. Brazil)</span></div>
+          <figcaption class="todo">Caption</figcaption>
+        </figure>
+      </section>
+
+    </main>
+
+    <footer class="foot">
+      <span class="mono">Built in code · 2026</span>
+      <div class="foot-links">
+        <a href="mailto:dani.tremonte@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/danielletremonte/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // iOS sometimes ignores autoplay until play() is called
+    document.querySelectorAll('video').forEach(v => { v.muted = true; v.play().catch(() => {}); });
+  </script>
+  <script src="local-nav.js"></script><!-- local preview only; remove at go-live -->
+</body>
+</html>

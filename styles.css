@@ -38,7 +38,7 @@
   --label:12px;           /* mono uppercase tags */
 
   /* Layout */
-  --maxw:1040px;          /* page width */
+  --maxw:1120px;          /* page width: 1040px content + 40px side padding, same on every page */
   --text-width:700px;     /* RULE: max width for ALL paragraphs and titles, on every page */
   --reading:var(--text-width);      /* paragraphs (kept as an alias of --text-width) */
   --title-width:var(--text-width);  /* page + section titles (alias of --text-width) */

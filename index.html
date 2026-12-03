@@ -98,6 +98,22 @@
       .spot-card{padding:44px 26px;}
       .rec-modal-card{padding:28px 22px;}
     }
+
+    /* ── Top navigation: logo left, links right ── */
+    .site-nav{display:flex;align-items:center;justify-content:space-between;padding:28px 0;}
+    .nav-logo{display:flex;align-items:center;text-decoration:none;color:var(--text);}
+    .nav-mark{width:28px;height:28px;display:block;}
+    .nav-links{display:flex;gap:28px;list-style:none;}
+    .nav-links a{font-family:var(--display);font-size:0.95rem;color:var(--muted);text-decoration:none;transition:color .2s ease;}
+    .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text);}
+    .nav-logo:focus-visible,.nav-links a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px;}
+    .intro{padding-top:8vh;}  /* the nav now sits above, so the intro needs less top space */
+    @media (max-width:720px){
+      .site-nav{padding:20px 0;}
+      .nav-links{gap:20px;}
+      .intro{padding-top:4vh;}
+    }
+
   </style>
   <!-- Page motion: smooth page transitions + entrance (see page-motion.css) -->
   <link rel="stylesheet" href="page-motion.css?v=1" />
@@ -105,6 +121,22 @@
 </head>
 <body>
   <div class="wrap">
+    <!-- Top navigation: logo on the left (goes home), page links on the right -->
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-logo" href="index.html" aria-label="Dani Tremonte, home">
+        <!-- Same "D" mark as the favicon -->
+        <svg class="nav-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#141414"/>
+          <text x="16" y="23" font-family="Georgia, serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FAFAFA">D</text>
+        </svg>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" aria-current="page">Work</a></li>
+        <li><a href="fun.html">Fun</a></li>
+        <!-- About hidden until the photos are in. Go-live: rename about-draft.html to about.html and restore: <li><a href="about.html">About</a></li> -->
+      </ul>
+    </nav>
+
     <main>
       <section class="intro">
         <img class="intro-photo" src="assets/headshot-illustration-ai-2-circle.png" alt="Dani Tremonte"
@@ -128,16 +160,6 @@
             </div>
           </a></li>
 
-          <li><a class="work-link" href="work-everydrop.html">
-            <div class="work-thumb">
-              <video src="assets/everydrop-demo-web.mp4" poster="assets/everydrop-demo-web-poster.jpg"
-                     autoplay muted loop playsinline preload="auto"></video>
-            </div>
-            <div class="work-head">
-              <h2 class="work-title">Everydrop</h2>
-              <p class="work-desc">A breastfeeding app I founded and designed, live on the App Store.</p>
-            </div>
-          </a></li>
         </ul>
       </section>
     </main>
