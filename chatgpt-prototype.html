@@ -338,7 +338,7 @@
     /* Home: no title; the composer sits on an open keyboard (it slides away on send) */
     .hero { display: none; }
     .kb { display: block; }
-    .app.started .kb { transform: translateY(100%); }
+    .app.started .kb { transform: translateY(100%); visibility: hidden; transition: transform .3s var(--ease-out), visibility 0s .3s; }   /* chat started: keyboard slides down and is gone */
     .app:not(.started) .footer { transform: translate(-50%, -300px); }
     .app:not(.started) .proto-m { visibility: hidden; }
 
