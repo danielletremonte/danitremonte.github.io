@@ -258,7 +258,7 @@
         </figure>
         <div class="panel">
           <span class="label">Flow</span>
-          <div class="flow-carousel">
+          <div class="flow-carousel" data-stops="1078,2285"><!-- stops: x in image pixels, ~130px before each screen so the pink arrow's end shows -->
             <div class="flow-track"><img src="assets/lil-mcp/flow-copilot.png" alt="Copilot flow: open the LinkedIn Learning Agent, ask a question, get a loading state, then a carousel of courses" loading="lazy" /></div>
             <button class="flow-arrow prev" type="button" aria-label="Scroll the flow back" disabled>&larr;</button>
             <button class="flow-arrow next" type="button" aria-label="Scroll the flow forward">&rarr;</button>
@@ -326,8 +326,20 @@
         prev.disabled = track.scrollLeft <= 2;
         next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
       }
-      prev.addEventListener('click', function () { track.scrollBy({ left: -track.clientWidth * 0.8 }); });
-      next.addEventListener('click', function () { track.scrollBy({ left: track.clientWidth * 0.8 }); });
+      var img = track.querySelector('img');
+      // Stop points: each screen lands near the left edge, with the end of the pink arrow still showing.
+      function stops() {
+        var k = img.clientWidth / img.naturalWidth;
+        return [0].concat(box.dataset.stops.split(',').map(function (x) { return Math.round(x * k); }));
+      }
+      next.addEventListener('click', function () {
+        var to = stops().filter(function (x) { return x > track.scrollLeft + 4; })[0];
+        track.scrollTo({ left: to === undefined ? track.scrollWidth : to });
+      });
+      prev.addEventListener('click', function () {
+        var before = stops().filter(function (x) { return x < track.scrollLeft - 4; });
+        track.scrollTo({ left: before.length ? before[before.length - 1] : 0 });
+      });
       track.addEventListener('scroll', update, { passive: true });
       window.addEventListener('resize', update);
       track.querySelector('img').addEventListener('load', update);
