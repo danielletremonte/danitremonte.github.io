@@ -388,6 +388,7 @@
     .p-info .btn-li { margin-top: 10px; }
     .p-info { transition: opacity .4s ease; }
     .p-info.wait { opacity: 0; }   /* hidden while the video is loading */
+    .p-info::after { content: ""; align-self: stretch; height: 1px; margin: 12px -16px 0; background: rgba(0,0,0,.08); }   /* full-width divider under title + "Introduction" (chat + details) */
 
     /* Details view: same edge-to-edge video + info; "Videos" larger and pinned; full-width dividers */
     .fs-stage { display: block; padding: 0 0 4px; }
