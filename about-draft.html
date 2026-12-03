@@ -52,6 +52,9 @@
     .text .bio p{margin-top:22px;font-size:1.05rem;line-height:1.6;}
     .text .bio p + p{margin-top:1em;}
     .text .bio strong{font-weight:600;}
+    /* "Get in touch" — opens an email; underlined like the other text links */
+    .text .bio .cta{color:var(--text);font-weight:500;text-decoration:none;border-bottom:1px solid var(--text);transition:opacity .2s ease;}
+    .text .bio .cta:hover{opacity:.6;}
 
     /* 4. Experience — one row per role: logo · company + role · dates (like jonhowell.com/profile) */
     .experience{margin-top:56px;}
@@ -142,8 +145,10 @@
         <div class="text">
           <h1>Hi, I'm Dani.</h1>
           <div class="bio">
-            <p>I'm a Senior Product Designer with 10+ years of experience at large companies and startups like <strong>LinkedIn</strong>, <strong>American Express</strong> and <strong>Memori</strong>. Today I run my own design practice building products with AI. Previously, I spent 6+ years at <strong>LinkedIn</strong> leading the AI + Intelligence track for LinkedIn Learning and Notifications at the growth team, where I worked across MCP integrations, AI-native design patterns and growth loops with at a scale of 900M+ users.</p>
-            <p>When not working, I also have fun solving problems and building my own products with AI since 2024. I've built apps that are live at the App Store and websites, which are fully functional. My ninja power tools are Claude, VS Code, Vercel, GitHub and Supabase.</p>
+            <p>I'm a Senior Product Designer who designs AI products and ships them in code.</p>
+            <p>For 6+ years at <strong>LinkedIn</strong>, I led design for LinkedIn Learning's AI + Intelligence track (MCP integrations with ChatGPT and Copilot, AI-native design patterns) and for Notifications on the growth team, at a scale of 900M+ members. Before that: <strong>American Express</strong> and <strong>Memori</strong>.</p>
+            <p>Today I run my own design practice. I help companies take AI products from idea to launch, and I build my own: an iOS app live on the App Store and production websites, made with Claude, VS Code, Vercel, GitHub and Supabase.</p>
+            <p>Want to work together? <a class="cta" href="mailto:dani.tremonte@gmail.com">Get in touch</a></p>
             <p>Curious fact: I'm from Brazil and I live in Brooklyn, New York. Falo português também :)</p>
           </div>
 
