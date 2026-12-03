@@ -94,6 +94,7 @@
   .send { width: 36px; height: 36px; border-radius: 999px; background: #0d0d0d; display: flex; align-items: center; justify-content: center; transition: opacity .2s; }
   .send:disabled { opacity: .25; cursor: default; }
   .send .voice { display: none; }
+  .chip-in { display: none; }
   /* Ready-to-send ring: grows out from the button and fades away, then starts again from the button.
      It never shrinks back. Repeats until the button is clicked (send() removes .ready). */
   .send.ready { animation: nudge 1.6s ease-out infinite; }
@@ -349,20 +350,20 @@
        "Ask anything" (17px), mic and a black 32px send. Built as a grid so the same markup works.
        The pill is the ::before layer; it and the "+" are frosted glass so content blurs behind them. */
     .composer { position: relative; isolation: isolate; border: 0; border-radius: 0; box-shadow: none; background: none;
-      display: grid; grid-template-columns: 44px 8px 16px minmax(0, 1fr) 8px 32px 44px; grid-template-rows: auto auto; }
-    .composer::before { content: ""; grid-column: 3 / 8; grid-row: 1 / 3; z-index: -1; border-radius: 22px;
+      display: grid; grid-template-columns: 44px 8px 16px minmax(0, 1fr) 4px 32px 44px; align-items: end; }
+    .composer::before { content: ""; grid-column: 3 / 8; grid-row: 1; align-self: stretch; z-index: -1; border-radius: 22px;
       background: rgba(243,243,243,.82); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
     .composer .actionbar, .composer .actionbar .left, .composer .actionbar .right { display: contents; }
-    .composer .content { grid-column: 4 / 8; grid-row: 1; min-height: 0; padding: 10px 16px 2px 0; font-size: 17px; line-height: 24px; letter-spacing: -.32px; }
-    .composer .placeholder { color: #8f8f8f; }
-    .composer .left .round { grid-column: 1; grid-row: 1 / 3; align-self: end; width: 44px; height: 44px; border-radius: 128px;
+    .composer .actionbar .lil-chip, .composer .placeholder { display: none; }   /* the chip moves into the text line */
+    .composer .content { grid-column: 4; grid-row: 1; align-self: center; min-height: 0; padding: 10px 0; font-size: 17px; line-height: 24px; letter-spacing: -.32px; }
+    .chip-in { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; vertical-align: top; color: var(--li-blue); white-space: nowrap; }
+    .chip-in img { width: 20px; height: 20px; }
+    .composer .left .round { grid-column: 1; grid-row: 1; width: 44px; height: 44px; border-radius: 128px;
       background: rgba(243,243,243,.82); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
     .composer .left .round img { content: url(assets/chatgpt-prototype/m-plus.svg); width: 24px; height: 24px; }
-    .composer .lil-chip { grid-column: 4; grid-row: 2; align-self: center; font-size: 15px; line-height: 20px; padding: 2px 0 10px; }
-    .composer .lil-chip img { width: 20px; height: 20px; }
-    .composer .right .round { grid-column: 6; grid-row: 2; align-self: end; width: 32px; height: 44px; padding-bottom: 6px; align-items: flex-end; background: none; }
-    .composer .right .round img { content: url(assets/chatgpt-prototype/m-mic.svg); width: 24px; height: 24px; margin-bottom: 4px; }
-    .composer .send { grid-column: 7; grid-row: 2; align-self: end; justify-self: center; width: 32px; height: 32px; margin-bottom: 6px; box-shadow: 0 4px 8px rgba(0,0,0,.05); }
+    .composer .right .round { grid-column: 6; grid-row: 1; width: 32px; height: 44px; background: none; }
+    .composer .right .round img { content: url(assets/chatgpt-prototype/m-mic.svg); width: 24px; height: 24px; }
+    .composer .send { grid-column: 7; grid-row: 1; justify-self: center; width: 32px; height: 32px; margin-bottom: 6px; box-shadow: 0 4px 8px rgba(0,0,0,.05); }
     .composer .send:disabled { opacity: 1; }                       /* empty: black voice button, like ChatGPT iOS */
     .composer .send:disabled .arrow { display: none; }
     .composer .send:disabled .voice { display: block; }
@@ -477,7 +478,7 @@
     <!-- Composer -->
     <div class="footer" id="footer">
       <div class="composer" id="composer">
-        <div class="content" id="input"><span class="placeholder">Ask anything</span></div>
+        <div class="content" id="input"><span class="chip-in"><img src="assets/chatgpt-prototype/linkedin.svg" width="20" height="20" alt="">LinkedIn Learning</span><span class="placeholder">Ask anything</span></div>
         <div class="actionbar">
           <div class="left">
             <span class="round"><img src="assets/chatgpt-prototype/plus.svg" width="20" height="20" alt=""></span>
@@ -516,7 +517,7 @@
       <div class="fs-stage" id="fsStage"></div>
       <div class="fs-foot">
         <div class="composer">
-          <div class="content"><span class="placeholder">Ask anything</span></div>
+          <div class="content"><span class="chip-in"><img src="assets/chatgpt-prototype/linkedin.svg" width="20" height="20" alt="">LinkedIn Learning</span><span class="placeholder">Ask anything</span></div>
           <div class="actionbar">
             <div class="left">
               <span class="round"><img src="assets/chatgpt-prototype/plus.svg" width="20" height="20" alt=""></span>
@@ -606,6 +607,7 @@ const isPhone = () => matchMedia('(max-width: 700px)').matches;
 const isTouch = () => matchMedia('(hover: none)').matches;   // phones/tablets: no hover
 const app = $('#app'), thread = $('#thread'), scroller = $('#scroller');
 const input = $('#input'), sendBtn = $('#send');
+const CHIP_IN = input.querySelector('.chip-in').outerHTML;   // LinkedIn Learning chip that starts the text line on phones
 
 // Every pending timer goes through `wait`, so Restart can cancel the whole script
 let run = 0;
@@ -694,7 +696,7 @@ function toast(msg) {
 let typed = false, typing = false;
 async function typePrompt() {
   if (typing || typed) return; typing = true;
-  input.innerHTML = '<span class="txt"></span><span class="caret"></span>';
+  input.innerHTML = CHIP_IN + '<span class="txt"></span><span class="caret"></span>';
   const txt = $('.txt', input);
   for (const ch of PROMPT) {
     txt.textContent += ch;
@@ -713,7 +715,7 @@ async function typePrompt() {
 async function send() {
   if (!typed || app.classList.contains('started')) return;
   sendBtn.disabled = true; sendBtn.classList.remove('ready');
-  input.innerHTML = '<span class="placeholder">Ask anything</span>';
+  input.innerHTML = CHIP_IN + '<span class="placeholder">Ask anything</span>';
   app.classList.add('started');
 
   pinTurn(add(el(`<div class="msg-to"><div class="bubble">${PROMPT}</div></div>`)));
@@ -1039,7 +1041,7 @@ function start() {
   typed = typing = watching = false;
   app.classList.remove('started');
   sendBtn.disabled = true; sendBtn.classList.remove('ready');
-  input.innerHTML = '<span class="placeholder">Ask anything</span>';
+  input.innerHTML = CHIP_IN + '<span class="placeholder">Ask anything</span>';
   scroller.scrollTo({ top: 0, behavior: 'instant' });
   wait(1200).then(typePrompt).catch(() => {});
 }
