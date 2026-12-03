@@ -55,8 +55,11 @@
     .text .bio p:first-child{margin-top:0;}  /* first paragraph lines up with the top of the photo */
     .text .bio strong{font-weight:600;color:var(--text);}
     /* "Get in touch" — opens an email; underlined like the other text links */
-    .text .bio .cta{color:var(--text);font-weight:500;text-decoration:none;border-bottom:1px solid var(--text);transition:opacity .2s ease;}
-    .text .bio .cta:hover{opacity:.6;}
+    .text .cta{color:var(--text);font-weight:500;text-decoration:none;border-bottom:1px solid var(--text);transition:opacity .2s ease;}
+    .text .cta:hover{opacity:.6;}
+
+    /* Bottom ask — same type as the bio */
+    .text .contact{margin-top:40px;font-family:var(--display);font-size:clamp(0.9rem,1.1vw,1rem);line-height:1.55;letter-spacing:-0.01em;color:var(--muted);}
 
     /* 4. Experience — one row per role: logo · company + role · dates (like jonhowell.com/profile) */
     .experience{margin-top:56px;}
@@ -156,10 +159,9 @@
         <div class="text">
           
           <div class="bio">
-            <p>For 6+ years at <strong>LinkedIn</strong>, I led design for LinkedIn Learning's AI + Intelligence track (MCP integrations with ChatGPT and Copilot, AI-native design patterns) and for Notifications on the growth team, at a scale of 900M+ members. Before that, I led consumer experiences at <strong>American Express</strong> and <strong>Memori</strong>.</p>
             <p>Today I run my own design practice. I help companies take AI products from idea to launch, and I build my own: an iOS app live on the App Store and production websites, made with <strong>Claude Code</strong>, <strong>VS Code</strong>, <strong>Vercel</strong>, <strong>GitHub</strong> and <strong>Supabase</strong>.</p>
-            <p>Fun fact: I'm from Brazil and I live in Brooklyn, New York. Falo português também 🇧🇷</p>
-            <p>Want to work together? <a class="cta" href="mailto:dani.tremonte@gmail.com">Get in touch</a></p>
+            <p>For 6+ years at <strong>LinkedIn</strong>, I led design for LinkedIn Learning's AI + Intelligence track (MCP integrations with ChatGPT and Copilot, AI-native design patterns) and for Notifications on the growth team, at a scale of 900M+ members. Before that, I led consumer experiences at <strong>American Express</strong> and <strong>Memori</strong>.</p>
+            <p>Fun fact: I'm from Brazil and I live in Brooklyn, New York. Falo português <span style="white-space:nowrap">também 🇧🇷</span></p>
           </div>
 
           <!-- Experience — newest first (dates carried over from the old about.html) -->
@@ -188,6 +190,9 @@
           </li>
             </ol>
           </section>
+
+          <!-- The ask comes last: after reading the background -->
+          <p class="contact">Want to work together? <a class="cta" href="mailto:dani.tremonte@gmail.com">Get in touch</a></p>
         </div>
       </div>
 
