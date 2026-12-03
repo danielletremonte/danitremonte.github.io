@@ -39,7 +39,8 @@
 
   /* Layout */
   --maxw:1040px;          /* page width */
-  --reading:640px;        /* max line length for the page title and paragraphs */
+  --reading:640px;        /* max line length for paragraphs */
+  --title-width:760px;    /* max width for the page title and section titles */
   --radius:14px;          /* media + card corners */
 }
 
@@ -78,7 +79,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16
 
 /* ---------- 5. Case study layout ---------- */
 .cs-hero{padding:6vh 0 2vh;}
-.cs-hero h1{max-width:var(--reading);}
+.cs-hero h1{max-width:var(--title-width);}
 
 /* Overview + Impact, stacked, same title style as chapters */
 .intro{display:flex;flex-direction:column;gap:56px;margin-top:56px;}
@@ -87,7 +88,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16
 
 /* Chapters: section title (heading medium), then paragraphs */
 .chapter{margin-top:120px;}
-.chapter > .heading-medium{margin-bottom:24px;max-width:var(--reading);}
+.chapter > .heading-medium{margin-bottom:24px;max-width:var(--title-width);}
 .chapter p, .intro p{max-width:var(--reading);}
 p + p{margin-top:16px;}
 
