@@ -27,13 +27,13 @@
 
 
     /* 1. Layout — photo grid on the left, text on the right (like brianwaxham.com/about
-          and the old about.html). The photos stay in view while the text scrolls. */
-    .about{display:grid;grid-template-columns:480px minmax(0,1fr);gap:64px;align-items:start;padding:6vh 0 0;}
+          and the old about.html). The photo grid runs as tall as the text. */
+    .about{display:grid;grid-template-columns:520px minmax(0,1fr);gap:56px;align-items:start;padding:6vh 0 0;}
 
-    /* 2. Photo grid — 3 columns of squares; the first photo fills a 2×2 block */
-    .photos{position:sticky;top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+    /* 2. Photo grid — 2 columns of squares; the first photo spans both columns (full width) */
+    .photos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
     .tile{position:relative;margin:0;aspect-ratio:1/1;overflow:hidden;border-radius:16px;background:var(--surface);}
-    .tile--big{grid-column:span 2;grid-row:span 2;}
+    .tile--big{grid-column:span 2;}
     .tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1);}
     .tile:hover img{transform:scale(1.03);}
     /* Caption sits on the photo and fades in on hover (always shown on touch screens) */
@@ -51,6 +51,7 @@
     .text h1{font-family:var(--display);font-weight:500;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.14;letter-spacing:-0.02em;}
     .text .bio p{margin-top:22px;font-size:1.05rem;line-height:1.6;}
     .text .bio p + p{margin-top:1em;}
+    .text .bio strong{font-weight:600;}
 
     /* 4. Experience — one row per role: logo · company + role · dates (like jonhowell.com/profile) */
     .experience{margin-top:56px;}
@@ -88,7 +89,7 @@
     /* Tablet and phone: photos on top, text below */
     @media (max-width:960px){
       .about{grid-template-columns:1fr;gap:40px;padding-top:3vh;}
-      .photos{position:static;max-width:560px;}
+      .photos{max-width:560px;}
     }
 
     @media (max-width:720px){
@@ -119,7 +120,7 @@
 
     <main>
       <div class="about">
-        <!-- Left: photo grid. First photo is big (2×2). Swap the empty slots for real-life photos -->
+        <!-- Left: photo grid. First photo is big (full width). Swap the empty slots for real-life photos -->
         <section class="photos" aria-label="Photos of Dani">
           <figure class="tile tile--big" tabindex="0">
             <img src="assets/photo-hero.jpg" alt="Dani laughing" style="object-position:50% 25%" />
@@ -135,15 +136,15 @@
           </figure>
           <figure class="tile empty"><span>Life photo</span></figure>
           <figure class="tile empty"><span>Life photo</span></figure>
-          <figure class="tile empty"><span>Life photo</span></figure>
         </section>
 
         <!-- Right: headline, bio, experience -->
         <div class="text">
           <h1>Hi, I'm Dani.</h1>
           <div class="bio">
-            <p>I'm a product designer with 10+ years of experience at large companies and startups like LinkedIn, American Express and Memori. Today I run my own design practice. I offer design services to companies and build products of my own, designing and shipping with AI and Figma.</p>
-            <p>I'm at my best where new technology meets real people: turning what AI can do into products people understand and trust.</p>
+            <p>I'm a Senior Product Designer with 10+ years of experience at large companies and startups like <strong>LinkedIn</strong>, <strong>American Express</strong> and <strong>Memori</strong>. Today I run my own design practice building products with AI. Previously, I spent 6+ years at <strong>LinkedIn</strong> leading the AI + Intelligence track for LinkedIn Learning and Notifications at the growth team, where I worked across MCP integrations, AI-native design patterns and growth loops with at a scale of 900M+ users.</p>
+            <p>When not working, I also have fun solving problems and building my own products with AI since 2024. I've built apps that are live at the App Store and websites, which are fully functional. My ninja power tools are Claude, VS Code, Vercel, GitHub and Supabase.</p>
+            <p>Curious fact: I'm from Brazil and I live in Brooklyn, New York. Falo português também :)</p>
           </div>
 
           <!-- Experience — newest first (dates carried over from the old about.html) -->
@@ -156,7 +157,7 @@
             <span class="exp-year">2026 – Present</span>
           </li>
           <li class="exp-item">
-            <span class="exp-logo" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#0A66C2"/><text x="16" y="23.5" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#fff" letter-spacing="-0.5">in</text></svg></span>
+            <span class="exp-logo" aria-hidden="true"><img src="assets/logos/linkedin.svg" alt="" /></span>
             <div><p class="exp-company">LinkedIn</p><p class="exp-role">Senior Product Designer — AI + Intelligence</p></div>
             <span class="exp-year">2020 – 2026</span>
           </li>
@@ -166,19 +167,9 @@
             <span class="exp-year">2016 – 2020</span>
           </li>
           <li class="exp-item">
-            <span class="exp-logo" aria-hidden="true"><img src="assets/logos/general-assembly.png" alt="" /></span>
-            <div><p class="exp-company">General Assembly</p><p class="exp-role">Certificate, UX Design</p></div>
-            <span class="exp-year">2016</span>
-          </li>
-          <li class="exp-item">
             <span class="exp-logo mono-tile" aria-hidden="true">M</span>
             <div><p class="exp-company">Memori</p><p class="exp-role">UX Designer</p></div>
             <span class="exp-year">2015 – 2016</span>
-          </li>
-          <li class="exp-item">
-            <span class="exp-logo" aria-hidden="true"><img src="assets/logos/shutterstock.png" alt="" /></span>
-            <div><p class="exp-company">Shutterstock</p><p class="exp-role">Digital Marketing + Enterprise Sales</p></div>
-            <span class="exp-year">2012 – 2015</span>
           </li>
             </ol>
           </section>
