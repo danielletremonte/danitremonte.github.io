@@ -47,6 +47,17 @@
     .photo .img.empty{display:flex;align-items:center;justify-content:center;border:1px dashed var(--faint);background:transparent;}
     .photo .img.empty span{font-family:var(--mono);font-size:0.7rem;color:var(--faint);text-transform:uppercase;letter-spacing:0.04em;text-align:center;padding:0 12px;}
 
+    /* 3. Experience timeline — ported from the old about.html, restyled to V5.
+          Newest first. Years in mono on the left, company + role on the right, hairline between rows. */
+    .experience{padding:10vh 0 0;max-width:700px;}
+    .experience .mono{display:block;margin-bottom:16px;}
+    .exp-list{list-style:none;}
+    .exp-item{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:16px 0;border-top:1px solid var(--line);}
+    .exp-item:last-child{border-bottom:1px solid var(--line);}
+    .exp-year{font-family:var(--mono);font-size:0.78rem;letter-spacing:0.02em;color:var(--muted);padding-top:3px;}
+    .exp-company{font-weight:500;font-size:1rem;line-height:1.4;}
+    .exp-role{color:var(--muted);font-size:0.95rem;line-height:1.5;}
+
     /* ── Top navigation: logo left, links right ── */
     .site-nav{display:flex;align-items:center;justify-content:space-between;padding:28px 0;}
     .nav-logo{display:flex;align-items:center;text-decoration:none;color:var(--text);}
@@ -74,6 +85,9 @@
       .photo--big{grid-row:auto;}
       .photo .img{flex:none;aspect-ratio:4/5;}
       .photo--big .img{aspect-ratio:1/1;}
+      /* Phone: year sits above company + role */
+      .experience{padding-top:7vh;}
+      .exp-item{grid-template-columns:1fr;gap:4px;}
     }
   </style>
 </head>
@@ -117,6 +131,37 @@
           <div class="img empty"><span>Life photo<br>(e.g. Brazil)</span></div>
           <figcaption class="todo">Caption</figcaption>
         </figure>
+      </section>
+
+      <!-- 3. Experience — newest first (dates carried over from the old about.html) -->
+      <section class="experience" aria-label="Experience">
+        <h2 class="mono">Experience</h2>
+        <ol class="exp-list">
+          <li class="exp-item">
+            <span class="exp-year">2026 – present</span>
+            <div><p class="exp-company">Independent</p><p class="exp-role">Product Designer, own design practice</p></div>
+          </li>
+          <li class="exp-item">
+            <span class="exp-year">2020 – 2026</span>
+            <div><p class="exp-company">LinkedIn</p><p class="exp-role">Senior Product Designer — AI + Intelligence</p></div>
+          </li>
+          <li class="exp-item">
+            <span class="exp-year">2016 – 2020</span>
+            <div><p class="exp-company">American Express</p><p class="exp-role">Senior Product Designer</p></div>
+          </li>
+          <li class="exp-item">
+            <span class="exp-year">2016</span>
+            <div><p class="exp-company">General Assembly</p><p class="exp-role">Certificate, UX Design</p></div>
+          </li>
+          <li class="exp-item">
+            <span class="exp-year">2015 – 2016</span>
+            <div><p class="exp-company">Memori</p><p class="exp-role">UX Designer</p></div>
+          </li>
+          <li class="exp-item">
+            <span class="exp-year">2012 – 2015</span>
+            <div><p class="exp-company">Shutterstock</p><p class="exp-role">Digital Marketing + Enterprise Sales</p></div>
+          </li>
+        </ol>
       </section>
 
     </main>
