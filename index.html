@@ -39,7 +39,7 @@
     .work-title{font-family:var(--display);font-weight:600;font-size:clamp(0.9rem,1.1vw,1rem);line-height:1.25;letter-spacing:-0.01em;color:var(--text);}
     .work-desc{margin-top:3px;color:var(--muted);font-size:0.9rem;max-width:700px;line-height:1.5;}
     .work-link:focus-visible{outline:2px solid var(--accent);outline-offset:8px;}
-    .work-year{font-weight:400;color:var(--muted);margin-left:8px;}  /* year/period next to the project name, quieter than the name */
+    .work-year{margin-top:8px;font-family:var(--mono);font-size:12px;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted);line-height:1.4;}  /* year/period on its own line = library 'Label' style (styles.css .label) */
 
     .site-foot{margin-top:4vh;padding:40px 0 56px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:baseline;justify-content:space-between;}
     .foot-links{display:flex;gap:22px;}
@@ -153,8 +153,9 @@
                      autoplay muted loop playsinline preload="auto"></video>
             </div>
             <div class="work-head">
-              <h2 class="work-title">LinkedIn Learning Agent<span class="work-year">2026</span></h2>
+              <h2 class="work-title">LinkedIn Learning Agent</h2>
               <p class="work-desc">An AI agent that brings LinkedIn Learning into ChatGPT and Copilot.</p>
+              <p class="work-year">2026</p>
             </div>
           </a></li>
 
