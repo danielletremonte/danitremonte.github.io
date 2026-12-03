@@ -103,10 +103,13 @@ p + p{margin-top:16px;}
 .sub .heading-small{margin-bottom:14px;}
 
 /* Outcome cards */
-.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;}
-.outcomes > div{background:#FFFFFF;border-radius:var(--radius);padding:32px;
-  box-shadow:0 1px 2px rgba(17,17,17,0.04), 0 12px 30px rgba(17,17,17,0.08);}
-.outcomes .heading-small{display:block;margin-bottom:12px;}
+.outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;
+  background:#F7F7F7;border-radius:20px;overflow:hidden;}
+.outcomes > div{padding:36px 32px 40px;}
+.outcomes > div + div{border-left:1px solid var(--line);}
+.outcomes strong{display:block;font-family:var(--display);font-weight:500;font-size:var(--heading-medium);
+  line-height:1.1;letter-spacing:-0.03em;color:var(--text);white-space:nowrap;}
+.outcomes p{margin-top:16px;max-width:26ch;}
 
 /* ---------- 6. Phone (≤720px) ---------- */
 @media (max-width:720px){
@@ -116,7 +119,8 @@ p + p{margin-top:16px;}
   .intro{gap:40px;margin-top:40px;}
   .chapter{margin-top:80px;}
   .outcomes{grid-template-columns:1fr;}
-  .outcomes > div{padding:24px;}
+  .outcomes > div{padding:24px 24px 28px;}
+  .outcomes > div + div{border-left:0;border-top:1px solid var(--line);}
   .figure{margin:28px 0;}
   .figure .frame{aspect-ratio:4/3;}
   .figure--slide .frame{aspect-ratio:16/10;}
@@ -206,4 +210,22 @@ p + p{margin-top:16px;}
   .panel.wide{width:calc(100vw - 32px);}
   .wide-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
   .wide-scroll img{width:1100px;max-width:none;}
+}
+
+/* Tabs: one component per tab inside a panel (pattern from the Toot reference) */
+.tabs-scroll{overflow-x:auto;padding:3px;margin:-3px -3px 32px;scrollbar-width:none;}
+.tabs-scroll::-webkit-scrollbar{display:none;}
+.tabs{display:flex;width:max-content;gap:4px;padding:5px;border:1px solid #DEDEDE;border-radius:999px;background:#FFFFFF;}
+.tabs button{font:inherit;font-size:var(--body-small);line-height:1.2;color:var(--muted);background:none;
+  border:1px solid transparent;border-radius:999px;padding:10px 20px;cursor:pointer;white-space:nowrap;
+  transition:background .15s,color .15s;}
+.tabs button:hover{color:var(--text);background:#FAFAFA;}
+.tabs button[aria-selected="true"]{color:var(--text);background:#F6F6F6;border-color:#DEDEDE;}
+.tabs button:focus-visible{outline:2px solid var(--text);outline-offset:2px;}
+.tab-panel[hidden]{display:none;}
+/* Each tab panel keeps the same minimum height so the page doesn't jump when switching */
+.tab-panels{min-height:420px;display:flex;flex-direction:column;justify-content:center;}
+@media (max-width:720px){
+  .tabs button{padding:9px 14px;}
+  .tab-panels{min-height:0;}
 }
