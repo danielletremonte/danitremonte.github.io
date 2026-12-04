@@ -19,7 +19,7 @@
 .lock-form.busy button{opacity:.5;cursor:default;}
 
 .lock-error{margin-top:12px;font-size:var(--body-small);color:#B42318;}
-.lock-help{margin-top:16px;}
+.lock-help{margin-top:32px;}
 .lock-help a{color:var(--text);text-decoration:underline;text-underline-offset:3px;}
 
 /* Wrong password: a short side-to-side shake */
