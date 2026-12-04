@@ -116,7 +116,8 @@ p + p{margin-top:16px;}
 
 /* ---------- 6. Phone (≤720px) ---------- */
 @media (max-width:720px){
-  :root{--heading-large:36px;--heading-medium:26px;--heading-small:20px;--body-medium:16px;--body-small:14px;}
+  /* phone scale matches the rest of the site (homepage text ~14-15px, Everydrop title ~28px) */
+  :root{--heading-large:28px;--heading-medium:22px;--heading-small:18px;--body-medium:15px;--body-small:14px;}
   .wrap{padding:0 22px;}
   .cs-hero{padding:3vh 0 2vh;}
   .intro{gap:40px;margin-top:40px;}

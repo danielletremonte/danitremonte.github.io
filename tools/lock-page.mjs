@@ -50,7 +50,7 @@ const html = `<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
   <link rel="stylesheet" href="page-motion.css?v=2" />
   <link rel="stylesheet" href="lock.css?v=3" />
   <!-- Returning visitor with a saved key: hide the lock screen until we try it (no flash) -->
