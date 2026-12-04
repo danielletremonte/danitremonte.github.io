@@ -1,0 +1,34 @@
+/* =========================================================
+   Password screen for protected case studies (tools/lock-page.mjs)
+   Just a password field, centered, with a help line below.
+   ========================================================= */
+.lock{min-height:calc(100vh - 160px);min-height:calc(100dvh - 160px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:80px;text-align:center;}
+.lock-trying .lock{visibility:hidden;}          /* returning visitor: skip the flash */
+
+/* Pill field with the arrow button inside */
+.lock-form{position:relative;width:100%;max-width:400px;}
+.lock-form input{width:100%;height:56px;padding:0 60px 0 24px;border:1px solid var(--line);border-radius:999px;background:#F7F7F7;
+  font:inherit;font-size:17px;color:var(--text);outline:none;transition:border-color .15s, box-shadow .15s, background .15s;}
+.lock-form input::placeholder{color:#8A8A8A;}
+.lock-form input:focus{background:#fff;border-color:#141414;box-shadow:0 0 0 1px #141414;}
+.lock-form button{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:50%;
+  background:#141414;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .15s;}
+.lock-form button svg{width:20px;height:20px;}
+.lock-form button:hover{opacity:.85;}
+.lock-form.busy button{opacity:.5;cursor:default;}
+
+.lock-error{margin-top:12px;font-size:var(--body-small);color:#B42318;}
+.lock-help{margin-top:16px;}
+.lock-help a{color:var(--text);text-decoration:underline;text-underline-offset:3px;}
+
+/* Wrong password: a short side-to-side shake */
+.lock-form.shake{animation:lock-shake .35s ease-in-out;}
+.lock-form.shake input{border-color:#B42318;box-shadow:none;}
+@keyframes lock-shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+@media (prefers-reduced-motion: reduce){
+  .lock-form.shake{animation:none;}
+}
